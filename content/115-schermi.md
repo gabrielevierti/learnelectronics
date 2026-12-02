@@ -158,6 +158,12 @@ L'array è usato come un anello: la posizione più vecchia viene sovrascritta da
 | LovyanGFX | TFT a colori | Veloce, riconosce molte schede con display integrato |
 | LVGL | Interfacce complete | Pulsanti, liste, grafici, animazioni, temi |
 
+Q: Dov'è il punto (0, 0) su un display?
++ Nell'angolo in alto a sinistra
+- Al centro
+- Nell'angolo in basso a sinistra
+= La x cresce verso destra e la y verso il basso, al contrario dei grafici di matematica.
+
 ## Esercizi
 
 E: Su uno schermo 128 × 64, quali sono le coordinate del pixel al centro e di quello in basso a sinistra?
@@ -361,6 +367,12 @@ Tu descrivi gli oggetti e che cosa succede quando vengono toccati.
 La libreria si occupa di disegnarli, di aggiornare solo le parti cambiate e di gestire il tocco.
 Richiede più memoria: è adatta all'ESP32, non a un Arduino Uno.
 
+Q: Perché conviene gestire un menu come macchina a stati?
+- Perché usa meno memoria
+- Perché è obbligatorio con i display touch
++ Perché in ogni momento si sa in quale schermata si è e quali comandi valgono
+= Ogni schermata è uno stato, ogni tocco un passaggio da uno stato all'altro.
+
 ## Esercizi
 
 E: In un menu con 6 voci, che espressione fa tornare la selezione alla prima voce dopo l'ultima?
@@ -401,6 +413,14 @@ display.drawBitmap(60, 28, CUORE, 8, 8, SSD1306_WHITE);   // x, y, dati, larghez
 Su un Arduino Uno è indispensabile.
 
 Per convertire un'immagine vera si usa uno strumento come **image2cpp**, che produce l'array da incollare nello sketch.
+
+Qui puoi disegnare un'icona e ottenere l'array già pronto.
+
+{{demo:bitmap}}
+
+Ogni riga della griglia diventa due byte, e ogni punto acceso è un bit a 1.
+La prima riga del cuore, per esempio, è tutta spenta: 0x00, 0x00.
+Lo stesso disegno, a destra, si muove su un display: abbassa i fotogrammi al secondo e il movimento diventa a scatti.
 
 ## Quanto occupa un'immagine
 
@@ -571,6 +591,12 @@ display.display();
 ```
 
 Il limite è la memoria: ogni fotogramma occupa spazio nella flash.
+
+Q: Quanti byte occupa un'immagine monocromatica di 16 × 16 punti?
+- 256
++ 32
+- 16
+= Ogni punto è un bit: 256 bit diviso 8 fa 32 byte.
 
 ## Esercizi
 

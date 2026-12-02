@@ -96,6 +96,15 @@ void loop() {
 **La mediana.** Si prendono alcune letture, si ordinano e si tiene quella centrale.
 Elimina i valori isolati completamente sbagliati, che la media invece si porterebbe dietro.
 
+Qui puoi provare tre filtri sulla stessa serie di letture.
+
+{{demo:smooth}}
+
+Alza la forza del filtro: la curva arancione diventa più liscia, ma segue il gradino sempre più in ritardo.
+Non esiste il filtro perfetto: si sceglie un compromesso tra pulizia e prontezza.
+Attiva poi i disturbi isolati, quelli che arrivano quando un motore parte o un contatto fa una scintilla.
+La media li spalma sulle letture vicine; la mediana li scarta del tutto.
+
 ## Ogni quanto leggere
 
 Leggere più spesso di quanto il sensore riesca ad aggiornarsi non serve.
@@ -118,6 +127,12 @@ La maggior parte dei sensori si compra montata su una schedina, detta **breakout
 Sopra ci sono il sensore, i condensatori che gli servono e spesso un regolatore e i pull-up.
 
 Controlla sempre a quale tensione va alimentata la schedina, che può essere diversa da quella del sensore nudo.
+
+Q: Che differenza c'è tra risoluzione e accuratezza?
++ La risoluzione è il passo più piccolo che si distingue, l'accuratezza quanto la misura è vicina al vero
+- Sono la stessa cosa
+- La risoluzione riguarda solo i sensori digitali
+= Un sensore può mostrare molti decimali ed essere comunque sbagliato di un grado.
 
 ## Esercizi
 
@@ -200,6 +215,8 @@ void loop() {
 }
 ```
 
+{{sim:ds18b20}}
+
 ## DHT11 e DHT22
 
 Sono i sensori dei kit per principianti.
@@ -234,6 +251,8 @@ void loop() {
 }
 ```
 
+{{sim:dht4}}
+
 ## Il BME280
 
 Misura temperatura, umidità e pressione atmosferica in un chip di pochi millimetri, via I2C.
@@ -260,6 +279,8 @@ void loop() {
   delay(2000);
 }
 ```
+
+{{sim:bme280}}
 
 !!! warning "BME280 o BMP280?"
     Sono quasi identici, e spesso vengono venduti l'uno per l'altro.
@@ -294,6 +315,12 @@ float puntoDiRugiada(float t, float u) {
 - **All'ombra e con aria che circola**, per le misure all'esterno.
 - **Lascia assestare.** Dopo l'accensione molti sensori impiegano qualche minuto a stabilizzarsi.
 - **L'umidità deriva.** I sensori di umidità perdono precisione col tempo, soprattutto se restano a lungo in ambienti molto umidi.
+
+Q: Ogni quanto si può leggere un DHT22?
+- Mille volte al secondo
++ Non più di una volta ogni due secondi
+- Solo una volta al minuto
+= È un sensore lento: lette troppo in fretta, le misure falliscono.
 
 ## Esercizi
 
@@ -341,6 +368,8 @@ void loop() {
 }
 ```
 
+{{sim:ldr-a0}}
+
 Costa pochissimo, ma è lenta e imprecisa.
 Va bene per decidere "c'è luce o no", non per una misura.
 
@@ -368,6 +397,8 @@ void loop() {
   delay(500);
 }
 ```
+
+{{sim:ldr-led9}}
 
 Le due soglie sono l'isteresi vista nel capitolo sugli [ingressi analogici](@ingressi-analogici).
 
@@ -411,6 +442,8 @@ void loop() {
   delay(1000);
 }
 ```
+
+{{sim:bh1750}}
 
 ## Fotodiodi e fototransistor
 
@@ -457,6 +490,12 @@ Con il codice di ogni tasto puoi comandare il tuo progetto con un vecchio teleco
 
 Sensori come il TCS34725 misurano separatamente rosso, verde e blu, via I2C.
 Servono per riconoscere un colore o misurare la temperatura di colore di una luce.
+
+Q: Che cosa succede alla resistenza di una fotoresistenza quando aumenta la luce?
++ Diminuisce
+- Aumenta
+- Non cambia
+= Al buio vale centinaia di kiloohm o più, in piena luce scende a poche centinaia di ohm.
 
 ## Esercizi
 
@@ -536,6 +575,8 @@ void loop() {
 }
 ```
 
+{{sim:sonar}}
+
 !!! warning "Con l'ESP32"
     Il pin Echo dell'HC-SR04 esce a 5 V.
     Va abbassato a 3,3 V con un partitore prima di entrare nell'ESP32.
@@ -609,6 +650,20 @@ float percentuale = livello / ALTEZZA_SERBATOIO * 100.0;
 
 Per l'esterno si usa la versione impermeabile JSN-SR04T.
 
+## Sfide nel simulatore
+
+E: Nello sketch del sensore a ultrasuoni sposta l'ostacolo con il cursore. Fino a che distanza il sensore misura, e che cosa stampa oltre?
+S: Fino a 4 metri circa. Più lontano non torna nessuna eco: `pulseIn` aspetta i suoi 30 ms, restituisce 0 e la funzione stampa −1.
+
+E: Trasforma lo sketch in un sensore di parcheggio: scrivi STOP quando l'ostacolo è a meno di 20 cm.
+S: Nel `loop` salva la misura in una variabile, `float d = misuraCm();`, e aggiungi `if (d > 0 && d < 20) Serial.println("STOP");`.
+
+Q: Come misura la distanza un HC-SR04?
+- Misura l'intensità della luce riflessa
+- Usa un raggio laser
++ Cronometra quanto ci mette un suono ad andare e tornare
+= Il tempo va diviso per due: il suono fa la strada due volte.
+
 ## Esercizi
 
 E: Un HC-SR04 restituisce un impulso di 2900 µs. A che distanza è l'oggetto?
@@ -660,6 +715,8 @@ void loop() {
   delay(200);
 }
 ```
+
+{{sim:pir2}}
 
 Sul modulo ci sono due trimmer: uno regola la sensibilità, l'altro il tempo per cui l'uscita resta alta dopo l'ultimo movimento.
 
@@ -787,6 +844,12 @@ Gli encoder magnetici come l'AS5600 misurano l'angolo assoluto di un magnete, co
 - **Sensore di inclinazione**: una sferetta metallica che chiude un contatto.
 - **Sensore a effetto Hall** (A3144): rileva un magnete, e serve per contare i giri di una ruota.
 - **Reed**: un contatto in un'ampolla di vetro che si chiude vicino a un magnete. È il sensore delle porte negli antifurti.
+
+Q: Che cosa misura un giroscopio?
++ La velocità con cui ruota
+- L'inclinazione rispetto alla verticale
+- La distanza percorsa
+= L'angolo si ottiene sommando nel tempo le sue misure, e per questo piano piano deriva.
 
 ## Esercizi
 

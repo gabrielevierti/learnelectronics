@@ -158,6 +158,12 @@ The array is used as a ring: the oldest position is overwritten by the new readi
 | LovyanGFX | Colour TFTs | Fast, recognizes many boards with built-in displays |
 | LVGL | Complete interfaces | Buttons, lists, charts, animations, themes |
 
+Q: Where is the point (0, 0) on a display?
++ In the top left corner
+- In the centre
+- In the bottom left corner
+= x grows to the right and y grows downwards, the opposite of graphs in maths.
+
 ## Exercises
 
 E: On a 128 × 64 screen, what are the coordinates of the centre pixel and of the bottom left one?
@@ -361,6 +367,12 @@ You describe the objects and what happens when they are touched.
 The library takes care of drawing them, updating only the parts that changed and handling touch.
 It needs more memory: it suits the ESP32, not an Arduino Uno.
 
+Q: Why is it worth handling a menu as a state machine?
+- Because it uses less memory
+- Because it is compulsory with touch displays
++ Because at every moment you know which screen you are on and which commands apply
+= Every screen is a state, every touch a move from one state to another.
+
 ## Exercises
 
 E: In a menu with 6 items, which expression makes the selection wrap to the first item after the last?
@@ -401,6 +413,14 @@ display.drawBitmap(60, 28, HEART, 8, 8, SSD1306_WHITE);   // x, y, data, width, 
 On an Arduino Uno that is essential.
 
 To convert a real image use a tool such as **image2cpp**, which produces the array to paste into the sketch.
+
+Here you can draw an icon and get the array ready-made.
+
+{{demo:bitmap}}
+
+Every row of the grid becomes two bytes, and every lit dot is a bit set to 1.
+The first row of the heart, for example, is all off: 0x00, 0x00.
+The same drawing, on the right, moves on a display: lower the frames per second and the motion turns jerky.
 
 ## How much an image takes
 
@@ -571,6 +591,12 @@ display.display();
 ```
 
 The limit is memory: every frame takes space in flash.
+
+Q: How many bytes does a monochrome image of 16 × 16 dots take?
+- 256
++ 32
+- 16
+= Every dot is one bit: 256 bits divided by 8 makes 32 bytes.
 
 ## Exercises
 

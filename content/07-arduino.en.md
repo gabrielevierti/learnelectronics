@@ -21,6 +21,10 @@ It holds everything it needs.
 Compared with a computer it is very slow and has very little memory.
 In return it costs a few euros, draws very little, starts instantly and talks directly to electronics.
 
+Inside that black chip are all the pieces of a computer.
+
+{{demo:mcu}}
+
 ## Microcontroller and microprocessor
 
 A **microprocessor**, like the one in a PC or a Raspberry Pi, is just the CPU.
@@ -82,6 +86,8 @@ They can also be used as digital pins.
 | GND | Ground |
 | VIN | Input for an external 7 to 12 V supply |
 
+{{fig:unopinout}}
+
 ## The other boards
 
 | Board | For |
@@ -104,6 +110,12 @@ Compatible boards often use a CH340 USB converter.
 If the port does not appear, its driver must be installed.
 
 With the board recognized, you are ready for the [first sketch](@primo-sketch).
+
+Q: Where does the sketch go when you upload it to the board?
+- Into the RAM
++ Into the flash memory
+- Into the EEPROM
+= Flash keeps the program even without power; RAM holds the variables while it runs.
 
 === first-sketch | The First Sketch
 A program for Arduino is called a sketch.
@@ -140,6 +152,25 @@ void loop() {
   delay(1000);                       // waits one second
 }
 ```
+
+{{sim:uno}}
+
+The thing above is not a picture: it is a simulated Arduino Uno, and the sketch can be edited.
+Press **Run** and watch the “L” LED on the board.
+
+- The code is yours: change a number, press Run again and see the effect at once.
+- **Slow motion** runs one statement at a time and highlights the line the program is on.
+- **Pause** and **One step** do the same by hand, one statement per click.
+- If you make a typing mistake, the simulator points at the line and explains the error, as the compiler does but in plainer words.
+- **Restore the code** puts back the sketch of the lesson.
+
+You will find it again in many lessons, each time with the right parts already wired.
+On the [simulator](@simulator) page you can instead build the circuit you want.
+
+!!! note "What is simulated and what is not"
+    The simulator really runs your program, with the timing and the limits of an Arduino Uno: an `int` goes up to 32,767, an input left unconnected reads random values, buttons bounce.
+    It does not simulate the currents and voltages of the circuit: an LED without a resistor does not burn out here.
+    For that there are the laws of the first chapters, and the multimeter.
 
 `LED_BUILTIN` is the name of the pin the on-board LED is connected to, 13 on the Uno.
 
@@ -234,6 +265,25 @@ Now the same program with an LED on the breadboard.
 In the code replace `LED_BUILTIN` with `9`.
 The reason for 220 Ω is in the chapter on [LEDs](@led).
 
+Q: How many times does the `setup()` function run?
+- On every pass of the program
++ Once only, at power-up or after a reset
+- Never: it is only for the compiler
+= `setup` prepares the board once; then `loop` repeats forever.
+
+## Challenges in the simulator
+
+Go back to the sketch of the blinking LED and try changing it.
+
+E: Make the LED blink five times a second.
+S: A whole blink has to last 200 ms: change the two `delay(1000)` into `delay(100)`.
+
+E: Make a “heartbeat” blink: a short flash, then a long pause.
+S: Use two different times: `delay(100)` after `HIGH` and `delay(900)` after `LOW`.
+
+E: Delete the second `delay` and press Run. The LED looks always on: why?
+S: It is not always on: it is switched off and back on a few millionths of a second later, too fast for the eye to notice. In slow motion you can see it happen.
+
 ## Exercises
 
 E: Change Blink so the LED stays on for 100 ms and off for 900 ms.
@@ -308,6 +358,8 @@ void loop() {
 }
 ```
 
+{{sim:button2-led9}}
+
 ## Detecting the press
 
 The program above keeps the LED on while you hold the button.
@@ -340,6 +392,8 @@ void loop() {
 }
 ```
 
+{{sim:button2-led9}}
+
 Each press toggles the LED.
 The change from one level to the other is called an **edge**: falling from HIGH to LOW, rising from LOW to HIGH.
 
@@ -355,6 +409,23 @@ Anything that gives two levels is read the same way.
 !!! warning "Mind the voltages"
     An input only withstands voltages between 0 V and its supply.
     A 12 V signal must first be lowered with a divider or isolated with an optocoupler.
+
+Q: With `INPUT_PULLUP` and a button wired to ground, what does `digitalRead` read while you hold the button down?
++ LOW
+- HIGH
+- A random value
+= The button connects the pin to ground. At rest it is the internal resistor that keeps it HIGH: that is why the logic is inverted.
+
+## Challenges in the simulator
+
+E: In the first sketch with the simulator, reverse the behaviour: LED on at rest, off while you hold the button.
+S: Swap `HIGH` and `LOW` in the two `digitalWrite` calls. Or replace the whole `if` with `digitalWrite(LED, digitalRead(BUTTON));`.
+
+E: In the second sketch delete `delay(30);` and press the button ten times or so. Now and then the LED does not change: what happened?
+S: The contacts of the button bounce, and the simulator reproduces it: within a few milliseconds the program sees two presses and flips the LED twice. The `delay(30)` was there to let the bounces pass.
+
+E: In the first sketch, make the LED blink only while the button is pressed.
+S: Inside the `if` write `digitalWrite(LED, HIGH); delay(150); digitalWrite(LED, LOW); delay(150);` and leave the `else` as it is.
 
 ## Exercises
 
@@ -404,6 +475,8 @@ void loop() {
 }
 ```
 
+{{sim:pot-a0}}
+
 Open the **Serial Monitor** and turn the knob: the values go from 0 to 1023.
 
 ## Rescaling with map
@@ -451,6 +524,8 @@ void loop() {
 }
 ```
 
+{{sim:ldr-led9}}
+
 ## Hysteresis
 
 The program above has a flaw.
@@ -487,6 +562,23 @@ It is the same principle as a home thermostat.
 - The voltage on the pin must never leave the range between 0 V and the supply.
 - Accuracy depends on the reference, which is usually the supply itself.
 - An analog input left unconnected gives random values, like a floating digital pin.
+
+Q: On an Arduino Uno powered at 5 V, `analogRead` returns 512. What voltage is on the pin?
+- 5 V
++ About 2.5 V
+- 512 mV
+= 512 is half of 1024, so the voltage is half of 5 V.
+
+## Challenges in the simulator
+
+E: In the potentiometer sketch turn the knob until the serial monitor writes 2.50 V. What number does `analogRead` read?
+S: 512, that is half of 1024: the knob is halfway.
+
+E: Still there, tick “plot” in the serial monitor and move the knob back and forth. There are two lines: which ones?
+S: One is the value read, from 0 to 1023. The other is the voltage, from 0 to 5: it looks flat because it shares the scale with the first.
+
+E: In the photoresistor sketch lower the light: at what point does the LED come on? Then make it come on only when it is almost dark.
+S: It comes on when the reading drops below `THRESHOLD`, that is below 400: that happens with the light around 60%. For darkness lower the threshold, to 100 for example.
 
 ## Exercises
 
@@ -572,6 +664,8 @@ void loop() {
 }
 ```
 
+{{sim:uno}}
+
 Type `1` or `0` in the Serial Monitor and press Enter: the LED obeys.
 
 ## Reading numbers and commands
@@ -621,6 +715,23 @@ On the Uno serial uses pins 0 (RX) and 1 (TX), the same ones connected to the US
 If you connect something else to them, uploading sketches can fail.
 
 How the protocol works on the wire, bit by bit, is covered in the chapter on the [UART](@uart).
+
+Q: Strange symbols appear in the serial monitor instead of text. What is the most likely cause?
++ The speed of the monitor differs from the one written in `Serial.begin`
+- The USB cable is too long
+- A semicolon is missing in the sketch
+= Whoever sends and whoever receives must use the same speed, 9600 baud for example. Without a semicolon the sketch would not even upload.
+
+## Challenges in the simulator
+
+E: Run the sketch with the simulator, type 1 in the field under the serial monitor and press Enter. Then try 0. What does the “L” LED on the board do?
+S: With 1 it turns on, with 0 it turns off: every character you type reaches the program, which reads it with `Serial.read()`.
+
+E: Add a command: with the letter t the LED changes state.
+S: After the two `if` lines add `if (c == 't') digitalWrite(LED_BUILTIN, !digitalRead(LED_BUILTIN));`. On an output pin `digitalRead` returns the last value written.
+
+E: Make the program answer: after every command it has to write “on” or “off”.
+S: Turn each `if` into a block with curly brackets and add `Serial.println("on");` or `Serial.println("off");` inside.
 
 ## Exercises
 
@@ -687,6 +798,8 @@ void loop() {
   // here the program is free to do other things, thousands of times a second
 }
 ```
+
+{{sim:led9}}
 
 `loop()` runs extremely fast.
 Almost always the condition is false and nothing happens.
@@ -782,6 +895,23 @@ In simple programs, in `setup()`, and for very short pauses.
 A `delay(10)` never hurt anyone.
 The problem is long `delay()` calls inside `loop()`.
 
+Q: Why does `delay()` become a problem when the program has to do two things at once?
++ Because while it waits it checks nothing else
+- Because it uses more current
+- Because after a while it freezes
+= During a `delay` the program stands still: it reads no buttons and updates nothing.
+
+## Challenges in the simulator
+
+E: Tick “slow motion” and watch the global variables while the program runs. Which ones change only once a second?
+S: `lastChange` and `isOn`: they change only when the condition of the `if` is true. The rest of the time `loop` spins idle, and that is what leaves it free to do other things.
+
+E: Write `int lastChange` instead of `unsigned long lastChange` and let the program run for forty seconds. What happens?
+S: For half a minute everything works. Then `millis()` goes past 32,767, the value no longer fits in an `int` and turns negative: the difference always comes out huge, the condition is always true and the LED changes state on every pass, so fast that it looks half lit.
+
+E: Add a second LED that blinks on its own every 300 ms. To try it open the [simulator](@simulator) and put two LEDs on pins 9 and 10.
+S: It takes a second pair of variables, for example `lastChange2` and `isOn2`, and a second `if` like the first one with an interval of 300. The two `if` blocks do not wait for each other.
+
 ## Exercises
 
 E: Why write `millis() - last >= interval` and not `millis() >= last + interval`?
@@ -838,6 +968,8 @@ void loop() {
   delay(1000);   // the interrupt fires even during the delay
 }
 ```
+
+{{sim:button2}}
 
 The third parameter says which event fires the interrupt.
 
@@ -931,6 +1063,20 @@ void IRAM_ATTR countPress() {
 }
 ```
 
+## Challenges in the simulator
+
+E: Press the button just once and look at the count. Did it always go up by one?
+S: No: it often goes up by two or three. They are the bounces of the contacts, and the interrupt sees them all.
+
+E: Make the ISR ignore presses that come too close together.
+S: Add a variable `volatile unsigned long last = 0;` at the top, and in the ISR count only if enough time has passed: `if (millis() - last > 50) { count++; last = millis(); }`.
+
+Q: Why must a variable used inside an interrupt be declared volatile?
++ Because it can change at any moment, and the compiler has to know
+- Because it takes less memory
+- Because it becomes faster
+= Without volatile the compiler may use an old copy of the value.
+
 ## Exercises
 
 E: Why must a variable modified in an ISR be declared `volatile`?
@@ -941,3 +1087,198 @@ S: Serial printing is slow and itself relies on interrupts, which are suspended 
 
 E: A sensor sends one pulse per wheel revolution. How do you measure revolutions per minute?
 S: An ISR on `RISING` increments a `volatile` counter. In `loop()`, once a second, copy the counter with interrupts suspended, clear it and multiply the value by 60.
+
+=== common-mistakes | The most common mistakes
+
+Every program has mistakes in it, even those written by people who have been programming for twenty years.
+The difference between a beginner and an expert is how fast they find them.
+This chapter collects the ones everybody runs into with Arduino: each has a sketch that reproduces it in the simulator.
+
+## Mistakes the compiler finds
+
+These are the easiest: the program does not even start, and a message says where to look.
+
+| Message | What happened |
+| --- | --- |
+| A semicolon is missing | Every statement ends with `;`. The line reported is sometimes the one after the mistake |
+| A variable was never declared | A misspelt name, or one with different capitals: `Led` and `led` are two different names |
+| A curly bracket is missing | Every `{` needs its `}`. Indenting the code well makes them visible at a glance |
+| Unknown function | `digitalwrite` does not exist: it is `digitalWrite`, with a capital W |
+
+The sketch below contains three of them.
+Press Run, read the message, fix it and try again until the “L” LED blinks.
+
+```cpp
+const int LED = 13;
+
+void setup() {
+  pinMode(led, OUTPUT);
+}
+
+void loop() {
+  digitalwrite(LED, HIGH);
+  delay(300);
+  digitalWrite(LED, LOW)
+  delay(300);
+}
+```
+
+{{sim:uno}}
+
+## The wrong equals sign
+
+These are worse: the program starts, but does something else.
+A single `=` assigns a value; comparing takes two.
+
+```cpp
+const int BUTTON = 2;
+const int LED = 9;
+
+void setup() {
+  pinMode(BUTTON, INPUT_PULLUP);
+  pinMode(LED, OUTPUT);
+}
+
+void loop() {
+  int state = digitalRead(BUTTON);
+  if (state = LOW) {              // it should be ==
+    digitalWrite(LED, HIGH);
+  } else {
+    digitalWrite(LED, LOW);
+  }
+}
+```
+
+{{sim:button2-led9}}
+
+The LED never lights up, whatever you do to the button.
+`state = LOW` puts zero into `state`, and zero counts as “false”: the program always ends up in the `else`.
+The real compiler does not complain, at most it warns; the simulator points it out.
+
+## Numbers that overflow
+
+On an Arduino Uno an `int` takes 16 bits: it goes from −32,768 to 32,767.
+If the result of a calculation goes past the limit there is no error: the number starts again from the other end.
+
+```cpp
+void setup() {
+  Serial.begin(9600);
+
+  int seconds = 60 * 60;               // 3600: it fits
+  int milliseconds = seconds * 1000;   // 3,600,000: it does not fit
+  Serial.println(milliseconds);
+
+  long correct = 3600L * 1000;         // the L asks for a 32-bit calculation
+  Serial.println(correct);
+}
+
+void loop() {}
+```
+
+{{sim:uno}}
+
+The first line printed is a meaningless number, the second is right.
+For times in milliseconds always use `unsigned long`, which goes beyond four billion.
+
+## Division between whole numbers
+
+If you divide two whole numbers the result is whole: the part after the decimal point is thrown away, not rounded.
+
+```cpp
+void setup() {
+  Serial.begin(9600);
+
+  int reading = 512;
+  float wrong = reading / 1024 * 5;      // 512 / 1024 is 0
+  float right = reading * 5.0 / 1024;    // the 5.0 makes the whole calculation decimal
+
+  Serial.println(wrong);
+  Serial.println(right);
+}
+
+void loop() {}
+```
+
+{{sim:uno}}
+
+One number with a decimal point, such as `5.0`, is enough for the calculation to be done with decimals.
+The order matters: the conversion has to come before the division.
+
+## The input left floating
+
+An input connected to nothing does not read zero: it reads whatever happens to be there.
+
+```cpp
+const int BUTTON = 2;
+
+void setup() {
+  pinMode(BUTTON, INPUT);            // the pull-up is missing
+  pinMode(LED_BUILTIN, OUTPUT);
+}
+
+void loop() {
+  digitalWrite(LED_BUILTIN, digitalRead(BUTTON) == LOW);
+  delay(100);
+}
+```
+
+{{sim:button2}}
+
+The “L” LED turns on and off by itself.
+The button connects the pin to ground when it is pressed, but when it is released the pin is connected to nothing.
+Change `INPUT` into `INPUT_PULLUP` and the LED obeys again.
+The chapter on [pull-up resistors](@pull-up-and-pull-down) covers it.
+
+## The forgotten pinMode
+
+```cpp
+const int LED = 9;
+
+void setup() {
+  // pinMode(LED, OUTPUT); is missing
+}
+
+void loop() {
+  digitalWrite(LED, HIGH);
+  delay(500);
+  digitalWrite(LED, LOW);
+  delay(500);
+}
+```
+
+{{sim:led9}}
+
+Without `pinMode` the pin stays an input.
+`digitalWrite(LED, HIGH)` on an input only switches on the internal pull-up resistor: on a real board the LED glows faintly, here it stays dark.
+It is one of the hardest mistakes to spot, because the code looks right.
+
+## A method for finding them
+
+- **Read the message.** It names the line, and it almost always tells the truth.
+- **Make the program talk.** A `Serial.println` in the right place shows what value a variable really has, which is often not the one you think.
+- **Split the problem.** If nothing works, try one piece at a time: first the LED alone, then the button alone, then together.
+- **Change one thing only.** If you change three and it works, you do not know which one was right.
+- **Slow down.** In the simulator, “slow motion” shows line by line which way the program goes.
+
+Q: What does `Serial.println(7 / 2);` print?
+- 3.50
++ 3
+- 4
+= They are two whole numbers: the division throws the decimal part away, without rounding.
+
+Q: On an Arduino Uno, what is `x` after `int x = 32767; x = x + 1;`?
+- 32768
+- 0
++ −32768
+= A 16-bit `int` cannot hold 32,768: the count starts again from the lowest number.
+
+## Exercises
+
+E: A sketch contains `if (temperature = 30)`. What does it really do?
+S: It assigns 30 to `temperature` and then takes the condition as true, because 30 is not zero. The block always runs, and the measurement is lost.
+
+E: Why does `delay(30 * 1000)` work while `delay(60 * 1000)` does not?
+S: Numbers written in the program are `int`, and the product is worked out in 16 bits: 30,000 fits, 60,000 does not, and it overflows into a negative number that `delay` takes as a very long time. Write `60 * 1000UL`.
+
+E: An LED wired to pin 7 does not change brightness with `analogWrite(7, 100)`. Why?
+S: Pin 7 has no PWM: `analogWrite` only takes it all the way to 0 V or all the way to 5 V. Move the LED to a pin with a tilde: 3, 5, 6, 9, 10 or 11.

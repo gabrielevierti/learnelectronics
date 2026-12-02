@@ -29,6 +29,18 @@ Per le batterie al litio è espressa in **C**: una cella da 2000 mAh con scarica
 | LiFePO4 | 3,2 V | Sì | Molto sicura, dura migliaia di cicli |
 | Piombo | 2 V (12 V in blocco) | Sì | Pesante, economica |
 
+## Come si scarica una batteria
+
+La tensione di una batteria non resta ferma: scende man mano che si scarica, e ogni chimica lo fa a modo suo.
+La curva tratteggiata è la batteria a riposo; quella arancione è la stessa batteria mentre eroga corrente.
+
+{{demo:discharge}}
+
+Più corrente chiedi, più la tensione si siede: è la resistenza interna.
+Sposta la soglia sotto cui il tuo circuito si spegne.
+Se è troppo alta, il circuito smette di funzionare quando nella batteria c'è ancora molta carica.
+Prova l'alcalina con un carico pesante, poi la pila a bottone: capirai perché non vanno bene per i motori.
+
 ## Le celle al litio
 
 Sono le più usate, per la quantità di energia che contengono.
@@ -128,6 +140,12 @@ Per un sensore che consuma pochissimo, due stilo alcaline o una cella al litio p
 
 La **CR2032** contiene circa 220 mAh ma eroga volentieri solo pochi milliampere.
 Va bene per un sensore BLE, non per un ESP32 con il Wi-Fi.
+
+Q: Che cosa indica la capacità di una batteria, in mAh?
+- La tensione massima
+- La corrente massima
++ Quanta carica contiene: la corrente che dà moltiplicata per il tempo
+= Una batteria da 2000 mAh dà 2000 mA per un'ora, o 200 mA per dieci.
 
 ## Esercizi
 
@@ -269,6 +287,12 @@ Un buon ingresso di alimentazione ha tre difese.
 - **Contro l'inversione di polarità**: un diodo Schottky in serie, o meglio un MOSFET a canale P, che non spreca tensione.
 - **Contro le sovracorrenti**: un fusibile, anche di tipo ripristinabile.
 - **Contro i picchi di tensione**: un diodo TVS, che li taglia.
+
+Q: Dove finisce la tensione in più in un regolatore lineare?
++ In calore
+- Torna alla batteria
+- Nel condensatore di uscita
+= Dissipa la differenza di tensione moltiplicata per la corrente: con salti grandi conviene un regolatore switching.
 
 ## Esercizi
 
@@ -415,6 +439,12 @@ Il modulo CN3791 insegue anche il punto di massima potenza del pannello.
 3. Trova la voce che pesa di più.
 4. Riduci quella.
 5. Ripeti.
+
+Q: Che cosa allunga di più la vita della batteria in un sensore che misura ogni dieci minuti?
+- Usare un LED più piccolo
++ Dormire tra una misura e l'altra
+- Accorciare i fili
+= Conta la corrente media: pochi secondi sveglio e il resto in deep sleep la abbattono di centinaia di volte.
 
 ## Esercizi
 

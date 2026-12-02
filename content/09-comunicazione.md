@@ -131,6 +131,12 @@ void loop() {
 
 Quando i dispositivi sono tanti, servono i bus: [I2C](@i2c) e [SPI](@spi).
 
+Q: Come vanno collegati TX e RX tra due dispositivi?
++ Incrociati: il TX dell'uno al RX dell'altro
+- TX con TX e RX con RX
+- Tutti e quattro insieme
+= Quello che uno trasmette, l'altro deve riceverlo. E serve la massa in comune.
+
 ## Esercizi
 
 E: Hai collegato TX con TX e RX con RX e non ricevi niente. Perché?
@@ -159,6 +165,8 @@ Tutti i dispositivi si collegano in parallelo alle stesse due linee, più alimen
 | --- | --- | --- |
 | Arduino Uno | A4 | A5 |
 | ESP32 | 21 | 22 |
+
+{{fig:i2cbus}}
 
 ## Controller e dispositivi
 
@@ -192,6 +200,14 @@ Molti hanno un ponticello per sceglierne uno alternativo.
 5. Il controller genera la condizione di **stop**.
 
 Se nessuno risponde all'indirizzo, il controller riceve un **NACK**: il dispositivo non c'è, o l'indirizzo è sbagliato.
+
+Qui sotto c'è uno scambio completo, disegnato bit per bit.
+
+{{demo:i2cframe}}
+
+Cambia l'indirizzo e guarda il primo byte: i sette bit dell'indirizzo vengono spostati a sinistra, e l'ottavo dice se si scrive o si legge.
+Poi togli la spunta a «Il dispositivo c'è».
+Nessuno tiene bassa SDA al nono colpo di clock, e lo scambio finisce lì: è così che il controller capisce che a quell'indirizzo non c'è nessuno.
 
 ## Le resistenze di pull-up
 
@@ -235,6 +251,8 @@ void setup() {
 void loop() {}
 ```
 
+{{sim:i2c}}
+
 Se non trova niente, il problema è nei collegamenti e non nel tuo codice.
 
 ## Leggere un registro
@@ -274,6 +292,12 @@ Con fili lunghi più di qualche decina di centimetri cominciano gli errori: si a
 Se servono più sensori con lo stesso indirizzo, si usa un **multiplexer** come il TCA9548A.
 Divide il bus in otto rami, e si sceglie di volta in volta con quale parlare.
 
+Q: Come fa il controller I2C a scegliere con quale dispositivo parlare?
+- Con un filo dedicato a ogni dispositivo
++ Con l'indirizzo, mandato all'inizio di ogni scambio
+- Parla sempre con tutti
+= Sui due fili ci sono tutti: risponde solo chi riconosce il proprio indirizzo.
+
 ## Esercizi
 
 E: Lo scanner non trova nessun dispositivo. Elenca tre possibili cause.
@@ -306,6 +330,8 @@ Sui moduli i nomi cambiano spesso: MOSI può chiamarsi SDI, DIN o SDA, MISO può
 | Arduino Uno | 11 | 12 | 13 | 10 |
 | ESP32 | 23 | 19 | 18 | 5 |
 
+{{fig:spibus}}
+
 ## Come si sceglie il dispositivo
 
 Non ci sono indirizzi.
@@ -328,6 +354,15 @@ Trasmissione e ricezione avvengono insieme: per ogni byte inviato se ne riceve u
 Controller e dispositivo devono essere d'accordo su due dettagli del clock: il livello a riposo e il fronte su cui si leggono i dati.
 Le combinazioni sono quattro, numerate da 0 a 3.
 La più diffusa è la **modalità 0**, e il datasheet del dispositivo dice quale usare.
+
+La demo mostra uno scambio di un byte nelle quattro modalità.
+
+{{demo:spi}}
+
+Fai avanzare il clock un colpo alla volta e guarda i due registri in basso.
+A ogni colpo il bit più a sinistra del controller esce su MOSI ed entra nel dispositivo, mentre quello del dispositivo fa il percorso opposto su MISO.
+Dopo otto colpi i due byte si sono scambiati di posto.
+Cambiando modalità cambiano solo il livello di riposo del clock e il fronte su cui si legge.
 
 ## Nel codice
 
@@ -412,6 +447,12 @@ Con un Arduino a 5 V serve un modulo con il convertitore di livello integrato.
 
 **USB.** Molto più complesso.
 Le schede con USB nativa, come ESP32-S3 e Raspberry Pi Pico, possono presentarsi al computer come tastiera, mouse o dispositivo MIDI.
+
+Q: A che cosa serve il filo CS?
+- A dare il clock
+- A portare i dati verso il controller
++ A scegliere il dispositivo con cui parlare
+= Ogni dispositivo ha il suo CS: quello attivo è quello tenuto basso.
 
 ## Esercizi
 

@@ -47,6 +47,18 @@ Un diodo non segue la legge di Ohm.
 Sotto la soglia non passa quasi niente, sopra la soglia la corrente sale ripidissima.
 Per questo va sempre limitata da qualcos'altro nel circuito.
 
+## La curva di un diodo
+
+Un diodo non segue la legge di Ohm: la sua corrente non cresce in proporzione alla tensione.
+Sotto la soglia non passa quasi nulla; appena sopra, la corrente sale ripidissima.
+
+{{demo:diode}}
+
+Porta la tensione da 0,5 a 0,8 V con il diodo al silicio: in tre decimi di volt si passa da quasi niente al fondo scala.
+Ecco perché un LED collegato direttamente a una batteria si brucia: non c'è niente che fermi la corrente.
+Prova poi i LED: la soglia del blu è molto più alta di quella del rosso.
+Con lo Zener vai in negativo: a 5,1 V in inversa comincia a condurre, ed è proprio lì che lo si fa lavorare.
+
 ## I limiti
 
 Ogni diodo ha due valori massimi da rispettare.
@@ -74,6 +86,18 @@ Superata una tensione precisa, scritta nella sua sigla, comincia a condurre e ma
 
 Uno Zener da 3,3 V con una resistenza in serie taglia qualunque tensione più alta a 3,3 V.
 Si usa per proteggere un ingresso e per creare tensioni di riferimento.
+
+Q: Su quale terminale è la fascia stampata su un diodo?
+- Sull'anodo
+- Non indica niente
++ Sul catodo
+= La corrente passa dall'anodo al catodo: la fascia segna il lato da cui esce.
+
+Q: Quanta tensione cade su un diodo al silicio che conduce?
++ Circa 0,7 V
+- Circa 5 V
+- Zero
+= È la sua soglia: sotto non conduce, sopra la tensione resta quasi ferma lì.
 
 ## Esercizi
 
@@ -103,6 +127,8 @@ Come ogni diodo, ha un verso.
 - Il terminale più corto è il catodo. Dallo stesso lato il bordo della capsula è appiattito.
 
 Montato al contrario non si accende, e non si rompe.
+
+{{fig:ledanatomy}}
 
 ## La tensione diretta
 
@@ -166,6 +192,8 @@ void loop() {
 }
 ```
 
+{{sim:led9}}
+
 Il collegamento è pin 9, resistenza da 220 Ω, anodo del LED, catodo a GND.
 La resistenza può stare prima o dopo il LED: in serie la corrente è la stessa.
 
@@ -192,6 +220,18 @@ Regolando la luminosità dei tre con il [PWM](@pwm) si ottiene qualunque colore.
 
 I LED da 1 W in su assorbono centinaia di milliampere.
 Non si pilotano da un pin e non si limitano con una resistenza: servono un driver a corrente costante e un dissipatore.
+
+Q: Perché un LED ha bisogno di una resistenza in serie?
+- Per aumentare la luminosità
++ Per limitare la corrente
+- Per proteggerlo dall'elettricità statica
+= Senza qualcosa che la limiti, la corrente sale finché il LED si brucia.
+
+Q: Qual è l'anodo di un LED nuovo?
++ Il terminale più lungo
+- Il terminale più corto
+- Quello dal lato piatto
+= Gambo lungo, positivo. Il lato piatto del bordo segna invece il catodo.
 
 ## Esercizi
 
@@ -297,6 +337,18 @@ In saturazione il transistor dissipa poco: 0,2 V × 0,2 A fanno 40 mW.
 Per carichi sopra il mezzo ampere il BJT comincia a chiedere troppa corrente di base.
 A quel punto si passa al [MOSFET](@mosfet), che non ne chiede affatto.
 
+Q: In un transistor NPN usato come interruttore, che cosa comanda la corrente tra collettore ed emettitore?
++ Una piccola corrente nella base
+- La tensione sul collettore
+- La temperatura
+= Poca corrente in base ne controlla molta nel collettore.
+
+Q: A che cosa serve la resistenza sulla base?
+- A rendere il transistor più veloce
+- A proteggere il carico
++ A limitare la corrente che esce dal pin del microcontrollore
+= Senza, tra base ed emettitore c'è quasi un cortocircuito.
+
 ## Esercizi
 
 E: Un transistor con hFE = 150 deve accendere un carico da 300 mA. Qual è la corrente di base minima, e quella con margine?
@@ -364,6 +416,20 @@ Sul datasheet la Rds(on) deve essere dichiarata a una Vgs che tu sei in grado di
 | IRLZ44N, IRL540N | 5 V | Arduino a 5 V |
 | IRLB8721, AO3400 | 2,5 – 4,5 V | Anche ESP32 a 3,3 V |
 
+## Tutto acceso o tutto spento
+
+Un MOSFET usato come interruttore deve stare in uno di due stati.
+Spento non passa corrente, quindi non scalda.
+Acceso del tutto ha una resistenza di pochi millesimi di ohm, e scalda pochissimo.
+Il guaio è la via di mezzo: lì la tensione è alta e la corrente pure, e tutta quella potenza finisce in calore dentro il MOSFET.
+
+{{demo:mosfet}}
+
+Scegli l'IRF540N e porta il gate a 3,3 V, la tensione di un ESP32: resta spento.
+A 5 V si accende, ma non del tutto se il carico è pesante.
+L'IRLZ44N invece è già pienamente acceso a 3,3 V: è questo che vuol dire logic level.
+La curva azzurra è la potenza che il MOSFET deve smaltire: è alta solo nella zona di passaggio.
+
 ## Il circuito
 
 1. Source a massa.
@@ -397,6 +463,8 @@ void loop() {
 }
 ```
 
+{{sim:motor9}}
+
 ## BJT o MOSFET?
 
 | | BJT | MOSFET |
@@ -406,6 +474,18 @@ void loop() {
 | Perdite ad alta corrente | 0,2 V fissi o più | Molto basse |
 | Sensibile all'elettricità statica | Poco | Sì |
 | Uso tipico | Carichi piccoli, sotto 500 mA | Motori, strisce LED, carichi di potenza |
+
+Q: Che cosa vuol dire che un MOSFET è logic level?
+- Che funziona solo con segnali digitali
++ Che si accende del tutto già con 3,3 o 5 V sul gate
+- Che sopporta al massimo 5 V
+= Gli altri vogliono 10 V sul gate: con un microcontrollore restano accesi a metà e scaldano.
+
+Q: Rispetto a un BJT, un MOSFET si comanda…
++ in tensione, senza assorbire corrente a regime
+- in corrente, come il BJT
+- con la luce
+= Il gate è isolato: assorbe corrente solo nell'istante in cui cambia stato.
 
 ## Esercizi
 
@@ -516,6 +596,18 @@ Per amplificare il segnale debole di un microfono, di una termocoppia o di una c
 Per costruire filtri attivi.
 Per confrontare una tensione con una soglia e far scattare qualcosa.
 
+Q: Che cosa fa un operazionale usato come comparatore?
+- Somma due tensioni
+- Raddrizza una tensione alternata
++ Confronta due tensioni e manda l'uscita tutta alta o tutta bassa
+= Senza retroazione basta una differenza minuscola per mandare l'uscita a fine corsa.
+
+Q: In un amplificatore con retroazione negativa, l'operazionale cerca di…
++ tenere uguali le tensioni dei due ingressi
+- tenere l'uscita a zero
+- dare la massima tensione possibile
+= È la regola che permette di calcolare quasi tutti i circuiti con gli operazionali.
+
 ## Esercizi
 
 E: Che guadagno ha un amplificatore non invertente con Rf = 47 kΩ e R1 = 4,7 kΩ?
@@ -608,6 +700,18 @@ Con il NE555 serve sempre un condensatore da 100 nF tra alimentazione e massa, v
 - Come **watchdog** esterno, che resetta un microcontrollore bloccato.
 - Per generare un clock o un PWM in un circuito senza microcontrollore.
 - Per imparare: comparatori, soglie e carica di un condensatore si vedono tutti insieme.
+
+Q: Che cosa produce un 555 in configurazione astabile?
+- Un solo impulso
++ Un'onda quadra continua
+- Una tensione costante
+= Astabile vuol dire che non ha uno stato stabile: continua a oscillare.
+
+Q: Da che cosa dipende la frequenza di un 555 astabile?
++ Dalle resistenze e dal condensatore collegati
+- Dalla tensione di alimentazione
+- Dal carico in uscita
+= Il condensatore si carica e si scarica attraverso le resistenze: sono loro a dare il tempo.
 
 ## Esercizi
 

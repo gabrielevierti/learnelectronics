@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Five projects to try right away · learnelectronics</title>
+<meta name="description" content="Learn electronics from scratch: from Ohm&#x27;s law to robots with Arduino and ESP32, with theory, practice and interactive demos.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg viewBox='0 0 32 32' aria-hidden='true'%3E%3Crect width='32' height='32' rx='7' fill='%23fe8b3c'/%3E%3Cpath d='M4 16h5l2-6 4 12 4-12 2 6h7' fill='none' stroke='%23202a34' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<script>(function(){var t;try{t=localStorage.getItem("theme")}catch(e){}document.documentElement.dataset.theme=t||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");})();</script>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body class="">
+<a class="skip" href="#view">Skip to content</a>
+<header class="topbar">
+<button class="icon-btn" id="menu-toggle" type="button" data-aria="menu"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 4h14M2 9h14M2 14h14"/></svg></button>
+<a class="brand" href="../index.html"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#fe8b3c"/><path d="M4 16h5l2-6 4 12 4-12 2 6h7" fill="none" stroke="#202a34" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>learn<b>electronics</b></span></a>
+<div class="search" role="search"><input id="search-input" type="search" autocomplete="off" data-aria="search"><div class="search-results" id="search-results" hidden></div></div>
+<button class="icon-btn" id="search-toggle" type="button" data-aria="search"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="8" cy="8" r="5"/><path d="M12 12l4 4"/></svg></button>
+<div class="site-lang"><a href="../in-practice/projects-in-the-simulator.html" aria-current="true">EN</a><a href="../it/in-pratica/progetti-nel-simulatore.html">IT</a></div>
+<button class="icon-btn" id="theme-toggle" type="button" data-aria="theme"><svg width="18" height="18" viewBox="0 0 18 18" fill="currentColor"><path d="M9 1a8 8 0 1 0 0 16V1z"/><circle cx="9" cy="9" r="7.2" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
+<a class="icon-btn" href="https://github.com/gabrielevierti" aria-label="GitHub"><svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0a8 8 0 0 0-2.53 15.59c.4.07.55-.17.55-.38l-.01-1.49c-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.42 7.42 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48l-.01 2.2c0 .21.15.46.55.38A8 8 0 0 0 8 0z"/></svg></a>
+</header>
+<div class="layout">
+<nav class="sidebar" data-aria="chapters"><div class="nav-section"><h4>Getting Started</h4><ul><li><a data-slug="introduzione" href="../getting-started/introduction.html">Introduction</a></li><li><a data-slug="attrezzatura" href="../getting-started/equipment.html">Equipment</a></li><li><a data-slug="sicurezza" href="../getting-started/safety.html">Safety</a></li></ul></div><div class="nav-section"><h4>Fundamentals</h4><ul><li><a data-slug="tensione-corrente-resistenza" href="../fundamentals/voltage-current-resistance.html">Voltage, Current, Resistance</a></li><li><a data-slug="legge-di-ohm" href="../fundamentals/ohms-law.html">Ohm&#x27;s Law</a></li><li><a data-slug="potenza-ed-energia" href="../fundamentals/power-and-energy.html">Power and Energy</a></li><li><a data-slug="serie-e-parallelo" href="../fundamentals/series-and-parallel.html">Series and Parallel</a></li><li><a data-slug="leggi-di-kirchhoff" href="../fundamentals/kirchhoffs-laws.html">Kirchhoff&#x27;s Laws</a></li><li><a data-slug="partitore-di-tensione" href="../fundamentals/voltage-divider.html">Voltage Divider</a></li><li><a data-slug="continua-e-alternata" href="../fundamentals/dc-and-ac.html">DC and AC</a></li></ul></div><div class="nav-section"><h4>Passive Components</h4><ul><li><a data-slug="resistenze" href="../passive-components/resistors.html">Resistors</a></li><li><a data-slug="condensatori" href="../passive-components/capacitors.html">Capacitors</a></li><li><a data-slug="induttori" href="../passive-components/inductors.html">Inductors</a></li><li><a data-slug="circuiti-rc-e-filtri" href="../passive-components/rc-circuits-and-filters.html">RC Circuits and Filters</a></li></ul></div><div class="nav-section"><h4>Semiconductors</h4><ul><li><a data-slug="diodi" href="../semiconductors/diodes.html">Diodes</a></li><li><a data-slug="led" href="../semiconductors/led.html">LEDs</a></li><li><a data-slug="transistor-bjt" href="../semiconductors/bjt-transistors.html">BJT Transistors</a></li><li><a data-slug="mosfet" href="../semiconductors/mosfet.html">MOSFETs</a></li><li><a data-slug="amplificatori-operazionali" href="../semiconductors/op-amps.html">Op-Amps</a></li><li><a data-slug="timer-555" href="../semiconductors/555-timer.html">The 555 Timer</a></li></ul></div><div class="nav-section"><h4>In the Lab</h4><ul><li><a data-slug="breadboard" href="../in-the-lab/breadboard.html">Breadboard</a></li><li><a data-slug="multimetro" href="../in-the-lab/multimeter.html">Multimeter</a></li><li><a data-slug="saldatura" href="../in-the-lab/soldering.html">Soldering</a></li><li><a data-slug="schemi-e-datasheet" href="../in-the-lab/schematics-and-datasheets.html">Schematics and Datasheets</a></li><li><a data-slug="oscilloscopio" href="../in-the-lab/oscilloscope.html">Oscilloscope</a></li></ul></div><div class="nav-section"><h4>Digital Electronics</h4><ul><li><a data-slug="binario-ed-esadecimale" href="../digital-electronics/binary-and-hexadecimal.html">Binary and Hexadecimal</a></li><li><a data-slug="livelli-logici-e-porte" href="../digital-electronics/logic-levels-and-gates.html">Logic Levels and Gates</a></li><li><a data-slug="pull-up-e-pull-down" href="../digital-electronics/pull-up-and-pull-down.html">Pull-Up and Pull-Down</a></li><li><a data-slug="adc-e-dac" href="../digital-electronics/adc-and-dac.html">ADC and DAC</a></li><li><a data-slug="pwm" href="../digital-electronics/pwm.html">PWM</a></li></ul></div><div class="nav-section"><h4>Arduino</h4><ul><li><a data-slug="microcontrollori" href="../arduino/microcontrollers.html">Microcontrollers</a></li><li><a data-slug="primo-sketch" href="../arduino/first-sketch.html">The First Sketch</a></li><li><a data-slug="ingressi-e-uscite-digitali" href="../arduino/digital-inputs-and-outputs.html">Digital Inputs and Outputs</a></li><li><a data-slug="ingressi-analogici" href="../arduino/analog-inputs.html">Analog Inputs</a></li><li><a data-slug="seriale" href="../arduino/serial.html">Serial Communication</a></li><li><a data-slug="millis" href="../arduino/millis.html">Doing Several Things with millis</a></li><li><a data-slug="interrupt" href="../arduino/interrupts.html">Interrupts</a></li><li><a data-slug="errori-comuni" href="../arduino/common-mistakes.html">The most common mistakes</a></li></ul></div><div class="nav-section"><h4>ESP32</h4><ul><li><a data-slug="conoscere-esp32" href="../esp32/meet-the-esp32.html">Meet the ESP32</a></li><li><a data-slug="gpio-esp32" href="../esp32/esp32-gpio.html">GPIO and Peripherals</a></li><li><a data-slug="wifi" href="../esp32/wifi.html">Wi-Fi</a></li><li><a data-slug="bluetooth-le" href="../esp32/bluetooth-le.html">Bluetooth LE</a></li><li><a data-slug="deep-sleep" href="../esp32/deep-sleep.html">Deep Sleep</a></li></ul></div><div class="nav-section"><h4>Communication</h4><ul><li><a data-slug="uart" href="../communication/uart.html">UART</a></li><li><a data-slug="i2c" href="../communication/i2c.html">I2C</a></li><li><a data-slug="spi" href="../communication/spi.html">SPI</a></li></ul></div><div class="nav-section"><h4>Sensors</h4><ul><li><a data-slug="come-funziona-un-sensore" href="../sensors/how-a-sensor-works.html">How a Sensor Works</a></li><li><a data-slug="temperatura-e-umidita" href="../sensors/temperature-and-humidity.html">Temperature and Humidity</a></li><li><a data-slug="luce" href="../sensors/light.html">Light</a></li><li><a data-slug="distanza" href="../sensors/distance.html">Distance</a></li><li><a data-slug="movimento" href="../sensors/motion.html">Motion</a></li></ul></div><div class="nav-section"><h4>Actuators</h4><ul><li><a data-slug="rele-e-carichi" href="../actuators/relays-and-loads.html">Relays and Loads</a></li><li><a data-slug="motori-dc" href="../actuators/dc-motors.html">DC Motors</a></li><li><a data-slug="servo-e-stepper" href="../actuators/servos-and-steppers.html">Servos and Steppers</a></li><li><a data-slug="display" href="../actuators/displays.html">Displays</a></li><li><a data-slug="led-indirizzabili" href="../actuators/addressable-leds.html">Addressable LEDs</a></li></ul></div><div class="nav-section"><h4>Displays and Interfaces</h4><ul><li><a data-slug="disegnare-sullo-schermo" href="../displays-and-interfaces/drawing-on-the-screen.html">Drawing on the Screen</a></li><li><a data-slug="touch-e-menu" href="../displays-and-interfaces/touch-and-menus.html">Touch and Menus</a></li><li><a data-slug="immagini-e-animazioni" href="../displays-and-interfaces/images-and-animations.html">Images and Animations</a></li></ul></div><div class="nav-section"><h4>Sound, Memory and Radio</h4><ul><li><a data-slug="suono" href="../sound-memory-and-radio/sound.html">Sound</a></li><li><a data-slug="salvare-i-dati" href="../sound-memory-and-radio/saving-data.html">Saving Data</a></li><li><a data-slug="radio" href="../sound-memory-and-radio/radio.html">Radio</a></li></ul></div><div class="nav-section"><h4>Robotics</h4><ul><li><a data-slug="anatomia-di-un-robot" href="../robotics/anatomy-of-a-robot.html">Anatomy of a Robot</a></li><li><a data-slug="guida-differenziale" href="../robotics/differential-drive.html">Differential Drive</a></li><li><a data-slug="controllo-pid" href="../robotics/pid-control.html">PID Control</a></li><li><a data-slug="odometria" href="../robotics/odometry.html">Encoders and Odometry</a></li><li><a data-slug="comportamenti-robot" href="../robotics/robot-behaviours.html">Behaviours</a></li><li><a data-slug="bracci-robotici" href="../robotics/robot-arms.html">Robot Arms</a></li></ul></div><div class="nav-section"><h4>Power</h4><ul><li><a data-slug="batterie" href="../power/batteries.html">Batteries</a></li><li><a data-slug="regolatori-di-tensione" href="../power/voltage-regulators.html">Voltage Regulators</a></li><li><a data-slug="autonomia" href="../power/battery-life.html">Battery Life</a></li></ul></div><div class="nav-section"><h4>In Practice</h4><ul><li><a data-slug="dal-prototipo-al-pcb" href="../in-practice/from-prototype-to-pcb.html">From Prototype to PCB</a></li><li><a data-slug="debug" href="../in-practice/debugging.html">Debugging</a></li><li><a data-slug="stazione-meteo" href="../in-practice/weather-station.html">Project: Weather Station</a></li><li><a data-slug="progetti-nel-simulatore" href="../in-practice/projects-in-the-simulator.html">Five projects to try right away</a></li></ul></div><div class="nav-section"><h4>Resources</h4><ul><li><a data-slug="simulatore" href="../simulator.html">Simulator</a></li><li><a data-slug="componenti" href="../components.html">Components</a></li></ul></div></nav>
+<main class="content"><div id="view"><article data-slug="progetti-nel-simulatore"><p class="crumb">In Practice</p><h1>Five projects to try right away</h1><p>A real project puts several things together: a sensor, a decision, an output, and almost always time.<br />
+Here are five of them, complete and working in the simulator.<br />
+Read the sketch, run it, then break it: it is the quickest way to see what every line is for.</p>
+<h2>A traffic light with a pedestrian button</h2>
+<p>Three LEDs and a button.<br />
+The light stays green until a pedestrian presses the button; then it goes to yellow, then to red, and back to green.</p>
+<div class="codehilite"><pre><span></span><code><span class="k">const</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">RED</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">10</span><span class="p">,</span><span class="w"> </span><span class="n">YELLOW</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">9</span><span class="p">,</span><span class="w"> </span><span class="n">GREEN</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">8</span><span class="p">;</span>
+<span class="k">const</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">BUTTON</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">2</span><span class="p">;</span>
+
+<span class="k">enum</span><span class="w"> </span><span class="nc">Phase</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">CARS_GREEN</span><span class="p">,</span><span class="w"> </span><span class="n">CARS_YELLOW</span><span class="p">,</span><span class="w"> </span><span class="n">CARS_RED</span><span class="w"> </span><span class="p">};</span>
+<span class="n">Phase</span><span class="w"> </span><span class="n">phase</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">CARS_GREEN</span><span class="p">;</span>
+<span class="kt">unsigned</span><span class="w"> </span><span class="kt">long</span><span class="w"> </span><span class="n">start</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="kt">bool</span><span class="w"> </span><span class="n">request</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">false</span><span class="p">;</span>
+
+<span class="kt">void</span><span class="w"> </span><span class="nf">show</span><span class="p">(</span><span class="kt">bool</span><span class="w"> </span><span class="n">red</span><span class="p">,</span><span class="w"> </span><span class="kt">bool</span><span class="w"> </span><span class="n">yellow</span><span class="p">,</span><span class="w"> </span><span class="kt">bool</span><span class="w"> </span><span class="n">green</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="n">digitalWrite</span><span class="p">(</span><span class="n">RED</span><span class="p">,</span><span class="w"> </span><span class="n">red</span><span class="p">);</span>
+<span class="w">  </span><span class="n">digitalWrite</span><span class="p">(</span><span class="n">YELLOW</span><span class="p">,</span><span class="w"> </span><span class="n">yellow</span><span class="p">);</span>
+<span class="w">  </span><span class="n">digitalWrite</span><span class="p">(</span><span class="n">GREEN</span><span class="p">,</span><span class="w"> </span><span class="n">green</span><span class="p">);</span>
+<span class="p">}</span>
+
+<span class="kt">void</span><span class="w"> </span><span class="nf">go</span><span class="p">(</span><span class="n">Phase</span><span class="w"> </span><span class="n">next</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="n">phase</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">next</span><span class="p">;</span>
+<span class="w">  </span><span class="n">start</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">millis</span><span class="p">();</span><span class="w">           </span><span class="c1">// every phase measures time from its own start</span>
+<span class="p">}</span>
+
+<span class="kt">void</span><span class="w"> </span><span class="nf">setup</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="n">pinMode</span><span class="p">(</span><span class="n">RED</span><span class="p">,</span><span class="w"> </span><span class="n">OUTPUT</span><span class="p">);</span>
+<span class="w">  </span><span class="n">pinMode</span><span class="p">(</span><span class="n">YELLOW</span><span class="p">,</span><span class="w"> </span><span class="n">OUTPUT</span><span class="p">);</span>
+<span class="w">  </span><span class="n">pinMode</span><span class="p">(</span><span class="n">GREEN</span><span class="p">,</span><span class="w"> </span><span class="n">OUTPUT</span><span class="p">);</span>
+<span class="w">  </span><span class="n">pinMode</span><span class="p">(</span><span class="n">BUTTON</span><span class="p">,</span><span class="w"> </span><span class="n">INPUT_PULLUP</span><span class="p">);</span>
+<span class="p">}</span>
+
+<span class="kt">void</span><span class="w"> </span><span class="nf">loop</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">digitalRead</span><span class="p">(</span><span class="n">BUTTON</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">LOW</span><span class="p">)</span><span class="w"> </span><span class="n">request</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">true</span><span class="p">;</span><span class="w">   </span><span class="c1">// a pedestrian has called</span>
+<span class="w">  </span><span class="kt">unsigned</span><span class="w"> </span><span class="kt">long</span><span class="w"> </span><span class="n">elapsed</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">millis</span><span class="p">()</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">start</span><span class="p">;</span>
+
+<span class="w">  </span><span class="k">switch</span><span class="w"> </span><span class="p">(</span><span class="n">phase</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">case</span><span class="w"> </span><span class="no">CARS_GREEN</span><span class="p">:</span>
+<span class="w">      </span><span class="n">show</span><span class="p">(</span><span class="nb">false</span><span class="p">,</span><span class="w"> </span><span class="nb">false</span><span class="p">,</span><span class="w"> </span><span class="nb">true</span><span class="p">);</span>
+<span class="w">      </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">request</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">elapsed</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">3000</span><span class="p">)</span><span class="w"> </span><span class="n">go</span><span class="p">(</span><span class="n">CARS_YELLOW</span><span class="p">);</span><span class="w">   </span><span class="c1">// at least 3 seconds of green</span>
+<span class="w">      </span><span class="k">break</span><span class="p">;</span>
+<span class="w">    </span><span class="k">case</span><span class="w"> </span><span class="no">CARS_YELLOW</span><span class="p">:</span>
+<span class="w">      </span><span class="n">show</span><span class="p">(</span><span class="nb">false</span><span class="p">,</span><span class="w"> </span><span class="nb">true</span><span class="p">,</span><span class="w"> </span><span class="nb">false</span><span class="p">);</span>
+<span class="w">      </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">elapsed</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">2000</span><span class="p">)</span><span class="w"> </span><span class="n">go</span><span class="p">(</span><span class="n">CARS_RED</span><span class="p">);</span>
+<span class="w">      </span><span class="k">break</span><span class="p">;</span>
+<span class="w">    </span><span class="k">case</span><span class="w"> </span><span class="no">CARS_RED</span><span class="p">:</span>
+<span class="w">      </span><span class="n">show</span><span class="p">(</span><span class="nb">true</span><span class="p">,</span><span class="w"> </span><span class="nb">false</span><span class="p">,</span><span class="w"> </span><span class="nb">false</span><span class="p">);</span>
+<span class="w">      </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">elapsed</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">5000</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">request</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">false</span><span class="p">;</span>
+<span class="w">        </span><span class="n">go</span><span class="p">(</span><span class="n">CARS_GREEN</span><span class="p">);</span>
+<span class="w">      </span><span class="p">}</span>
+<span class="w">      </span><span class="k">break</span><span class="p">;</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+
+<div class="lm-sim" data-key="progetti-nel-simulatore.1.en" data-circuit="traffic"></div>
+
+<p>The program is a <strong>state machine</strong>: at every moment it is in one phase, and each phase only knows what to show and when to move on to the next.<br />
+There is no <code>delay</code>: that is why the button is read thousands of times a second, even during the red.<br />
+The <code>request</code> variable remembers the press until the light has served it.</p>
+<ol class="ex"><li>Make the yellow blink instead of staying on.<details class="solution"><summary>Show solution</summary><p>In the <code>CARS_YELLOW</code> phase replace <code>show(false, true, false)</code> with <code>show(false, (elapsed / 250) % 2 == 0, false)</code>: the yellow changes state every quarter of a second.</p></details></li></ol>
+
+<h2>A parking sensor</h2>
+<p>An ultrasonic sensor, a buzzer and an LED.</p>
+<div class="codehilite"><pre><span></span><code><span class="k">const</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">TRIG</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">7</span><span class="p">,</span><span class="w"> </span><span class="n">ECHO</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">6</span><span class="p">,</span><span class="w"> </span><span class="n">BUZZER</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">8</span><span class="p">,</span><span class="w"> </span><span class="n">LED</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">4</span><span class="p">;</span>
+
+<span class="kt">float</span><span class="w"> </span><span class="nf">measureCm</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="n">digitalWrite</span><span class="p">(</span><span class="n">TRIG</span><span class="p">,</span><span class="w"> </span><span class="n">HIGH</span><span class="p">);</span>
+<span class="w">  </span><span class="n">delayMicroseconds</span><span class="p">(</span><span class="mi">10</span><span class="p">);</span>
+<span class="w">  </span><span class="n">digitalWrite</span><span class="p">(</span><span class="n">TRIG</span><span class="p">,</span><span class="w"> </span><span class="n">LOW</span><span class="p">);</span>
+<span class="w">  </span><span class="kt">long</span><span class="w"> </span><span class="n">duration</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">pulseIn</span><span class="p">(</span><span class="n">ECHO</span><span class="p">,</span><span class="w"> </span><span class="n">HIGH</span><span class="p">,</span><span class="w"> </span><span class="mi">30000</span><span class="p">);</span>
+<span class="w">  </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">duration</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="mi">999</span><span class="p">;</span><span class="w">        </span><span class="c1">// no echo: the way is clear</span>
+<span class="w">  </span><span class="k">return</span><span class="w"> </span><span class="n">duration</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mf">0.0343</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mi">2</span><span class="p">;</span>
+<span class="p">}</span>
+
+<span class="kt">void</span><span class="w"> </span><span class="nf">setup</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="n">pinMode</span><span class="p">(</span><span class="n">TRIG</span><span class="p">,</span><span class="w"> </span><span class="n">OUTPUT</span><span class="p">);</span>
+<span class="w">  </span><span class="n">pinMode</span><span class="p">(</span><span class="n">ECHO</span><span class="p">,</span><span class="w"> </span><span class="n">INPUT</span><span class="p">);</span>
+<span class="w">  </span><span class="n">pinMode</span><span class="p">(</span><span class="n">LED</span><span class="p">,</span><span class="w"> </span><span class="n">OUTPUT</span><span class="p">);</span>
+<span class="w">  </span><span class="n">Serial</span><span class="p">.</span><span class="n">begin</span><span class="p">(</span><span class="mi">9600</span><span class="p">);</span>
+<span class="p">}</span>
+
+<span class="kt">void</span><span class="w"> </span><span class="nf">loop</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="kt">float</span><span class="w"> </span><span class="n">distance</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">measureCm</span><span class="p">();</span>
+<span class="w">  </span><span class="n">Serial</span><span class="p">.</span><span class="n">println</span><span class="p">(</span><span class="n">distance</span><span class="p">);</span>
+
+<span class="w">  </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">distance</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">100</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w">                 </span><span class="c1">// far: silence</span>
+<span class="w">    </span><span class="n">noTone</span><span class="p">(</span><span class="n">BUZZER</span><span class="p">);</span>
+<span class="w">    </span><span class="n">digitalWrite</span><span class="p">(</span><span class="n">LED</span><span class="p">,</span><span class="w"> </span><span class="n">LOW</span><span class="p">);</span>
+<span class="w">    </span><span class="n">delay</span><span class="p">(</span><span class="mi">200</span><span class="p">);</span>
+<span class="w">  </span><span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">distance</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mi">10</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w">           </span><span class="c1">// very close: a steady sound</span>
+<span class="w">    </span><span class="n">tone</span><span class="p">(</span><span class="n">BUZZER</span><span class="p">,</span><span class="w"> </span><span class="mi">1000</span><span class="p">);</span>
+<span class="w">    </span><span class="n">digitalWrite</span><span class="p">(</span><span class="n">LED</span><span class="p">,</span><span class="w"> </span><span class="n">HIGH</span><span class="p">);</span>
+<span class="w">    </span><span class="n">delay</span><span class="p">(</span><span class="mi">100</span><span class="p">);</span>
+<span class="w">  </span><span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="p">{</span><span class="w">                              </span><span class="c1">// in between: beeps closer together the nearer it is</span>
+<span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">pause</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">map</span><span class="p">(</span><span class="n">distance</span><span class="p">,</span><span class="w"> </span><span class="mi">10</span><span class="p">,</span><span class="w"> </span><span class="mi">100</span><span class="p">,</span><span class="w"> </span><span class="mi">60</span><span class="p">,</span><span class="w"> </span><span class="mi">600</span><span class="p">);</span>
+<span class="w">    </span><span class="n">tone</span><span class="p">(</span><span class="n">BUZZER</span><span class="p">,</span><span class="w"> </span><span class="mi">1000</span><span class="p">,</span><span class="w"> </span><span class="mi">50</span><span class="p">);</span>
+<span class="w">    </span><span class="n">digitalWrite</span><span class="p">(</span><span class="n">LED</span><span class="p">,</span><span class="w"> </span><span class="n">HIGH</span><span class="p">);</span>
+<span class="w">    </span><span class="n">delay</span><span class="p">(</span><span class="mi">50</span><span class="p">);</span>
+<span class="w">    </span><span class="n">digitalWrite</span><span class="p">(</span><span class="n">LED</span><span class="p">,</span><span class="w"> </span><span class="n">LOW</span><span class="p">);</span>
+<span class="w">    </span><span class="n">delay</span><span class="p">(</span><span class="n">pause</span><span class="p">);</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+
+<div class="lm-sim" data-key="progetti-nel-simulatore.2.en" data-circuit="parking"></div>
+
+<p>Three zones, three behaviours.<br />
+In the middle one <code>map</code> turns the distance into the pause between one beep and the next: 10 cm becomes 60 ms, one metre becomes 600 ms.<br />
+Move the obstacle with the slider and listen.</p>
+<ol class="ex"><li>The beeps all have the same pitch. Make the note rise too as the obstacle gets closer.<details class="solution"><summary>Show solution</summary><p>Work out the frequency with another <code>map</code>, for example <code>int pitch = map(distance, 10, 100, 2000, 500);</code>, and use it instead of 1000 in <code>tone(BUZZER, 1000, 50)</code>.</p></details></li></ol>
+
+<h2>A thermostat</h2>
+<p>A temperature sensor, a knob, a relay and a display.</p>
+<div class="codehilite"><pre><span></span><code><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;Wire.h&gt;</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;LiquidCrystal_I2C.h&gt;</span>
+
+<span class="n">LiquidCrystal_I2C</span><span class="w"> </span><span class="nf">lcd</span><span class="p">(</span><span class="mh">0x27</span><span class="p">,</span><span class="w"> </span><span class="mi">16</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">);</span>
+
+<span class="k">const</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">SENSOR</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">A0</span><span class="p">,</span><span class="w"> </span><span class="n">KNOB</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">A1</span><span class="p">,</span><span class="w"> </span><span class="n">RELAY</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">7</span><span class="p">;</span>
+<span class="k">const</span><span class="w"> </span><span class="kt">float</span><span class="w"> </span><span class="n">HYSTERESIS</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.5</span><span class="p">;</span><span class="w">      </span><span class="c1">// half a degree above and below</span>
+<span class="kt">bool</span><span class="w"> </span><span class="n">heating</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">false</span><span class="p">;</span>
+
+<span class="kt">void</span><span class="w"> </span><span class="nf">setup</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="n">digitalWrite</span><span class="p">(</span><span class="n">RELAY</span><span class="p">,</span><span class="w"> </span><span class="n">HIGH</span><span class="p">);</span><span class="w">       </span><span class="c1">// active-low module: HIGH = off</span>
+<span class="w">  </span><span class="n">pinMode</span><span class="p">(</span><span class="n">RELAY</span><span class="p">,</span><span class="w"> </span><span class="n">OUTPUT</span><span class="p">);</span>
+<span class="w">  </span><span class="n">lcd</span><span class="p">.</span><span class="n">init</span><span class="p">();</span>
+<span class="w">  </span><span class="n">lcd</span><span class="p">.</span><span class="n">backlight</span><span class="p">();</span>
+<span class="p">}</span>
+
+<span class="kt">void</span><span class="w"> </span><span class="nf">loop</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="kt">float</span><span class="w"> </span><span class="n">temperature</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">analogRead</span><span class="p">(</span><span class="n">SENSOR</span><span class="p">)</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mf">0.488</span><span class="p">;</span><span class="w">                    </span><span class="c1">// LM35: 10 mV per degree</span>
+<span class="w">  </span><span class="kt">float</span><span class="w"> </span><span class="n">wanted</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">map</span><span class="p">(</span><span class="n">analogRead</span><span class="p">(</span><span class="n">KNOB</span><span class="p">),</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">1023</span><span class="p">,</span><span class="w"> </span><span class="mi">100</span><span class="p">,</span><span class="w"> </span><span class="mi">300</span><span class="p">)</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mf">10.0</span><span class="p">;</span><span class="w">    </span><span class="c1">// from 10 to 30 degrees</span>
+
+<span class="w">  </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">temperature</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">wanted</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">HYSTERESIS</span><span class="p">)</span><span class="w"> </span><span class="n">heating</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">true</span><span class="p">;</span>
+<span class="w">  </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">temperature</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">wanted</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">HYSTERESIS</span><span class="p">)</span><span class="w"> </span><span class="n">heating</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">false</span><span class="p">;</span>
+<span class="w">  </span><span class="n">digitalWrite</span><span class="p">(</span><span class="n">RELAY</span><span class="p">,</span><span class="w"> </span><span class="n">heating</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="n">LOW</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">HIGH</span><span class="p">);</span>
+
+<span class="w">  </span><span class="n">lcd</span><span class="p">.</span><span class="n">setCursor</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">);</span>
+<span class="w">  </span><span class="n">lcd</span><span class="p">.</span><span class="n">print</span><span class="p">(</span><span class="s">"Now  "</span><span class="p">);</span>
+<span class="w">  </span><span class="n">lcd</span><span class="p">.</span><span class="n">print</span><span class="p">(</span><span class="n">temperature</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">);</span>
+<span class="w">  </span><span class="n">lcd</span><span class="p">.</span><span class="n">print</span><span class="p">(</span><span class="s">" C  "</span><span class="p">);</span>
+<span class="w">  </span><span class="n">lcd</span><span class="p">.</span><span class="n">setCursor</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">);</span>
+<span class="w">  </span><span class="n">lcd</span><span class="p">.</span><span class="n">print</span><span class="p">(</span><span class="s">"Want "</span><span class="p">);</span>
+<span class="w">  </span><span class="n">lcd</span><span class="p">.</span><span class="n">print</span><span class="p">(</span><span class="n">wanted</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">);</span>
+<span class="w">  </span><span class="n">lcd</span><span class="p">.</span><span class="n">print</span><span class="p">(</span><span class="n">heating</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="s">" ON "</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="s">" OFF"</span><span class="p">);</span>
+<span class="w">  </span><span class="n">delay</span><span class="p">(</span><span class="mi">300</span><span class="p">);</span>
+<span class="p">}</span>
+</code></pre></div>
+
+<div class="lm-sim" data-key="progetti-nel-simulatore.3.en" data-circuit="thermostat"></div>
+
+<p>The knob chooses the wanted temperature, the sensor measures the real one, the relay switches the heating on.<br />
+The <strong>hysteresis</strong> stops the relay from clicking all the time: it switches on half a degree below the threshold and off half a degree above.<br />
+Bring the temperature close to the wanted one and move it slowly: in the middle of the band the relay does not change.</p>
+<ol class="ex"><li>What happens if you set <code>HYSTERESIS</code> to zero?<details class="solution"><summary>Show solution</summary><p>As soon as the temperature wobbles around the threshold, even just from measurement noise, the relay switches on and off at every reading. A real relay would not last long, and a boiler even less.</p></details></li></ol>
+
+<h2>A knob that drives a servo</h2>
+<div class="codehilite"><pre><span></span><code><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;Servo.h&gt;</span>
+
+<span class="n">Servo</span><span class="w"> </span><span class="n">servo</span><span class="p">;</span>
+<span class="k">const</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">KNOB</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">A0</span><span class="p">;</span>
+<span class="kt">float</span><span class="w"> </span><span class="n">position</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">90</span><span class="p">;</span><span class="w">               </span><span class="c1">// the position, filtered</span>
+
+<span class="kt">void</span><span class="w"> </span><span class="nf">setup</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="n">servo</span><span class="p">.</span><span class="n">attach</span><span class="p">(</span><span class="mi">9</span><span class="p">);</span>
+<span class="w">  </span><span class="n">Serial</span><span class="p">.</span><span class="n">begin</span><span class="p">(</span><span class="mi">9600</span><span class="p">);</span>
+<span class="p">}</span>
+
+<span class="kt">void</span><span class="w"> </span><span class="nf">loop</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="kt">int</span><span class="w"> </span><span class="n">target</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">map</span><span class="p">(</span><span class="n">analogRead</span><span class="p">(</span><span class="n">KNOB</span><span class="p">),</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">1023</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">180</span><span class="p">);</span>
+<span class="w">  </span><span class="n">position</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">position</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="p">(</span><span class="n">target</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">position</span><span class="p">)</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mf">0.1</span><span class="p">;</span><span class="w">   </span><span class="c1">// it gets a tenth closer every time</span>
+<span class="w">  </span><span class="n">servo</span><span class="p">.</span><span class="n">write</span><span class="p">(</span><span class="n">position</span><span class="p">);</span>
+<span class="w">  </span><span class="n">Serial</span><span class="p">.</span><span class="n">println</span><span class="p">(</span><span class="n">position</span><span class="p">);</span>
+<span class="w">  </span><span class="n">delay</span><span class="p">(</span><span class="mi">20</span><span class="p">);</span>
+<span class="p">}</span>
+</code></pre></div>
+
+<div class="lm-sim" data-key="progetti-nel-simulatore.4.en" data-circuit="knob-servo"></div>
+
+<p>The servo does not jump to the new position: on every pass it covers a tenth of the distance left.<br />
+It is a <strong>low-pass filter</strong> written in one line, and it makes the movement smooth.<br />
+Tick “plot” in the serial monitor and turn the knob sharply: the curve reaches the target while slowing down.</p>
+<ol class="ex"><li>Make the movement snappier, then slower.<details class="solution"><summary>Show solution</summary><p>Change the 0.1: with 0.5 the servo gets there almost at once, with 0.02 it takes a couple of seconds.</p></details></li></ol>
+
+<h2>An instrument played with light</h2>
+<div class="codehilite"><pre><span></span><code><span class="k">const</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">BUZZER</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">8</span><span class="p">,</span><span class="w"> </span><span class="n">SENSOR</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">A0</span><span class="p">;</span>
+
+<span class="kt">void</span><span class="w"> </span><span class="nf">setup</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="n">Serial</span><span class="p">.</span><span class="n">begin</span><span class="p">(</span><span class="mi">9600</span><span class="p">);</span>
+<span class="p">}</span>
+
+<span class="kt">void</span><span class="w"> </span><span class="nf">loop</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="kt">int</span><span class="w"> </span><span class="n">light</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">analogRead</span><span class="p">(</span><span class="n">SENSOR</span><span class="p">);</span>
+<span class="w">  </span><span class="kt">int</span><span class="w"> </span><span class="n">pitch</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">map</span><span class="p">(</span><span class="n">light</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">600</span><span class="p">,</span><span class="w"> </span><span class="mi">120</span><span class="p">,</span><span class="w"> </span><span class="mi">1500</span><span class="p">);</span><span class="w">   </span><span class="c1">// more light, a higher note</span>
+<span class="w">  </span><span class="n">tone</span><span class="p">(</span><span class="n">BUZZER</span><span class="p">,</span><span class="w"> </span><span class="n">pitch</span><span class="p">);</span>
+<span class="w">  </span><span class="n">Serial</span><span class="p">.</span><span class="n">println</span><span class="p">(</span><span class="n">pitch</span><span class="p">);</span>
+<span class="w">  </span><span class="n">delay</span><span class="p">(</span><span class="mi">30</span><span class="p">);</span>
+<span class="p">}</span>
+</code></pre></div>
+
+<div class="lm-sim" data-key="progetti-nel-simulatore.5.en" data-circuit="theremin"></div>
+
+<p>The more light reaches the photoresistor, the higher the note.<br />
+Move the light slider: it is the same principle as the theremin, with the shadow of a hand in place of the antennas.</p>
+<ol class="ex"><li>Make the note move in steps, instead of sliding.<details class="solution"><summary>Show solution</summary><p>Round the frequency to multiples of 100 with <code>pitch = pitch / 100 * 100;</code> before <code>tone</code>. Division between whole numbers throws the remainder away, and the multiplication brings the number back to the step below.</p></details></li></ol>
+
+<h2>What they have in common</h2>
+<table>
+<thead>
+<tr>
+<th>Project</th>
+<th>Input</th>
+<th>Decision</th>
+<th>Output</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Traffic light</td>
+<td>Button</td>
+<td>State machine with timing</td>
+<td>Three LEDs</td>
+</tr>
+<tr>
+<td>Parking</td>
+<td>Distance</td>
+<td>Three zones</td>
+<td>Buzzer and LED</td>
+</tr>
+<tr>
+<td>Thermostat</td>
+<td>Temperature and knob</td>
+<td>Comparison with hysteresis</td>
+<td>Relay and display</td>
+</tr>
+<tr>
+<td>Servo</td>
+<td>Knob</td>
+<td>Filter</td>
+<td>Servo</td>
+</tr>
+<tr>
+<td>Instrument</td>
+<td>Light</td>
+<td>Proportion</td>
+<td>Buzzer</td>
+</tr>
+</tbody>
+</table>
+<p>Read, decide, act, and repeat: almost every project with a microcontroller has this shape.<br />
+On the <a href="../simulator.html">simulator</a> page you can start from one of these and change the parts.</p>
+<div class="quiz"><p class="quiz-q">Why does the traffic light use millis() instead of delay()?</p><div class="quiz-opts"><button type="button" data-ok="0">Because delay() is less precise</button><button type="button" data-ok="1">To keep reading the button while it waits</button><button type="button" data-ok="0">Because millis() uses less power</button></div><p class="quiz-out" aria-live="polite" hidden></p><p class="quiz-why" hidden>During a delay the program is stopped: a short press would be lost.</p></div>
+
+<h2>Exercises</h2>
+<ol class="ex"><li>In the traffic light, why is the button press stored in <code>request</code> instead of being read only when needed?<details class="solution"><summary>Show solution</summary><p>Because the pedestrian presses for a moment, and at that moment the light may not be ready to change: without the variable the press would be lost.</p></details></li><li>In the thermostat the relay is wired “active low”. What would happen with <code>digitalWrite(RELAY, heating)</code>?<details class="solution"><summary>Show solution</summary><p>It would work the wrong way round: heating on when it is warm and off when it is cold. With an active-low module the level has to be inverted.</p></details></li></ol></article><nav class="pager"><a class="prev" href="../in-practice/weather-station.html"><small>Previous</small>Project: Weather Station</a></nav></div>
+<footer class="site-footer"><p>© 2026 Gabriele Vierti. All rights reserved.</p><a href="https://github.com/gabrielevierti"><svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0a8 8 0 0 0-2.53 15.59c.4.07.55-.17.55-.38l-.01-1.49c-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.42 7.42 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48l-.01 2.2c0 .21.15.46.55.38A8 8 0 0 0 8 0z"/></svg> github.com/gabrielevierti</a></footer>
+</main>
+<aside class="toc" hidden><h4>On this page</h4><ul></ul></aside>
+</div>
+
+<script>window.LE={"single": false, "root": "../", "total": 75, "T": {"en": {"menu": "Open the chapter list", "search": "Search", "theme": "Switch between light and dark", "copy": "Copy", "copied": "Copied", "right": "Correct.", "wrong": "Not this one: try again.", "none": "No results for", "progress": "{n} of {total} chapters read.", "chapters": "Chapters", "desc": "Learn electronics from scratch: from Ohm's law to robots with Arduino and ESP32, with theory, practice and interactive demos."}, "it": {"menu": "Apri l'elenco dei capitoli", "search": "Cerca", "theme": "Passa dal tema chiaro a quello scuro", "copy": "Copia", "copied": "Copiato", "right": "Giusto.", "wrong": "Non è questa: riprova.", "none": "Nessun risultato per", "progress": "{n} capitoli letti su {total}.", "chapters": "Capitoli", "desc": "Impara l'elettronica da zero: dalla legge di Ohm ai robot con Arduino ed ESP32, con teoria, pratica e demo interattive."}}};</script><script src="../assets/search-index.en.js"></script><script src="../assets/parts.js"></script><script src="../assets/catalog.js"></script><script src="../assets/demos.js"></script><script src="../assets/demos2.js"></script><script src="../assets/scene3d.js"></script><script src="../assets/demos3d.js"></script><script src="../assets/simcore.js"></script><script src="../assets/simui.js"></script><script src="../assets/figures.js"></script><script src="../assets/examples.js"></script><script src="../assets/site.js"></script>
+</body>
+</html>

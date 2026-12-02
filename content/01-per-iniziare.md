@@ -30,6 +30,8 @@ Il percorso è diviso in parti che si appoggiano l'una sull'altra.
 | Alimentazione | Batterie, regolatori e autonomia |
 | In pratica | Dal prototipo al circuito stampato, il debug e un progetto completo |
 
+{{fig:roadmap}}
+
 ## Teoria o pratica?
 
 Tutte e due, sempre insieme.
@@ -45,6 +47,21 @@ Girano nel browser e non possono rompere niente.
 Muovi un controllo, guarda che cosa cambia e prova a prevedere il risultato prima di muoverlo di nuovo.
 È il modo più veloce per farsi un'intuizione.
 
+Eccone una: è la legge di Ohm, la prima cosa che si impara.
+
+{{demo:ohm}}
+
+## Il simulatore, le domande, i disegni
+
+Dove c'è uno sketch per Arduino, quasi sempre c'è anche un simulatore: una scheda con i componenti già collegati, che esegue quel codice nel browser.
+Premi Avvia, guarda che cosa succede, poi cambia un numero e riprova.
+Il codice si può modificare liberamente: se sbagli, il simulatore ti dice a che riga e perché.
+Nella pagina del [simulatore](@simulatore) puoi anche scegliere tu i componenti e scrivere un programma da zero.
+
+Lungo i capitoli trovi poi delle domande a risposta rapida.
+Non danno un voto: servono a capire se l'idea appena letta è arrivata.
+Gli esercizi alla fine chiedono un po' più di lavoro, e hanno la soluzione nascosta: prova sempre a rispondere prima di aprirla.
+
 ## Che cosa saprai fare alla fine
 
 Saprai leggere uno schema elettrico e un datasheet.
@@ -53,6 +70,12 @@ Saprai collegare un sensore a un Arduino o a un ESP32, leggerlo, e comandare un 
 E saprai dove mettere le mani quando il circuito non funziona, che è la cosa che serve più spesso.
 
 Il prossimo capitolo è la lista della spesa: [che cosa ti serve](@attrezzatura).
+
+Q: Qual è il modo migliore di usare una demo interattiva?
+- Guardarla senza toccare niente
++ Cambiare un valore alla volta e guardare che cosa succede
+- Muovere tutti i controlli insieme
+= Cambiando una cosa sola alla volta capisci quale effetto produce.
 
 === attrezzatura | Attrezzatura
 Per cominciare basta poco, e quasi tutto si trova in un kit da venti o trenta euro.
@@ -111,6 +134,19 @@ Comprali quando ti accorgi che ti stanno mancando, non prima.
     È il modo più economico per partire.
     I componenti sfusi convengono dopo, quando sai già che cosa ti serve.
 
+## Che cosa serve, a seconda di che cosa vuoi fare
+
+Non serve comprare tutto subito.
+Scegli un obiettivo e guarda che cosa ti occorre davvero.
+
+{{demo:toolkit}}
+
+Q: Quale strumento conviene avere fin dal primo giorno?
++ Il multimetro
+- L'oscilloscopio
+- La stampante 3D
+= Con il multimetro controlli tensioni, resistenze e collegamenti: è lo strumento che userai di più.
+
 === sicurezza | Sicurezza
 L'elettronica a bassa tensione è un hobby sicuro.
 Con 5 V o 12 V puoi toccare qualunque punto del circuito senza sentire niente.
@@ -126,6 +162,15 @@ Tutto quello che sta dalla parte dei 230 V lo lasci chiuso nella sua scatola.
 
 Se un progetto deve comandare un carico di rete, usa un modulo relè o una presa intelligente già fatta, e chiudi tutto in un contenitore isolato.
 Ne riparliamo nel capitolo su [relè e carichi](@rele-e-carichi).
+
+Quello che fa male non è la tensione in sé, ma la corrente che attraversa il corpo.
+La pelle ha una resistenza alta, e la legge di Ohm fa il resto.
+
+{{demo:shock}}
+
+Con 12 V e la pelle asciutta la corrente è così piccola che non la senti.
+Con 230 V e le mani bagnate supera di molto la soglia pericolosa.
+Per questo tutto quello che c'è in questo corso lavora a bassa tensione.
 
 ## Le batterie al litio
 
@@ -173,3 +218,10 @@ Qui a rischio non sei tu, ma il circuito.
 
 Fine delle raccomandazioni.
 Dal prossimo capitolo si comincia con [tensione, corrente e resistenza](@tensione-corrente-resistenza).
+
+Q: Perché si può toccare un circuito a 5 V e non una presa a 230 V?
+- Perché la corrente continua non fa mai male
+- Perché i circuiti a 5 V sono sempre isolati
++ Perché a 5 V la corrente che riesce ad attraversare il corpo è minuscola
+= È la corrente a fare male, e la pelle la limita: con pochi volt ne passa troppo poca per sentirla.
+

@@ -29,6 +29,18 @@ For lithium batteries it is given in **C**: a 2000 mAh cell rated 2C can supply 
 | LiFePO4 | 3.2 V | Yes | Very safe, lasts thousands of cycles |
 | Lead-acid | 2 V (12 V as a block) | Yes | Heavy, cheap |
 
+## How a battery empties
+
+The voltage of a battery does not stay still: it falls as the battery empties, and every chemistry does it in its own way.
+The dashed curve is the battery at rest; the orange one is the same battery while it delivers current.
+
+{{demo:discharge}}
+
+The more current you ask for, the more the voltage sags: that is the internal resistance.
+Move the threshold below which your circuit switches off.
+If it is too high, the circuit stops working while there is still a lot of charge in the battery.
+Try the alkaline cell with a heavy load, then the coin cell: you will see why they are no good for motors.
+
 ## Lithium cells
 
 They are the most used, for the amount of energy they hold.
@@ -128,6 +140,12 @@ For a sensor that draws very little, two alkaline AAs or a primary lithium cell 
 
 The **CR2032** holds about 220 mAh but gladly supplies only a few milliamps.
 It is fine for a BLE sensor, not for an ESP32 with Wi-Fi.
+
+Q: What does the capacity of a battery, in mAh, tell you?
+- The maximum voltage
+- The maximum current
++ How much charge it holds: the current it gives multiplied by the time
+= A 2000 mAh battery gives 2000 mA for one hour, or 200 mA for ten.
 
 ## Exercises
 
@@ -269,6 +287,12 @@ A good power input has three defences.
 - **Against reverse polarity**: a Schottky diode in series, or better a P-channel MOSFET, which wastes no voltage.
 - **Against overcurrent**: a fuse, possibly a resettable one.
 - **Against voltage spikes**: a TVS diode, which clips them.
+
+Q: Where does the extra voltage go in a linear regulator?
++ Into heat
+- Back to the battery
+- Into the output capacitor
+= It dissipates the voltage difference multiplied by the current: with big steps a switching regulator is better.
 
 ## Exercises
 
@@ -415,6 +439,12 @@ The CN3791 module also tracks the panel's maximum power point.
 3. Find the item that weighs most.
 4. Reduce that.
 5. Repeat.
+
+Q: What extends battery life most in a sensor that measures every ten minutes?
+- Using a smaller LED
++ Sleeping between one measurement and the next
+- Shortening the wires
+= What counts is the average current: a few seconds awake and the rest in deep sleep cut it by hundreds of times.
 
 ## Exercises
 

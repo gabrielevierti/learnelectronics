@@ -81,6 +81,18 @@ Between one end and the wiper you measure part of that value, which changes as y
 Wired with one end to Vcc, the other to ground and the wiper to an analog input, it is an adjustable [voltage divider](@partitore-di-tensione).
 The trimmer is the small version, set once with a screwdriver.
 
+Q: What is the last band of a resistor, often gold, for?
+- It shows the power rating
+- It shows which way round to fit it
++ It shows the tolerance
+= Gold means the real value can be off by 5%.
+
+Q: Does a resistor have a right way round?
++ No, it works the same both ways
+- Yes, the gold band goes towards positive
+- Yes, but only above 1 kΩ
+= Resistors have no polarity.
+
 ## Exercises
 
 E: What value is a resistor with brown, black, orange, gold bands?
@@ -184,6 +196,18 @@ E = ½ × C × V²
 
 A 1000 µF capacitor at 5 V holds 12.5 mJ: enough to keep an LED lit for a fraction of a second.
 
+Q: What does a capacitor do with direct current, once it is charged?
+- It lets it through freely
++ It blocks it
+- It amplifies it
+= Once charged it behaves like an open circuit: it lets only changes through.
+
+Q: What do you risk by fitting an electrolytic capacitor the wrong way round?
++ That it gets damaged or bursts
+- Nothing: it just has less capacitance
+- That the circuit runs slower
+= Electrolytics have a right way round: the stripe marks the negative lead.
+
 ## Exercises
 
 E: What capacitance does the code `223` mean? And `47`?
@@ -241,6 +265,18 @@ At switch-off it gives the current a path to keep circulating and die away harml
 
 We will see it fitted in the chapter on [relays and loads](@rele-e-carichi).
 
+## Watch it happen
+
+The demo shows a coil, for example the one of a relay, switched on and off by a transistor.
+On the left the switch is closed: the current does not jump up at once, but follows a curve that depends on the time constant L / R.
+On the right the switch opens.
+
+{{demo:inductor}}
+
+Without a diode the current collapses in an instant, and the voltage on the transistor shoots far above the supply.
+Add the flyback diode: the current finds a path to keep circulating and dies away calmly.
+More inductance means more stored energy, and so a harder kick.
+
 ## Where they are used
 
 **Switching converters.** Efficient regulators store energy in an inductor and release it thousands of times a second.
@@ -277,6 +313,18 @@ E = ½ × L × I²
 | Opposes changes in | Voltage | Current |
 | On DC, steady state | Open circuit | Short circuit |
 | At high frequencies | Passes | Blocks |
+
+Q: What does an inductor oppose?
++ Changes in current
+- Changes in voltage
+- Direct current
+= The current in an inductor cannot change at once. A capacitor does the same with voltage.
+
+Q: Why is a diode placed in parallel with the coil of a relay?
+- To make the relay click faster
+- To reduce consumption
++ To give the current a path when the transistor switches off
+= Without the diode the voltage shoots up and damages the transistor.
 
 ## Exercises
 
@@ -385,6 +433,18 @@ The useful signal changes slowly, a few times a second at most.
 
 A low-pass with 10 kΩ and 1 µF has a cutoff of about 16 Hz.
 The useful signal passes, the noise at thousands of hertz is cut.
+
+Q: With R = 10 kΩ and C = 100 µF, what is the time constant?
+- 10 milliseconds
++ 1 second
+- 100 seconds
+= τ = R × C = 10,000 × 0.0001 = 1 s.
+
+Q: What does a low-pass filter let through?
++ Low frequencies
+- High frequencies
+- Direct current only
+= It attenuates what is above the cutoff frequency: it removes fast noise and keeps the slow signal.
 
 ## Exercises
 

@@ -112,6 +112,12 @@ That is why in Arduino `int8_t` and `uint8_t` take the same space but have diffe
 On an Arduino Uno an `int` is 16 bits, on an ESP32 it is 32.
 When size matters, use the types with the number in their name.
 
+Q: What is 0x1F in decimal?
++ 31
+- 15
+- 115
+= 1 × 16 + 15 = 31.
+
 ## Exercises
 
 E: Convert 0b11001000 to decimal and hexadecimal.
@@ -217,6 +223,12 @@ The basic element is the **flip-flop**, which stores one bit and updates it at e
 
 Putting flip-flops and gates together builds counters, registers, memories and finally processors.
 
+Q: When is the output of a two-input AND gate high?
+- When at least one is high
+- When they differ from each other
++ Only when both are high
+= AND means “and”: it takes the first and the second.
+
 ## Exercises
 
 E: A sensor powered at 5 V has a digital output. Can you connect it straight to an ESP32 pin?
@@ -289,6 +301,8 @@ void loop() {
 }
 ```
 
+{{sim:button2}}
+
 The button goes between the pin and GND.
 It is the simplest and most common way.
 
@@ -338,6 +352,8 @@ void loop() {
 }
 ```
 
+{{sim:button2}}
+
 Alternatively you can put a 100 nF capacitor in parallel with the button: together with the pull-up it forms an [RC circuit](@circuiti-rc-e-filtri) that smooths out the bounces.
 
 ## Not only buttons
@@ -347,6 +363,20 @@ Pull-ups are needed wherever a line may be left with nobody driving it.
 - The lines of the [I2C](@i2c) bus need pull-ups to work.
 - A [MOSFET](@mosfet) gate wants a pull-down to stay off during start-up.
 - The reset and enable pins of ICs are nearly always held at a level by a resistor.
+
+## Challenges in the simulator
+
+E: In the first sketch change `INPUT_PULLUP` into `INPUT` and press Run without touching the button. What does the “L” LED on the board do?
+S: It turns on and off at random: without a resistor the pin is connected to nothing and reads noise. The simulator also flags it with a warning.
+
+E: In the second sketch set `DEBOUNCE_MS` to 0 and press the button twenty times or so. Is the count right? Then try 5.
+S: With 0 some presses are counted twice, because every bounce looks like a new press. A few milliseconds are already enough to get the count right; with a real button it is wise to stay between 20 and 50.
+
+Q: What does an input connected to nothing read?
+- Always LOW
++ Random values
+- Always HIGH
+= It is floating: it picks up noise. A pull-up or pull-down resistor gives it a definite level.
 
 ## Exercises
 
@@ -464,6 +494,12 @@ dacWrite(25, 128);   // about half of 3.3 V
 When there is no DAC, [PWM](@pwm) followed by a low-pass filter is used.
 For quality audio, external DACs connected over I2S are used.
 
+Q: A 10-bit ADC with a 5 V reference reads 512. Roughly how many volts is that?
++ 2.5 V
+- 5 V
+- 0.5 V
+= 512 is half of 1024, so half of 5 V.
+
 ## Exercises
 
 E: An Arduino Uno reads 310 on A0. What voltage is on the pin?
@@ -531,6 +567,8 @@ void loop() {
 }
 ```
 
+{{sim:led9}}
+
 On an Arduino Uno PWM is available only on the pins marked with a tilde: 3, 5, 6, 9, 10 and 11.
 The frequency is about 490 Hz, and about 980 Hz on pins 5 and 6.
 
@@ -585,6 +623,23 @@ With 10 kΩ and 1 µF the cutoff is at 16 Hz: a 5 kHz PWM becomes a clean voltag
 A pin supplies a few milliamps.
 For a motor or an LED strip the PWM signal goes to the gate of a [MOSFET](@mosfet), which switches the load current.
 The average power follows the duty cycle, and the MOSFET stays cool because it is always fully on or fully off.
+
+Q: `analogWrite(9, 64)` keeps the pin on for about…
++ a quarter of the time
+- 64 milliseconds
+- all the time, but at 1.25 V
+= 64 out of 255 is about 25%. The pin is always at 0 V or at 5 V: only how long it stays on changes.
+
+## Challenges in the simulator
+
+E: Make the fade four times slower.
+S: Change the two `delay(5)` into `delay(20)`: every brightness level lasts four times longer.
+
+E: Replace `analogWrite(LED, value)` with `digitalWrite(LED, value)` in both loops. What do you see?
+S: The LED stays on almost all the time and goes dark only for an instant: for `digitalWrite` any number other than zero means on.
+
+E: Make a fade that comes on at once and goes out slowly.
+S: Delete the first `for` loop: the falling one is left, and it starts from 255.
 
 ## Exercises
 

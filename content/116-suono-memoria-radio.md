@@ -34,6 +34,8 @@ void setup() {
 void loop() {}
 ```
 
+{{sim:buzzer8}}
+
 `tone()` genera un'onda quadra alla frequenza indicata.
 Con un terzo parametro si indica la durata in millisecondi.
 
@@ -65,6 +67,8 @@ void setup() {
 
 void loop() {}
 ```
+
+{{sim:buzzer8}}
 
 ## Il volume
 
@@ -152,6 +156,20 @@ int livelloSonoro() {
 Per sapere **quali frequenze** contiene un suono serve la trasformata di Fourier, con una libreria come `arduinoFFT`.
 È la base di un accordatore o di luci che seguono la musica.
 
+## Sfide nel simulatore
+
+E: Nello sketch della melodia cambia le note per suonare la scala di Do: 262, 294, 330, 349, 392, 440, 494.
+S: Sostituisci i sette valori dell'array `NOTE`. Se cambi anche il numero delle note, aggiorna il 7 nel ciclo `for` e l'array `DURATE`.
+
+E: Raddoppia la velocità della melodia.
+S: Dimezza i valori di `DURATE`: il `delay` che segue ogni nota usa gli stessi numeri e si accorcia da solo.
+
+Q: Da che cosa dipende l'altezza di una nota prodotta con tone()?
++ Dalla frequenza
+- Dalla tensione
+- Dalla durata
+= Il La del diapason è a 440 Hz: raddoppiando la frequenza si sale di un'ottava.
+
 ## Esercizi
 
 E: Che frequenza ha il La dell'ottava sopra a quello a 440 Hz? E quello dell'ottava sotto?
@@ -219,6 +237,14 @@ void salva() {
 Il campo `versione` risolve due problemi.
 Una EEPROM nuova contiene tutti 255, e così si riconosce.
 E quando cambi la struttura, aumenti il numero e il programma riparte dai valori predefiniti invece di leggere dati senza senso.
+
+Guarda che cosa finisce davvero nelle celle.
+
+{{demo:eeprom}}
+
+Un `int` occupa due celle, un `float` quattro: per questo due dati non possono stare allo stesso indirizzo.
+Prova a scrivere 40000 come `int`: su un Arduino Uno non ci sta.
+Poi alza le scritture al giorno: salvare un valore a ogni giro di `loop` consuma la memoria in poche ore.
 
 ## Preferences su ESP32
 
@@ -346,6 +372,12 @@ serializeJson(doc, testo);      // {"sensore":"salotto","temperatura":21.5,"alla
 ```
 
 La stessa libreria fa il percorso inverso con `deserializeJson()`.
+
+Q: Perché non si scrive nella EEPROM a ogni giro di loop()?
+- Perché è troppo lenta da leggere
+- Perché si cancella da sola
++ Perché ogni cella sopporta un numero limitato di scritture
+= Circa centomila per cella: si scrive solo quando un valore cambia davvero.
 
 ## Esercizi
 
@@ -564,6 +596,17 @@ Per una buona portata.
 - Mettile **in alto** e lontane da oggetti metallici.
 - Non chiuderle in una scatola di metallo.
 
+## Arriverà il segnale?
+
+La domanda si risolve con una sottrazione, a patto di contare tutto in decibel.
+Si parte dalla potenza trasmessa, si toglie quello che si perde per strada, e si guarda se quello che arriva è ancora sopra la sensibilità del ricevitore.
+
+{{demo:link}}
+
+Raddoppiare la distanza costa 6 dB; un muro ne costa una decina, a volte molti di più.
+LoRa ha ricevitori così sensibili da reggere perdite enormi: è così che fa chilometri con la stessa potenza di un telecomando.
+Il prezzo è la velocità: più il ricevitore è sensibile, più i dati viaggiano lenti.
+
 ## Rendere affidabile un collegamento
 
 Una radio perde pacchetti.
@@ -584,6 +627,12 @@ Un sistema fatto bene lo dà per scontato.
 | Parlare con un telefono | Bluetooth LE |
 | Comandare prese radiocomandate | 433 MHz |
 | Mandare molti dati o raggiungere Internet | Wi-Fi |
+
+Q: Che cosa si paga, di solito, per avere più portata con la stessa potenza?
++ La velocità dei dati
+- La durata dell'antenna
+- Niente
+= Trasmettere più lentamente rende il segnale più facile da riconoscere in mezzo al rumore.
 
 ## Esercizi
 

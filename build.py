@@ -20,6 +20,9 @@ NN-folder.en.md (English), with the same chapters in the same order.
 
 Extras inside a chapter:
     {{demo:name}}        an interactive demo from assets/demos.js or assets/demos3d.js
+  {{sim:circuit}}      after a block of code: the Arduino simulator, with that code and one of the circuits of assets/simui.js
+  {{fig:name}}         a drawing from assets/figures.js
+  Q: question          then "+ right answer", "- wrong answer" lines and "= why": a quick question
     [text](@slug)        a link to another chapter (Italian or English slug)
     E: question          an exercise
     S: answer            its solution, hidden until the reader opens it
@@ -46,14 +49,17 @@ YEAR = "2026"
 GITHUB = "https://github.com/gabrielevierti"
 LANGS = ("en", "it")
 PREFIX = {"en": "", "it": "it/"}
-SCRIPTS = ("parts.js", "catalog.js", "demos.js", "scene3d.js", "demos3d.js", "site.js")
+SCRIPTS = ("parts.js", "catalog.js", "demos.js", "demos2.js", "scene3d.js", "demos3d.js", "simcore.js", "simui.js", "figures.js", "examples.js", "site.js")   # examples.js is written by this script
 
 T = {
     "it": dict(
         tagline="Impara l'elettronica da zero: dalla legge di Ohm ai robot con Arduino ed ESP32, con teoria, pratica e demo interattive.",
         home_title=f"{SITE}: impara l'elettronica da zero", skip="Vai al contenuto", chapters="Capitoli", toc="In questa pagina",
         rights="Tutti i diritti riservati.", prev="Precedente", next="Successivo", solution="Mostra la soluzione",
-        resources="Risorse", parts="Componenti", parts_slug="componenti",
+        resources="Risorse", parts="Componenti", parts_slug="componenti", lab="Simulatore", lab_slug="simulatore", lab_cta="Apri il simulatore",
+        lab_intro=("Un Arduino Uno che gira nel browser. Scrivi lo sketch, premi Avvia e guarda che cosa fanno LED, servo, display e sensori collegati alla scheda. "
+                   "Puoi partire da uno degli sketch delle lezioni oppure da un circuito vuoto, aggiungendo i componenti che ti servono sui pin che vuoi. "
+                   "Il simulatore conosce il linguaggio degli sketch, le funzioni di Arduino e le librerie più usate nelle lezioni; non conosce il Wi-Fi, le schede SD e le librerie dell'ESP32."),
         parts_intro=("Un motore di ricerca per i componenti più usati con Arduino ed ESP32: che cosa fanno, a che tensione lavorano, come si collegano e in quale capitolo se ne parla. "
                      "Segna quanti ne hai di ognuno per tenere l'inventario del tuo laboratorio, e aggiungi i tuoi sensori e le tue schede anche se non hanno una sigla."),
         hero="Impara l'elettronica <b>toccando i numeri</b> e guardando il circuito reagire.",
@@ -62,16 +68,20 @@ T = {
         notes=[("Un'idea per capitolo.", "Ogni capitolo introduce un solo concetto, spiega perché funziona e mostra come si usa in un circuito vero. I capitoli si appoggiano l'uno sull'altro: conviene seguirli in ordine, ma ognuno si può leggere da solo."),
                ("Teoria e pratica insieme.", "Le formule ci sono tutte, ma arrivano sempre con un esempio numerico e con i componenti che compri davvero: resistenze, condensatori, transistor, sensori, schede."),
                ("Demo interattive.", "I calcolatori e le simulazioni girano nel browser. Non serve installare niente per capire come si comporta un partitore, un circuito RC, un controllo PID o un braccio robotico. Le simulazioni di robotica sono in 3D: un robot da tenere in equilibrio, un segui-linea da mettere a punto, un braccio che prende e posa."),
+               ("Un Arduino nel browser.", "Molti sketch delle lezioni girano in un simulatore: cambi il codice, premi Avvia e vedi che cosa fanno LED, pulsanti, servo, display e sensori. Al rallentatore il programma avanza una riga alla volta, e gli errori vengono spiegati in parole semplici."),
                ("Esercizi con soluzione.", "Alla fine di quasi ogni capitolo trovi qualche esercizio. La soluzione è nascosta finché non decidi di aprirla."),
                ("Codice pronto.", "Gli sketch per Arduino ed ESP32 sono completi e commentati: si copiano nell'IDE e si caricano sulla scheda."),
                ("I tuoi componenti.", "La pagina dei componenti è un motore di ricerca e insieme l'inventario del tuo laboratorio.")],
-        js=dict(menu="Apri l'elenco dei capitoli", search="Cerca", theme="Passa dal tema chiaro a quello scuro", copy="Copia", copied="Copiato",
+        js=dict(menu="Apri l'elenco dei capitoli", search="Cerca", theme="Passa dal tema chiaro a quello scuro", copy="Copia", copied="Copiato", right="Giusto.", wrong="Non è questa: riprova.",
                 none="Nessun risultato per", progress="{n} capitoli letti su {total}.")),
     "en": dict(
         tagline="Learn electronics from scratch: from Ohm's law to robots with Arduino and ESP32, with theory, practice and interactive demos.",
         home_title=f"{SITE}: learn electronics from scratch", skip="Skip to content", chapters="Chapters", toc="On this page",
         rights="All rights reserved.", prev="Previous", next="Next", solution="Show solution",
-        resources="Resources", parts="Components", parts_slug="components",
+        resources="Resources", parts="Components", parts_slug="components", lab="Simulator", lab_slug="simulator", lab_cta="Open the simulator",
+        lab_intro=("An Arduino Uno that runs in the browser. Write the sketch, press Run and watch what the LEDs, servos, displays and sensors wired to the board do. "
+                   "You can start from one of the sketches of the lessons or from an empty circuit, adding the parts you need on the pins you want. "
+                   "The simulator knows the language of the sketches, the Arduino functions and the libraries most used in the lessons; it does not know Wi-Fi, SD cards and the ESP32 libraries."),
         parts_intro=("A search engine for the parts most used with Arduino and ESP32: what they do, what voltage they run on, how to wire them and which chapter covers them. "
                      "Mark how many of each you own to keep an inventory of your lab, and add your own sensors and boards even when they have no part number."),
         hero="Learn electronics by <b>changing the numbers</b> and watching the circuit react.",
@@ -80,10 +90,11 @@ T = {
         notes=[("One idea per chapter.", "Each chapter introduces a single concept, explains why it works and shows how it is used in a real circuit. Chapters build on each other: follow them in order, though each one can be read on its own."),
                ("Theory and practice together.", "All the formulas are here, but they always come with a worked example and with the parts you actually buy: resistors, capacitors, transistors, sensors, boards."),
                ("Interactive demos.", "The calculators and simulations run in your browser. Nothing to install to see how a divider, an RC circuit, a PID loop or a robot arm behaves. The robotics simulations are in 3D: a robot to keep balanced, a line follower to tune, an arm that picks and places."),
+               ("An Arduino in the browser.", "Many sketches of the lessons run in a simulator: you change the code, press Run and see what LEDs, buttons, servos, displays and sensors do. In slow motion the program moves one line at a time, and mistakes are explained in plain words."),
                ("Exercises with solutions.", "Almost every chapter ends with a few exercises. The solution stays hidden until you choose to open it."),
                ("Ready-to-use code.", "The Arduino and ESP32 sketches are complete and commented: copy them into the IDE and upload them to the board."),
                ("Your components.", "The components page is a search engine and, at the same time, the inventory of your lab.")],
-        js=dict(menu="Open the chapter list", search="Search", theme="Switch between light and dark", copy="Copy", copied="Copied",
+        js=dict(menu="Open the chapter list", search="Search", theme="Switch between light and dark", copy="Copy", copied="Copied", right="Correct.", wrong="Not this one: try again.",
                 none="No results for", progress="{n} of {total} chapters read.")),
 }
 
@@ -169,8 +180,27 @@ def render(md, href, lang):
             lines.extend(["", f'<ol class="ex">{body}</ol>', ""])
             items.clear()
 
+    quiz = []
+
+    def flush_quiz():
+        if quiz:
+            q = quiz[0]
+            opts = "".join(f'<button type="button" data-ok="{int(ok)}">{inline(text)}</button>' for ok, text in q["o"])
+            why = f'<p class="quiz-why" hidden>{inline(q["w"])}</p>' if q["w"] else ""
+            lines.extend(["", f'<div class="quiz"><p class="quiz-q">{inline(q["q"])}</p><div class="quiz-opts">{opts}</div><p class="quiz-out" aria-live="polite" hidden></p>{why}</div>', ""])
+            quiz.clear()
+
     for line in md.split("\n"):
-        if line.startswith("E: "):
+        if line.startswith("Q: "):              # a question with one right answer: "+ right", "- wrong", "= why"
+            flush()
+            flush_quiz()
+            quiz.append(dict(q=line[3:], o=[], w=""))
+        elif quiz and line[:2] in ("+ ", "- "):
+            quiz[0]["o"].append((line[0] == "+", line[2:]))
+        elif quiz and line.startswith("= "):
+            quiz[0]["w"] = line[2:]
+        elif line.startswith("E: "):
+            flush_quiz()
             items.append([line[3:], ""])
         elif line.startswith("S: ") and items:
             items[-1][1] = line[3:]
@@ -178,9 +208,18 @@ def render(md, href, lang):
             continue
         else:
             flush()
-            demo = re.fullmatch(r"\{\{demo:([a-z0-9-]+)\}\}", line.strip())
-            lines.extend(["", f'<div class="lm-demo" data-demo="{demo.group(1)}"></div>', ""] if demo else [line])
+            flush_quiz()
+            tag = re.fullmatch(r"\{\{(demo|sim|fig):([a-z0-9-]+)\}\}", line.strip())
+            if not tag:
+                lines.append(line)
+            elif tag.group(1) == "demo":
+                lines.extend(["", f'<div class="lm-demo" data-demo="{tag.group(2)}"></div>', ""])
+            elif tag.group(1) == "sim":         # goes right after a block of code, which becomes its editor
+                lines.extend(["", f'<div class="lm-sim" data-circuit="{tag.group(2)}"></div>', ""])
+            else:
+                lines.extend(["", f'<figure class="lm-fig" data-fig="{tag.group(2)}"></figure>', ""])
     flush()
+    flush_quiz()
     return markdown.markdown("\n".join(lines), extensions=["fenced_code", "codehilite", "tables", "admonition", "attr_list", "nl2br"],
                              extension_configs={"codehilite": {"guess_lang": False}})
 
@@ -200,33 +239,49 @@ def build():
         other = by_any.setdefault(c["en"]["slug"], c)
         if other is not c:
             raise SystemExit(f'slug {c["en"]["slug"]} is used by two chapters')
-    demos_src = "".join((ASSETS / name).read_text(encoding="utf-8") for name in ("demos.js", "demos3d.js"))
+    demos_src = "".join((ASSETS / name).read_text(encoding="utf-8") for name in ("demos.js", "demos2.js", "demos3d.js"))
     for row in re.findall(r'"([a-z0-9-]+)"\]\s*,?\s*$', (ASSETS / "parts.js").read_text(encoding="utf-8"), flags=re.M):
         if row not in by_id:
             raise SystemExit(f"parts.js: unknown chapter {row}")
 
+    circuits = set(re.findall(r'"?([a-z0-9-]+)"?: \[', re.search(r"var CIRCUITS = \{(.*?)\n  \};", (ASSETS / "simui.js").read_text(encoding="utf-8"), re.S).group(1)))
+    figures = set(re.findall(r"^  F\.([a-z0-9]+) = ", (ASSETS / "figures.js").read_text(encoding="utf-8"), flags=re.M))
+    examples = []
+    for c in chapters:
+        found = {lang: re.findall(r"```cpp\n(.*?)```\s*\n\{\{sim:([a-z0-9-]+)\}\}", c[lang]["md"], flags=re.S) for lang in LANGS}
+        if [n for _, n in found["it"]] != [n for _, n in found["en"]]:
+            raise SystemExit(f'{c["id"]}: the simulators differ between the two languages')
+        for k, (_, name) in enumerate(found["it"]):
+            if name not in circuits:
+                raise SystemExit(f'{c["id"]}: unknown circuit {name}')
+            examples.append(dict(id=f'{c["id"]}.{k + 1}', circuit=name, sec={lang: c["sec"][lang]["title"] for lang in LANGS},
+                                 title={lang: c[lang]["title"] + (f" · {k + 1}" if len(found["it"]) > 1 else "") for lang in LANGS}, code={lang: found[lang][k][0].rstrip("\n") for lang in LANGS}))
+
     pyg = (HtmlFormatter(style="friendly").get_style_defs(".codehilite")
            + "\n" + HtmlFormatter(style="monokai").get_style_defs('html[data-theme="dark"] .codehilite'))
     css = (ASSETS / "style.css").read_text(encoding="utf-8") + "\n" + re.sub(r"^.*\.codehilite \{ background:.*$", "", pyg, flags=re.M)
-    js = {name: (ASSETS / name).read_text(encoding="utf-8") for name in SCRIPTS}
+    js = {name: (ASSETS / name).read_text(encoding="utf-8") for name in SCRIPTS if name != "examples.js"}
+    js["examples.js"] = "window.LE_SIMS=" + json.dumps(examples, ensure_ascii=False).replace("</", "<\\/") + ";"
 
     for single in (False, True):
         def path(lang, page):                   # path of a page from the site root; page is a chapter, "home" or "parts"
             if page == "home":
                 return PREFIX[lang] + "index.html"
-            if page == "parts":
-                return PREFIX[lang] + T[lang]["parts_slug"] + ".html"
+            if page in ("parts", "lab"):
+                return PREFIX[lang] + T[lang][page + "_slug"] + ".html"
             return f'{PREFIX[lang]}{page["sec"][lang]["folder"]}/{page[lang]["slug"]}.html'
 
         def href(lang, page, root):
             if single:                          # every language has its own #slug
-                return "#" + (page if page == "home" else T[lang]["parts_slug"] if page == "parts" else page[lang]["slug"])
+                return "#" + (page if page == "home" else T[lang][page + "_slug"] if page in ("parts", "lab") else page[lang]["slug"])
             return root + path(lang, page)
 
         def resolve(lang, root):
             def go(slug):
                 if slug in ("componenti", "components"):
                     return href(lang, "parts", root)
+                if slug in ("simulatore", "simulator"):
+                    return href(lang, "lab", root)
                 if slug not in by_any:
                     raise SystemExit(f"unknown chapter: {slug}")
                 return href(lang, by_any[slug], root)
@@ -237,7 +292,7 @@ def build():
             for s in sections:
                 links = "".join(f'<li><a data-slug="{c["id"]}" href="{href(lang, c, root)}">{e(c[lang]["title"])}</a></li>' for c in s["chapters"])
                 out.append(f'<div class="nav-section"><h4>{e(s[lang]["title"])}</h4><ul>{links}</ul></div>')
-            out.append(f'<div class="nav-section"><h4>{T[lang]["resources"]}</h4><ul><li><a data-slug="componenti" href="{href(lang, "parts", root)}">{T[lang]["parts"]}</a></li></ul></div>')
+            out.append(f'<div class="nav-section"><h4>{T[lang]["resources"]}</h4><ul><li><a data-slug="simulatore" href="{href(lang, "lab", root)}">{T[lang]["lab"]}</a></li><li><a data-slug="componenti" href="{href(lang, "parts", root)}">{T[lang]["parts"]}</a></li></ul></div>')
             return "".join(out)
 
         def chapter_body(lang, i, root):
@@ -246,6 +301,11 @@ def build():
             for name in re.findall(r'data-demo="([a-z0-9-]+)"', body):
                 if f"D.{name} = " not in demos_src:
                     raise SystemExit(f'{c["id"]}: unknown demo {name}')
+            for name in re.findall(r'data-fig="([a-z0-9-]+)"', body):
+                if name not in figures:
+                    raise SystemExit(f'{c["id"]}: unknown figure {name}')
+            count = iter(range(1, 99))          # each simulator keeps the reader's changes under its own name
+            body = re.sub(r'<div class="lm-sim" ', lambda m: f'<div class="lm-sim" data-key="{c["id"]}.{next(count)}.{lang}" ', body)
             c[lang]["text"] = plain(body)
             pager = ""
             if i > 0:
@@ -260,6 +320,11 @@ def build():
             return (f'<article data-slug="componenti"><p class="crumb">{t["resources"]}</p><h1>{t["parts"]}</h1><p>{t["parts_intro"]}</p>'
                     f'<div id="parts-app"></div></article>')
 
+        def lab_body(lang):
+            t = T[lang]
+            return (f'<article data-slug="simulatore"><p class="crumb">{t["resources"]}</p><h1>{t["lab"]}</h1><p>{t["lab_intro"]}</p>'
+                    f'<div id="sim-lab"></div></article>')
+
         def home_body(lang, root):
             t, parts = T[lang], []
             for s in sections:
@@ -267,7 +332,7 @@ def build():
                 parts.append(f'<li><div class="syl-head"><h3>{e(s[lang]["title"])}</h3><p>{e(s[lang]["blurb"])}</p></div><ul>{chips}</ul></li>')
             notes = "".join(f"<p><strong>{a}</strong> {b}</p>" for a, b in t["notes"])
             return f'''<section class="hero"><div><h1>{t["hero"]}</h1><p>{t["hero_more"]}</p>
-<div class="hero-actions"><a class="cta" href="{href(lang, chapters[0], root)}">{t["start"]}</a><a class="cta ghost" href="{href(lang, "parts", root)}">{t["parts_cta"]}</a></div></div>
+<div class="hero-actions"><a class="cta" href="{href(lang, chapters[0], root)}">{t["start"]}</a><a class="cta ghost" href="{href(lang, "lab", root)}">{t["lab_cta"]}</a><a class="cta ghost" href="{href(lang, "parts", root)}">{t["parts_cta"]}</a></div></div>
 <div class="lm-demo" data-demo="balance"></div></section>
 <section class="syllabus"><div class="syl-top"><h2>{t["path"]}</h2><p class="progress"><span></span> <button type="button">{t["reset"]}</button></p></div><ol>{"".join(parts)}</ol></section>
 <section class="syllabus home-notes"><h2>{t["how"]}</h2>{notes}</section>'''
@@ -338,6 +403,7 @@ def build():
             for lang in LANGS:
                 templates.append(f'<template data-page="home" data-slug="home" data-lang="{lang}" data-title="{SITE}">{home_body(lang, "")}</template>')
                 templates.append(f'<template data-page="componenti" data-slug="{T[lang]["parts_slug"]}" data-lang="{lang}" data-title="{T[lang]["parts"]} · {SITE}">{parts_body(lang)}</template>')
+                templates.append(f'<template data-page="simulatore" data-slug="{T[lang]["lab_slug"]}" data-lang="{lang}" data-title="{T[lang]["lab"]} · {SITE}">{lab_body(lang)}</template>')
                 for i, c in enumerate(chapters):
                     templates.append(f'<template data-page="{c["id"]}" data-slug="{c[lang]["slug"]}" data-lang="{lang}" data-title="{e(c[lang]["title"])} · {SITE}">{chapter_body(lang, i, "")}</template>')
             index_json = json.dumps({lang: index(lang) for lang in LANGS}, ensure_ascii=False).replace("</", "<\\/")
@@ -350,7 +416,7 @@ def build():
             (OUT / ".nojekyll").write_text("")
             (OUT / "assets" / "style.css").write_text(css, encoding="utf-8")
             for name in SCRIPTS:
-                shutil.copy(ASSETS / name, OUT / "assets" / name)
+                (OUT / "assets" / name).write_text(js[name], encoding="utf-8")
 
             def write(lang, page, title, body_of):
                 target = OUT / path(lang, page)
@@ -363,11 +429,12 @@ def build():
                     write(lang, c, f'{c[lang]["title"]} · {SITE}', lambda root, i=i: chapter_body(lang, i, root))
                 write(lang, "home", T[lang]["home_title"], lambda root: home_body(lang, root))
                 write(lang, "parts", f'{T[lang]["parts"]} · {SITE}', lambda root: parts_body(lang))
+                write(lang, "lab", f'{T[lang]["lab"]} · {SITE}', lambda root: lab_body(lang))
                 (OUT / "assets" / f"search-index.{lang}.js").write_text("window.LE_INDEX=" + json.dumps(index(lang), ensure_ascii=False) + ";", encoding="utf-8")
 
     words = {lang: sum(len(c[lang]["text"].split()) for c in chapters) for lang in LANGS}
     demos = len(re.findall(r"^  D\.[a-z0-9]+ = ", demos_src, flags=re.M))
-    print(f"{len(sections)} sections, {len(chapters)} chapters, {demos} demos, words: {words} -> {OUT.name}/ and {DIST.name}/learnelectronics.html")
+    print(f"{len(sections)} sections, {len(chapters)} chapters, {demos} demos, {len(examples)} simulators, {len(figures)} figures, words: {words} -> {OUT.name}/ and {DIST.name}/learnelectronics.html")
 
 
 if __name__ == "__main__":

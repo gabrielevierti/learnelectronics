@@ -977,7 +977,8 @@
     "corrente media = (": "average current = (", "autonomia = capacità utile (80%) / corrente media = ": "battery life = usable capacity (80%) / average current = "
   };
 
-  window.LE_demos = { D: D, L: L, num: num, dec: dec, eng: eng, clamp: clamp };   // for the 3D demos in demos3d.js
+  window.LE_demos = { D: D, L: L, num: num, dec: dec, eng: eng, clamp: clamp, e12: e12, wire: wire, txt: txt, resV: resV, resH: resH, batt: batt, gnd: gnd, led: led, dot: dot,
+    frame: frame, tick: tick, curve: curve, hline: hline, K: K, O: O, DIM: DIM, BG: BG, GREEN: GREEN, BLUE: BLUE };   // for the demos in demos2.js and demos3d.js
   window.LE_demo = function (el) {
     var f = D[el.dataset.demo];
     if (!f || el.dataset.ready) return;

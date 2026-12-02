@@ -81,6 +81,18 @@ Tra un estremo e il cursore misuri una parte di quel valore, che cambia girando 
 Collegato con un estremo a Vcc, l'altro a massa e il cursore a un ingresso analogico, è un [partitore di tensione](@partitore-di-tensione) regolabile.
 Il trimmer è la versione piccola, da regolare con un cacciavite una volta sola.
 
+Q: A che cosa serve l'ultima fascia, spesso dorata, di una resistenza?
+- Indica la potenza
+- Indica il verso di montaggio
++ Indica la tolleranza
+= Oro vuol dire che il valore vero può scostarsi del 5%.
+
+Q: Una resistenza ha un verso di montaggio?
++ No, funziona allo stesso modo in entrambi i versi
+- Sì, la fascia dorata va verso il positivo
+- Sì, ma solo sopra 1 kΩ
+= Le resistenze non hanno polarità.
+
 ## Esercizi
 
 E: Che valore ha una resistenza con le fasce marrone, nero, arancione, oro?
@@ -184,6 +196,18 @@ E = ½ × C × V²
 
 Un condensatore da 1000 µF a 5 V contiene 12,5 mJ: abbastanza per tenere acceso un LED per una frazione di secondo.
 
+Q: Che cosa fa un condensatore con la corrente continua, una volta carico?
+- La lascia passare liberamente
++ La blocca
+- La amplifica
+= Carico, si comporta come un circuito aperto: lascia passare solo le variazioni.
+
+Q: Che cosa rischi montando al contrario un condensatore elettrolitico?
++ Che si rovini o scoppi
+- Niente: ha solo meno capacità
+- Che il circuito vada più lento
+= Gli elettrolitici hanno un verso: la striscia segna il terminale negativo.
+
 ## Esercizi
 
 E: Che capacità indica il codice `223`? E `47`?
@@ -241,6 +265,18 @@ Allo spegnimento offre alla corrente una strada per continuare a girare ed esaur
 
 Lo vedremo montato nel capitolo su [relè e carichi](@rele-e-carichi).
 
+## Guardalo succedere
+
+La demo mostra una bobina, per esempio quella di un relè, accesa e spenta da un transistor.
+A sinistra l'interruttore è chiuso: la corrente non sale di colpo, ma con una curva che dipende dalla costante di tempo L / R.
+A destra l'interruttore si apre.
+
+{{demo:inductor}}
+
+Senza diodo la corrente crolla in un istante, e la tensione sul transistor schizza molto sopra l'alimentazione.
+Aggiungi il diodo di ricircolo: la corrente trova una strada per continuare a girare e si spegne con calma.
+Più induttanza vuol dire più energia accumulata, e quindi un colpo più forte.
+
 ## Dove si usano
 
 **Convertitori switching.** I regolatori efficienti accumulano energia in un induttore e la rilasciano migliaia di volte al secondo.
@@ -277,6 +313,18 @@ E = ½ × L × I²
 | Si oppone ai cambiamenti di | Tensione | Corrente |
 | In continua, a regime | Circuito aperto | Cortocircuito |
 | Alle alte frequenze | Lascia passare | Blocca |
+
+Q: A che cosa si oppone un induttore?
++ Ai cambiamenti di corrente
+- Ai cambiamenti di tensione
+- Alla corrente continua
+= La corrente in un induttore non può cambiare di colpo. Il condensatore fa lo stesso con la tensione.
+
+Q: Perché si mette un diodo in parallelo alla bobina di un relè?
+- Per far scattare il relè più in fretta
+- Per ridurre il consumo
++ Per dare una strada alla corrente quando il transistor si spegne
+= Senza il diodo la tensione schizza in alto e rovina il transistor.
 
 ## Esercizi
 
@@ -385,6 +433,18 @@ Il segnale utile cambia lentamente, al massimo qualche volta al secondo.
 
 Un passa-basso con 10 kΩ e 1 µF ha una frequenza di taglio di circa 16 Hz.
 Il segnale utile passa, i disturbi a migliaia di hertz vengono tagliati.
+
+Q: Con R = 10 kΩ e C = 100 µF, quanto vale la costante di tempo?
+- 10 millisecondi
++ 1 secondo
+- 100 secondi
+= τ = R × C = 10 000 × 0,0001 = 1 s.
+
+Q: Che cosa lascia passare un filtro passa-basso?
++ Le frequenze basse
+- Le frequenze alte
+- Solo la corrente continua
+= Attenua quello che sta sopra la frequenza di taglio: toglie il rumore veloce e tiene il segnale lento.
 
 ## Esercizi
 

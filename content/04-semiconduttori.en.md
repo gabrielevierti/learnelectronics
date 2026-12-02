@@ -47,6 +47,18 @@ A diode does not follow Ohm's law.
 Below the threshold almost nothing flows, above it the current rises very steeply.
 That is why it must always be limited by something else in the circuit.
 
+## The curve of a diode
+
+A diode does not follow Ohm's law: its current does not grow in proportion to the voltage.
+Below the threshold almost nothing flows; just above it, the current climbs very steeply.
+
+{{demo:diode}}
+
+Take the voltage from 0.5 to 0.8 V with the silicon diode: in three tenths of a volt you go from almost nothing to full scale.
+That is why an LED connected straight to a battery burns out: nothing stops the current.
+Then try the LEDs: the threshold of the blue one is much higher than that of the red one.
+With the Zener go negative: at 5.1 V in reverse it starts to conduct, and that is exactly where it is made to work.
+
 ## The limits
 
 Every diode has two maximum ratings to respect.
@@ -74,6 +86,18 @@ Above a precise voltage, written in its part number, it starts to conduct and ho
 
 A 3.3 V Zener with a series resistor clips any higher voltage to 3.3 V.
 It is used to protect an input and to make voltage references.
+
+Q: Which terminal is the band printed on a diode at?
+- The anode
+- It means nothing
++ The cathode
+= Current flows from anode to cathode: the band marks the side it leaves from.
+
+Q: How much voltage drops across a silicon diode that is conducting?
++ About 0.7 V
+- About 5 V
+- Zero
+= That is its threshold: below it the diode does not conduct, above it the voltage stays almost fixed there.
 
 ## Exercises
 
@@ -103,6 +127,8 @@ Like every diode, it has a direction.
 - The shorter lead is the cathode. On that side the rim of the package is flattened.
 
 Fitted backwards it does not light, and it is not damaged.
+
+{{fig:ledanatomy}}
 
 ## The forward voltage
 
@@ -166,6 +192,8 @@ void loop() {
 }
 ```
 
+{{sim:led9}}
+
 The wiring is pin 9, 220 Ω resistor, LED anode, cathode to GND.
 The resistor can go before or after the LED: in series the current is the same.
 
@@ -192,6 +220,18 @@ Adjusting the brightness of the three with [PWM](@pwm) gives any colour.
 
 LEDs of 1 W and above draw hundreds of milliamps.
 They are not driven from a pin and not limited with a resistor: they need a constant-current driver and a heatsink.
+
+Q: Why does an LED need a resistor in series?
+- To increase the brightness
++ To limit the current
+- To protect it from static electricity
+= With nothing to limit it, the current rises until the LED burns out.
+
+Q: Which is the anode of a new LED?
++ The longer lead
+- The shorter lead
+- The one on the flat side
+= Long leg, positive. The flat side of the rim marks the cathode instead.
 
 ## Exercises
 
@@ -297,6 +337,18 @@ In saturation the transistor dissipates little: 0.2 V × 0.2 A is 40 mW.
 For loads above half an amp the BJT starts asking for too much base current.
 At that point you move to the [MOSFET](@mosfet), which asks for none at all.
 
+Q: In an NPN transistor used as a switch, what controls the current between collector and emitter?
++ A small current into the base
+- The voltage on the collector
+- The temperature
+= A little current in the base controls a lot in the collector.
+
+Q: What is the resistor on the base for?
+- To make the transistor faster
+- To protect the load
++ To limit the current that leaves the microcontroller pin
+= Without it there is almost a short circuit between base and emitter.
+
 ## Exercises
 
 E: A transistor with hFE = 150 must switch a 300 mA load. What is the minimum base current, and the one with margin?
@@ -364,6 +416,20 @@ In the datasheet Rds(on) must be specified at a Vgs you are able to supply.
 | IRLZ44N, IRL540N | 5 V | 5 V Arduino |
 | IRLB8721, AO3400 | 2.5 – 4.5 V | 3.3 V ESP32 too |
 
+## Fully on or fully off
+
+A MOSFET used as a switch has to be in one of two states.
+Off, no current flows, so it does not heat up.
+Fully on, it has a resistance of a few thousandths of an ohm, and it heats up very little.
+The trouble is the middle ground: there the voltage is high and so is the current, and all that power ends up as heat inside the MOSFET.
+
+{{demo:mosfet}}
+
+Choose the IRF540N and take the gate to 3.3 V, the voltage of an ESP32: it stays off.
+At 5 V it turns on, but not completely if the load is heavy.
+The IRLZ44N instead is already fully on at 3.3 V: that is what logic level means.
+The blue curve is the power the MOSFET has to get rid of: it is high only in the zone of transition.
+
 ## The circuit
 
 1. Source to ground.
@@ -397,6 +463,8 @@ void loop() {
 }
 ```
 
+{{sim:motor9}}
+
 ## BJT or MOSFET?
 
 | | BJT | MOSFET |
@@ -406,6 +474,18 @@ void loop() {
 | Losses at high current | A fixed 0.2 V or more | Very low |
 | Sensitive to static | Not much | Yes |
 | Typical use | Small loads, under 500 mA | Motors, LED strips, power loads |
+
+Q: What does it mean that a MOSFET is logic level?
+- That it only works with digital signals
++ That it turns fully on with just 3.3 or 5 V on the gate
+- That it withstands 5 V at most
+= The others want 10 V on the gate: with a microcontroller they stay half on and heat up.
+
+Q: Compared with a BJT, a MOSFET is driven…
++ by voltage, drawing no current in the steady state
+- by current, like the BJT
+- by light
+= The gate is insulated: it draws current only at the instant it changes state.
 
 ## Exercises
 
@@ -516,6 +596,18 @@ To amplify the weak signal of a microphone, a thermocouple or a load cell before
 To build active filters.
 To compare a voltage with a threshold and trigger something.
 
+Q: What does an op-amp used as a comparator do?
+- It adds two voltages
+- It rectifies an alternating voltage
++ It compares two voltages and sends the output fully high or fully low
+= Without feedback a tiny difference is enough to send the output to the limit.
+
+Q: In an amplifier with negative feedback, the op-amp tries to…
++ keep the voltages of its two inputs equal
+- keep the output at zero
+- give the highest possible voltage
+= It is the rule that lets you work out almost every op-amp circuit.
+
 ## Exercises
 
 E: What is the gain of a non-inverting amplifier with Rf = 47 kΩ and R1 = 4.7 kΩ?
@@ -608,6 +700,18 @@ With the NE555 you always need a 100 nF capacitor between supply and ground, clo
 - As an external **watchdog**, resetting a stuck microcontroller.
 - To generate a clock or a PWM in a circuit with no microcontroller.
 - For learning: comparators, thresholds and capacitor charging all show up together.
+
+Q: What does a 555 in the astable configuration produce?
+- A single pulse
++ A continuous square wave
+- A constant voltage
+= Astable means it has no stable state: it keeps oscillating.
+
+Q: What does the frequency of an astable 555 depend on?
++ The resistors and the capacitor connected to it
+- The supply voltage
+- The load on the output
+= The capacitor charges and discharges through the resistors: they set the timing.
 
 ## Exercises
 

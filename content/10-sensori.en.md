@@ -96,6 +96,15 @@ void loop() {
 **The median.** Take a few readings, sort them and keep the middle one.
 It removes isolated, completely wrong values, which an average would drag along.
 
+Here you can try three filters on the same series of readings.
+
+{{demo:smooth}}
+
+Raise the strength of the filter: the orange curve gets smoother, but it follows the step later and later.
+There is no perfect filter: you choose a compromise between cleanliness and quickness.
+Then switch on the stray spikes, the kind that arrive when a motor starts or a contact sparks.
+The average smears them over the neighbouring readings; the median throws them away completely.
+
 ## How often to read
 
 Reading more often than the sensor can update is pointless.
@@ -118,6 +127,12 @@ Most sensors are bought mounted on a small board, called a **breakout**.
 It carries the sensor, the capacitors it needs and often a regulator and pull-ups.
 
 Always check what voltage the breakout wants, which may differ from that of the bare sensor.
+
+Q: What is the difference between resolution and accuracy?
++ Resolution is the smallest step you can tell apart, accuracy is how close the measurement is to the truth
+- They are the same thing
+- Resolution concerns digital sensors only
+= A sensor can show many decimals and still be a degree off.
 
 ## Exercises
 
@@ -200,6 +215,8 @@ void loop() {
 }
 ```
 
+{{sim:ds18b20}}
+
 ## DHT11 and DHT22
 
 These are the sensors in beginner kits.
@@ -234,6 +251,8 @@ void loop() {
 }
 ```
 
+{{sim:dht4}}
+
 ## The BME280
 
 It measures temperature, humidity and atmospheric pressure in a chip a few millimetres across, over I2C.
@@ -260,6 +279,8 @@ void loop() {
   delay(2000);
 }
 ```
+
+{{sim:bme280}}
 
 !!! warning "BME280 or BMP280?"
     They are almost identical, and often sold one for the other.
@@ -294,6 +315,12 @@ float dewPoint(float t, float rh) {
 - **In the shade with moving air**, for outdoor measurements.
 - **Let it settle.** After power-up many sensors take a few minutes to stabilize.
 - **Humidity drifts.** Humidity sensors lose accuracy over time, especially if left for long in very damp places.
+
+Q: How often can a DHT22 be read?
+- A thousand times a second
++ No more than once every two seconds
+- Only once a minute
+= It is a slow sensor: read too quickly, the measurements fail.
 
 ## Exercises
 
@@ -341,6 +368,8 @@ void loop() {
 }
 ```
 
+{{sim:ldr-a0}}
+
 It costs next to nothing, but it is slow and imprecise.
 It is fine for deciding "is there light or not", not for a measurement.
 
@@ -368,6 +397,8 @@ void loop() {
   delay(500);
 }
 ```
+
+{{sim:ldr-led9}}
 
 The two thresholds are the hysteresis seen in the chapter on [analog inputs](@ingressi-analogici).
 
@@ -411,6 +442,8 @@ void loop() {
   delay(1000);
 }
 ```
+
+{{sim:bh1750}}
 
 ## Photodiodes and phototransistors
 
@@ -457,6 +490,12 @@ With each key's code you can control your project with an old remote.
 
 Sensors such as the TCS34725 measure red, green and blue separately, over I2C.
 They are used to recognize a colour or measure the colour temperature of a light.
+
+Q: What happens to the resistance of a photoresistor when the light increases?
++ It decreases
+- It increases
+- It does not change
+= In the dark it is hundreds of kilohms or more, in full light it falls to a few hundred ohms.
 
 ## Exercises
 
@@ -536,6 +575,8 @@ void loop() {
 }
 ```
 
+{{sim:sonar}}
+
 !!! warning "With the ESP32"
     The HC-SR04's Echo pin outputs 5 V.
     It must be lowered to 3.3 V with a divider before reaching the ESP32.
@@ -609,6 +650,20 @@ float percentage = level / TANK_HEIGHT * 100.0;
 
 For outdoor use take the waterproof JSN-SR04T.
 
+## Challenges in the simulator
+
+E: In the ultrasonic sensor sketch move the obstacle with the slider. Up to what distance does the sensor measure, and what does it print beyond that?
+S: Up to about 4 metres. Further away no echo comes back: `pulseIn` waits its 30 ms, returns 0 and the function prints −1.
+
+E: Turn the sketch into a parking sensor: write STOP when the obstacle is closer than 20 cm.
+S: In `loop` store the measurement in a variable, `float d = measureCm();`, and add `if (d > 0 && d < 20) Serial.println("STOP");`.
+
+Q: How does an HC-SR04 measure distance?
+- It measures the strength of reflected light
+- It uses a laser beam
++ It times how long a sound takes to go and come back
+= The time has to be halved: the sound covers the distance twice.
+
 ## Exercises
 
 E: An HC-SR04 returns a 2900 µs pulse. How far is the object?
@@ -660,6 +715,8 @@ void loop() {
   delay(200);
 }
 ```
+
+{{sim:pir2}}
 
 The module has two trimmers: one sets the sensitivity, the other how long the output stays high after the last movement.
 
@@ -787,6 +844,12 @@ Magnetic encoders such as the AS5600 measure the absolute angle of a magnet, wit
 - **Tilt sensor**: a metal ball that closes a contact.
 - **Hall-effect sensor** (A3144): detects a magnet, and is used to count the turns of a wheel.
 - **Reed switch**: a contact in a glass capsule that closes near a magnet. It is the door sensor of burglar alarms.
+
+Q: What does a gyroscope measure?
++ How fast it is rotating
+- The tilt from the vertical
+- The distance travelled
+= The angle is obtained by adding up its readings over time, and that is why it slowly drifts.
 
 ## Exercises
 

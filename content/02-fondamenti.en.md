@@ -56,6 +56,14 @@ The higher the tank, the more water flows.
 The tighter the narrowing, the less gets through.
 The analogy is not perfect, but for DC circuits it works surprisingly well.
 
+Here the analogy moves.
+
+{{demo:water}}
+
+Raise the pressure: the water runs faster.
+Narrow the pipe: it slows down.
+At the narrow point the drops speed up, but the flow is the same all along the pipe: the current too is the same at every point of a series circuit.
+
 ## The closed circuit
 
 Current flows only if it has a closed path: from the positive terminal, through the components, back to the negative terminal.
@@ -66,6 +74,31 @@ That is what a switch does.
     Electrons go from negative to positive.
     For historical reasons, though, schematics draw current from positive to negative.
     All the formulas use this conventional direction, and so will we.
+
+{{fig:symbols}}
+
+## Orders of magnitude
+
+Having a few numbers in your head helps you see at once whether a result makes sense.
+
+| Voltage | Where you find it |
+| --- | --- |
+| 1.5 V | An AA cell |
+| 3.3 V | ESP32 and many sensors |
+| 3.7 V | A lithium cell |
+| 5 V | USB, Arduino Uno |
+| 12 V | Car battery, LED strips, many motors |
+| 230 V | The wall socket: dangerous |
+
+| Current | What draws it |
+| --- | --- |
+| 10 µA | An ESP32 in deep sleep |
+| 20 mA | A lit LED |
+| 100 mA | An ESP32 transmitting over Wi-Fi |
+| 500 mA | A small servo while moving |
+| 2 A | A motor starting, a phone charging |
+
+Between the first and the last number of the second table there are five orders of magnitude: that is normal in electronics.
 
 ## Multiples and submultiples
 
@@ -81,6 +114,18 @@ Real values span many orders of magnitude, so prefixes are used.
 | pico | p | 10⁻¹² | 22 pF |
 
 In schematics the prefix often takes the place of the decimal point: `4k7` means 4.7 kΩ and `2R2` means 2.2 Ω.
+
+Q: In the water analogy, what does voltage correspond to?
++ The pressure that pushes the water
+- The amount of water flowing
+- The narrowing of the pipe
+= Voltage is the push, current is the flow, resistance is the narrowing.
+
+Q: How many milliamps is 0.02 A?
+- 2 mA
++ 20 mA
+- 200 mA
+= One amp is a thousand milliamps: 0.02 × 1000 = 20.
 
 ## Exercises
 
@@ -138,6 +183,24 @@ R = V / I = 5 V / 0.020 A = 250 Ω
 250 Ω is not a value you can buy.
 You pick the nearest standard value, usually the next one up: 270 Ω.
 
+## Three questions, one formula
+
+The same formula answers three different questions, depending on what you know.
+
+**How much current flows?**
+A 1 kΩ resistor connected to 5 V: I = V / R = 5 / 1000 = 5 mA.
+
+**What resistance is needed?**
+You want 20 mA to flow with a drop of 3 V: R = V / I = 3 / 0.02 = 150 Ω.
+This is the sum you will do most often, every time you put a resistor in series with an LED.
+
+**How much voltage is lost?**
+A long thin cable has a resistance of 0.5 Ω and carries 2 A: V = R × I = 0.5 × 2 = 1 V.
+On a 5 V supply that means arriving at the far end with 4 V: enough to make a board restart.
+
+A trick to avoid mistakes: before doing the sum turn everything into volts, amps and ohms.
+20 mA is 0.02 A; 4.7 kΩ is 4700 Ω.
+
 ## What it really says
 
 Ohm's law is applied to a single component.
@@ -161,6 +224,18 @@ A resistor follows Ohm's law: double the voltage and the current doubles.
 An LED, a diode or a transistor does not.
 For them the relation between voltage and current is a curve, not a straight line.
 Ohm's law stays useful all the same, because it applies to the resistors you place around those components.
+
+Q: A 500 Ω resistor is connected to 5 V. How much current flows?
+- 100 mA
++ 10 mA
+- 2.5 A
+= I = V / R = 5 / 500 = 0.01 A, that is 10 mA.
+
+Q: If you double the resistance and keep the same voltage, the current…
+- doubles
+- stays the same
++ halves
+= Current and resistance are inversely proportional.
 
 ## Exercises
 
@@ -212,6 +287,19 @@ In the formula `P = V² / R` the voltage is squared.
 Doubling the voltage across a resistor quadruples the heat.
 The same 100 Ω resistor that dissipates 0.25 W at 5 V dissipates 1.44 W at 12 V.
 
+## How hot a resistor gets
+
+Every resistor has a power rating: the power it can get rid of without being damaged.
+The most common ones, the small ones with leads, are rated a quarter of a watt.
+If the power they dissipate goes above that value they heat up, change colour and in the end burn.
+
+{{demo:power}}
+
+With 5 V and 220 Ω you are safe.
+Take the voltage to 12 V and see what happens: the voltage has little more than doubled, but the power is almost six times as much.
+That is the effect of the square in the formula.
+The demo also works out the energy: a small circuit that is always on uses very little, and in a year it costs a few cents.
+
 ## Energy
 
 Energy is power multiplied by time.
@@ -250,6 +338,18 @@ The ratio of useful power to power drawn is the efficiency.
 A regulator that draws 1 W and delivers 0.9 W to the load is 90% efficient.
 The rest is heat.
 We return to this in the chapter on [voltage regulators](@regolatori-di-tensione).
+
+Q: An LED draws 20 mA at 2 V. How much power does it use?
++ 40 mW
+- 10 mW
+- 400 mW
+= P = V × I = 2 × 0.02 = 0.04 W.
+
+Q: If you double the voltage across a resistor, the power it dissipates…
+- doubles
+- stays the same
++ becomes four times as much
+= P = V² / R: the voltage counts squared.
 
 ## Exercises
 
@@ -327,11 +427,37 @@ Several sensors on the same supply are in parallel.
 A mixed circuit is solved one piece at a time.
 Find a group that is all in series or all in parallel, replace it with its equivalent resistance and repeat until only one is left.
 
+## Two quick checks
+
+Before trusting a calculation, do two checks in your head.
+
+In series the total is always bigger than the biggest resistor.
+If you have 1 kΩ and 10 Ω in series, the result is 1010 Ω: the small one hardly counts.
+
+In parallel the total is always smaller than the smallest resistor.
+If you have 1 kΩ and 10 Ω in parallel, the result is 9.9 Ω: this time it is the big one that hardly counts.
+
+Two equal resistors in parallel are worth half of one.
+Ten equal ones are worth a tenth.
+It is a handy way to get a value you do not have in the drawer, or to spread the power over several resistors.
+
 ## Batteries in series and parallel
 
 The same holds for sources.
 Two batteries in series add their voltages: two 1.5 V AA cells give 3 V.
 Two identical batteries in parallel keep the voltage and add their capacities.
+
+Q: Two 1 kΩ resistors in parallel are worth…
+- 2 kΩ
++ 500 Ω
+- 1 kΩ
+= Two equal resistors in parallel are worth half of one.
+
+Q: In a series circuit, what is the same for all the parts?
++ The current
+- The voltage
+- The power
+= There is only one path: the same current goes through all the parts.
 
 ## Exercises
 
@@ -398,6 +524,18 @@ R = 3 V / 0.015 A = 200 Ω
 You have just sized an LED resistor using only Kirchhoff and Ohm.
 We will do it again properly in the chapter on [LEDs](@led).
 
+## Watch them at work
+
+Here the two laws work together on a circuit with three resistors.
+R1 is in series with the battery; then the current reaches node A and splits between R2 and R3.
+
+{{demo:kirchhoff}}
+
+Lower R3 until it is much smaller than R2: almost all the current chooses that branch.
+The sum never changes, though: what enters the node is what leaves it.
+Look at the voltages too.
+R2 and R3 are in parallel, so the voltage across them is the same, and added to the one across R1 it always gives the voltage of the battery.
+
 ## Ground
 
 In every circuit one node is chosen as the reference and given the value 0 V.
@@ -416,6 +554,18 @@ A method that nearly always works:
 2. Use the voltage law to find the voltage across each component.
 3. Use Ohm's law to find the currents in the resistors.
 4. Use the current law to find the missing currents.
+
+Q: 30 mA flow into a node and two branches leave it: one carries 10 mA. The other?
+- 40 mA
+- 30 mA
++ 20 mA
+= The current that enters a node equals the current that leaves it.
+
+Q: A 9 V battery powers two resistors in series. 6 V drop across the first. Across the second?
++ 3 V
+- 9 V
+- 15 V
+= Around a loop the voltage drops add up to the voltage of the source.
 
 ## Exercises
 
@@ -485,6 +635,18 @@ A motor or a board is not.
 Values that are too low waste current.
 Values that are too high make the signal weak and sensitive to noise.
 For signals going to a microcontroller, resistors between 1 kΩ and 100 kΩ are almost always a good choice.
+
+Q: A divider has two equal resistors and is powered at 5 V. What is the output?
+- 5 V
++ 2.5 V
+- 1 V
+= With two equal resistors the voltage splits in half.
+
+Q: Why is a divider no good for powering a motor?
++ Because as soon as the load draws current the output voltage collapses
+- Because it heats the motor
+- Because it only works with AC
+= A divider is fine for signals, not for delivering power.
 
 ## Exercises
 
@@ -558,6 +720,15 @@ A power supply turns AC into DC in four steps.
 
 A phone charger does all this in a few cubic centimetres.
 
+Here you can see the two steps: first the rectifier, then the capacitor that fills the gaps.
+
+{{demo:rectifier}}
+
+Start with no capacitor and go from one diode to the bridge: the negative half waves are flipped over instead of being thrown away.
+Then add capacitance.
+Between one peak and the next it is the capacitor that powers the circuit, and the voltage drops more the more current you ask of it.
+What is left is called ripple.
+
 ## Signals
 
 AC does not only mean the mains.
@@ -570,6 +741,18 @@ The square wave belongs to the digital world, and we meet it again in the chapte
     Real signals are often a mixture: a DC voltage with a small ripple riding on it.
     The residual ripple of a power supply is just called ripple.
     A good supply has a few millivolts of it.
+
+Q: What does a rectifier do?
++ It turns AC into a voltage that always has the same direction
+- It raises the voltage
+- It turns DC into AC
+= Diodes let current through in one direction only.
+
+Q: Mains voltage is 230 V RMS. Its peak value is…
+- the same, 230 V
++ higher, about 325 V
+- lower, about 163 V
+= The peak of a sine wave is the RMS value times the square root of two.
 
 ## Exercises
 

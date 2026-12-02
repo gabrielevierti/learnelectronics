@@ -28,6 +28,8 @@ Look inside: the demo makes the plastic see-through and lights up the strip each
 
 {{demo:breadboard3d}}
 
+{{fig:breadboardmap}}
+
 ## The first build
 
 An LED with its resistor.
@@ -40,6 +42,8 @@ An LED with its resistor.
 
 Two leads in the same row are connected.
 Two leads in different rows are not, until you join them.
+
+{{fig:polarity}}
 
 ## Rules for staying sane
 
@@ -75,6 +79,12 @@ Nine times out of ten it is one of these.
 5. A lead did not go properly into its hole.
 
 With the [multimeter](@multimetro) in continuity mode you find them all in minutes.
+
+Q: How are the five holes of a column connected?
++ To each other
+- To the whole horizontal row
+- They are not connected
+= Every column of five is a single electrical point; the two halves are separated by the centre channel.
 
 === multimeter | Multimeter
 The multimeter is the electronics hobbyist's eyes.
@@ -135,6 +145,20 @@ The current must flow through the instrument.
     If you leave the red probe in the amps socket and then try to measure a voltage, you short the supply.
     After every current measurement, put the probe straight back in the VΩ socket.
 
+{{fig:multimeter}}
+
+## Where the probes go
+
+The mistakes with a multimeter are almost always the same: the dial on the wrong quantity, or the probes in the wrong place.
+Here you can make all of them without burning anything.
+
+{{demo:multimeter}}
+
+Measure the voltage across R1 and then across R2: added together they give the voltage of the battery.
+Then switch to current and leave the probes across the battery.
+It is the most dangerous mistake: when measuring current the multimeter behaves like a wire, and placed like this it makes a short circuit.
+Finally disconnect the battery and try continuity on a wire: it is the measurement you will use most often.
+
 ## The diode test
 
 Selector on the diode symbol.
@@ -153,6 +177,12 @@ An order that works.
 4. **Continuity**, with the circuit off, of the suspect connections.
 
 Almost every fault is found before reaching step four.
+
+Q: How do you connect the multimeter to measure a current?
+- In parallel, as for voltage
++ In series, opening the circuit
+- With one probe only
+= The current has to pass through the instrument.
 
 ## Exercises
 
@@ -209,6 +239,14 @@ There is one principle: **heat the joint, not the solder**.
 
 Three or four seconds in all.
 
+Temperature and time go together: try changing them and see how the joint turns out.
+
+{{demo:solder}}
+
+With too little temperature or too little time the solder does not stick.
+With too much heat the board gets damaged.
+In between there is a comfortable zone, and that is where you have to learn to stay.
+
 ## Recognizing a good joint
 
 A good joint is shiny, smooth and shaped like a small cone climbing the lead.
@@ -221,6 +259,8 @@ A good joint is shiny, smooth and shaped like a small cone climbing the lead.
 | Lifted pad | Too much heat, for too long | Less time, a cleaner tip |
 
 The cold joint is the most treacherous: it looks fine, but makes contact intermittently.
+
+{{fig:solderjoints}}
 
 ## Assembly order
 
@@ -253,6 +293,12 @@ SMD parts can be hand-soldered too, at least the larger ones.
 Put a little solder on one pad, position the part with tweezers while keeping the solder molten, then solder the other side.
 For small ones you need gel flux and, later on, a hot-air station.
 
+Q: Where do you feed the solder while soldering?
+- Onto the tip of the iron
+- Onto the body of the part
++ Onto the pad and the lead, already heated
+= The solder has to melt on the hot metal: only then does it wet it.
+
 === schematics-and-datasheets | Schematics and Datasheets
 A schematic is the language circuits are written in.
 A datasheet is a component's instruction manual.
@@ -278,6 +324,11 @@ The position of the symbols on the page is chosen for clarity, and has nothing t
 | Ground | Three horizontal bars getting shorter | GND |
 
 Each component has a designator with a number, such as R1 or C3, and a value.
+
+Symbols are learnt like letters: by seeing them many times.
+This game shows you one at a time.
+
+{{demo:symbols}}
 
 ## The conventions
 
@@ -345,6 +396,12 @@ Without the output one, this regulator oscillates: that is written in the datash
     `NC` means not connected.
     A bar over a pin name, or an `n` in front of it, means it is active low.
 
+Q: In a datasheet, what are the Absolute Maximum Ratings?
++ The limits beyond which the part breaks
+- The values recommended for normal use
+- The dimensions of the package
+= They are not values to work at: you have to stay well away from them.
+
 ## Exercises
 
 E: On a schematic two wires cross with no dot. Are they connected?
@@ -388,6 +445,20 @@ The trigger tells the oscilloscope **when to start drawing**: every time the sig
 Each sweep then overlays the previous one and the picture stands still.
 
 If the trace dances, the trigger level is outside the signal: move it to the middle of the wave.
+
+## Reading the screen
+
+The screen of an oscilloscope is read by counting the squares, which are called divisions.
+Horizontally each division is worth a certain time, vertically a certain number of volts.
+To measure a period you count how many divisions it takes up and multiply by the time per division.
+For the amplitude you do the same vertically, with the volts per division.
+
+{{demo:scope}}
+
+Try a 50 Hz signal: to see two or three periods you need 5 or 10 ms per division.
+Then switch the trigger off.
+The wave is the same, but every sweep starts from a different point and the picture will not stay still.
+That is exactly what the trigger is for: starting the drawing from the same point of the wave every time.
 
 ## The modes
 
@@ -440,6 +511,12 @@ For people working with microcontrollers, it is often needed before the oscillos
 | Channels | 2 or 4 | 8 or more |
 | Protocol decoding | Only on better models | Always |
 | Used for | Analog signals, noise, supplies | Digital buses, timing |
+
+Q: What is the trigger for?
+- To increase the brightness of the screen
++ To hold the picture still, by starting every sweep from the same point of the wave
+- To measure current
+= Without the trigger the wave drifts across the screen.
 
 ## Exercises
 

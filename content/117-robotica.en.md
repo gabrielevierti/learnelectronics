@@ -37,6 +37,8 @@ Everything is written with [millis()](@millis) and state machines.
 | Controller | Runs the program | Arduino, ESP32 |
 | Power | Feeds everything | Battery, regulators |
 
+{{fig:robotblocks}}
+
 ## Types of robot
 
 | Type | How it moves | Difficulty |
@@ -92,6 +94,13 @@ speed = rpm × 2π × radius / 60
 
 A 200 rpm motor with 3 cm radius wheels does about 63 cm per second.
 
+Here the sums are already done: put in the numbers of your robot.
+
+{{demo:motorpick}}
+
+Double the mass and the torque doubles.
+Double the diameter of the wheels and two things happen together: you need twice the torque, but half the revs are enough.
+
 ## The centre of gravity
 
 A stable robot keeps its weight low and near the centre of its supports.
@@ -143,6 +152,12 @@ A robot is not switched on all at once.
 5. Only then add the next feature.
 
 When something stops working, you know the last thing you added is to blame.
+
+Q: What are the three steps a robot repeats all the time?
+- Switch on, move, switch off
++ Sense, decide, act
+- Upload, compile, run
+= It reads the sensors, chooses what to do, drives the motors. And starts again.
 
 ## Exercises
 
@@ -236,6 +251,8 @@ void loop() {
 }
 ```
 
+{{sim:rover}}
+
 This example uses `delay()` only to show the moves one at a time.
 
 ## Why it does not go straight
@@ -306,6 +323,12 @@ More efficient at speed, but it cannot spin in place.
 By combining the directions of rotation the robot moves any way, sideways included.
 
 **Tracks**: commanded exactly like a differential drive.
+
+Q: How does a differential-drive robot turn?
++ By running its two wheels at different speeds
+- By steering the front wheels
+- By leaning over
+= If the wheels turn in opposite directions, it spins on the spot.
 
 ## Exercises
 
@@ -496,6 +519,12 @@ For a balancing robot or a drone you need from 200 to several thousand.
 Many systems work well with a **PI** controller, no derivative: the typical case for motor speed.
 Others with a **PD**, no integral: a line follower, for instance.
 Add a term only when the symptom calls for it.
+
+Q: What does the integral term of a PID do?
+- It damps the oscillations
+- It reacts to the error of this instant
++ It removes the error left in the steady state, by accumulating it over time
+= The proportional looks at the present, the integral at the past, the derivative at the trend.
 
 ## Exercises
 
@@ -693,6 +722,12 @@ Over long times odometry must be combined with other measurements.
 - **Known references**: a line on the floor, a wall, a marker.
 - On more advanced robots, a **lidar** or a camera, with localization and mapping algorithms.
 
+Q: Why does odometry lose precision over time?
++ Because small errors add up at every step
+- Because the encoders run down
+- Because the program slows down
+= A slip or a badly measured diameter is never corrected, unless there is an external reference.
+
 ## Exercises
 
 E: An encoder gives 11 pulses per turn, the gearbox is 1:30 and the wheel has a 43 mm diameter. How many millimetres is one pulse?
@@ -881,6 +916,12 @@ To go to a precise point, build a map or choose a route you need [odometry](@odo
 At that level people often work with an on-board computer, such as a Raspberry Pi, and with **ROS**, a set of tools for robotics.
 The microcontroller keeps its place: it reads the encoders and closes the motor PID loops.
 
+Q: In a line follower, what is used as the error?
+- The speed of the robot
++ How far the line is from the centre of the robot
+- The distance travelled
+= The control works on that error: the further the line is from the centre, the harder the robot steers.
+
 ## Exercises
 
 E: In a two-sensor line follower, the left one sees black and the right one white. Which side is the line on, and what does the robot do?
@@ -1056,6 +1097,12 @@ Hobby servos do not report where they really are.
 **Serial servos**, such as Dynamixel or Feetech, all connect to the same bus, report position, load and temperature, and can be made compliant so you can guide them by hand.
 
 More precise arms use **steppers** with gearboxes, as in 3D printers.
+
+Q: What does inverse kinematics work out?
++ The joint angles that bring the gripper to a wanted point
+- The position of the gripper given the angles
+- The weight the arm can lift
+= Forward kinematics goes the other way: from the angles to the position.
 
 ## Exercises
 

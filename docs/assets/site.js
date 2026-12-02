@@ -68,6 +68,22 @@
     });
 
     view.querySelectorAll(".lm-demo").forEach(function (el) { if (window.LE_demo) window.LE_demo(el); });
+    view.querySelectorAll(".lm-sim").forEach(function (el) { if (window.LE_sim) window.LE_sim(el); });
+    view.querySelectorAll(".lm-fig").forEach(function (el) { if (window.LE_fig) window.LE_fig(el); });
+    var lab = view.querySelector("#sim-lab");
+    if (lab && window.LE_lab) window.LE_lab(lab, window.LE_SIMS || []);
+    view.querySelectorAll(".quiz").forEach(function (box) {             // a question: say at once whether the answer is right
+      var out = box.querySelector(".quiz-out"), why = box.querySelector(".quiz-why"), all = box.querySelectorAll(".quiz-opts button");
+      all.forEach(function (b) {
+        b.addEventListener("click", function () {
+          var ok = b.dataset.ok === "1";
+          all.forEach(function (x) { x.classList.remove("right", "wrong"); x.setAttribute("aria-pressed", x === b); });
+          b.classList.add(ok ? "right" : "wrong");
+          out.hidden = false; out.textContent = t(ok ? "right" : "wrong"); out.className = "quiz-out " + (ok ? "right" : "wrong");
+          if (why) why.hidden = !ok;
+        });
+      });
+    });
     var app = view.querySelector("#parts-app");
     if (app && window.LE_catalog) window.LE_catalog(app, lang(), link);
 

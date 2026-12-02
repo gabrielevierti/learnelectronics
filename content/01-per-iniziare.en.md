@@ -30,6 +30,8 @@ The path is split into parts that build on each other.
 | Power | Batteries, regulators and battery life |
 | In practice | From prototype to printed circuit board, debugging and a complete project |
 
+{{fig:roadmap}}
+
 ## Theory or practice?
 
 Both, always together.
@@ -45,6 +47,21 @@ They run in your browser and cannot break anything.
 Move a control, watch what changes and try to predict the result before moving it again.
 It is the fastest way to build intuition.
 
+Here is one: it is Ohm's law, the first thing you learn.
+
+{{demo:ohm}}
+
+## The simulator, the questions, the drawings
+
+Where there is a sketch for Arduino, there is almost always a simulator too: a board with the parts already connected, which runs that code in the browser.
+Press Run, see what happens, then change a number and try again.
+The code can be edited freely: if you make a mistake, the simulator tells you on which line and why.
+On the [simulator](@simulator) page you can also choose the parts yourself and write a program from scratch.
+
+Along the chapters you will also find quick questions.
+They give no mark: they are there to tell you whether the idea you just read has landed.
+The exercises at the end ask for a little more work, and have a hidden solution: always try to answer before opening it.
+
 ## What you will be able to do
 
 You will be able to read a schematic and a datasheet.
@@ -53,6 +70,12 @@ You will be able to connect a sensor to an Arduino or an ESP32, read it, and dri
 And you will know where to look when the circuit does not work, which is the skill you need most often.
 
 The next chapter is the shopping list: [what you need](@attrezzatura).
+
+Q: What is the best way to use an interactive demo?
+- Look at it without touching anything
++ Change one value at a time and watch what happens
+- Move all the controls together
+= By changing one thing at a time you see which effect it produces.
 
 === equipment | Equipment
 You need very little to start, and almost all of it comes in a twenty or thirty euro kit.
@@ -111,6 +134,19 @@ Buy them when you notice you are missing them, not before.
     It is the cheapest way to begin.
     Loose parts make sense later, when you already know what you need.
 
+## What you need, depending on what you want to do
+
+There is no need to buy everything at once.
+Choose a goal and see what you really need.
+
+{{demo:toolkit}}
+
+Q: Which instrument is worth having from day one?
++ The multimeter
+- The oscilloscope
+- The 3D printer
+= With a multimeter you check voltages, resistances and connections: it is the instrument you will use most.
+
 === safety | Safety
 Low-voltage electronics is a safe hobby.
 At 5 V or 12 V you can touch any point of the circuit and feel nothing.
@@ -126,6 +162,15 @@ Everything on the 230 V side stays closed in its box.
 
 If a project must switch a mains load, use a relay module or a ready-made smart plug, and enclose everything in an insulated case.
 We come back to this in the chapter on [relays and loads](@rele-e-carichi).
+
+What hurts is not the voltage in itself, but the current that crosses the body.
+Skin has a high resistance, and Ohm's law does the rest.
+
+{{demo:shock}}
+
+With 12 V and dry skin the current is so small that you do not feel it.
+With 230 V and wet hands it goes far beyond the dangerous threshold.
+That is why everything in this course works at low voltage.
 
 ## Lithium batteries
 
@@ -173,3 +218,10 @@ Here the one at risk is not you, but the circuit.
 
 That is the end of the warnings.
 From the next chapter we start with [voltage, current and resistance](@tensione-corrente-resistenza).
+
+Q: Why can you touch a 5 V circuit and not a 230 V socket?
+- Because direct current never hurts
+- Because 5 V circuits are always insulated
++ Because at 5 V the current that can cross the body is tiny
+= It is the current that hurts, and skin limits it: with a few volts too little flows to be felt.
+

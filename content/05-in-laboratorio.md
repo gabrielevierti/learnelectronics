@@ -28,6 +28,8 @@ Guarda dentro: la demo rende trasparente la plastica e accende la lamella a cui 
 
 {{demo:breadboard3d}}
 
+{{fig:breadboardmap}}
+
 ## Il primo montaggio
 
 Un LED con la sua resistenza.
@@ -40,6 +42,8 @@ Un LED con la sua resistenza.
 
 Due terminali nella stessa fila sono collegati.
 Due terminali in file diverse non lo sono, finché non li unisci tu.
+
+{{fig:polarity}}
 
 ## Le regole per non impazzire
 
@@ -75,6 +79,12 @@ Nove volte su dieci è uno di questi.
 5. Un terminale non è entrato bene nel foro.
 
 Con il [multimetro](@multimetro) in modalità continuità si trovano tutti in pochi minuti.
+
+Q: Come sono collegati i cinque fori di una colonna?
++ Tra loro
+- Con tutta la riga orizzontale
+- Non sono collegati
+= Ogni colonna da cinque è un unico punto elettrico; le due metà sono separate dal canale centrale.
 
 === multimetro | Multimetro
 Il multimetro è gli occhi dell'elettronico.
@@ -135,6 +145,20 @@ La corrente deve passare dentro lo strumento.
     Se dimentichi il puntale rosso nella boccola degli ampere e poi provi a misurare una tensione, metti in corto l'alimentazione.
     Dopo ogni misura di corrente, rimetti subito il puntale nella boccola VΩ.
 
+{{fig:multimeter}}
+
+## Dove vanno i puntali
+
+Gli errori con il multimetro sono quasi sempre gli stessi: il selettore sulla grandezza sbagliata, oppure i puntali nel posto sbagliato.
+Qui puoi farli tutti senza bruciare niente.
+
+{{demo:multimeter}}
+
+Misura la tensione ai capi di R1 e poi di R2: sommate danno quella della batteria.
+Poi passa alla corrente e lascia i puntali ai capi della batteria.
+È l'errore più pericoloso: in corrente il multimetro si comporta come un filo, e messo così fa un cortocircuito.
+Infine scollega la batteria e prova la continuità su un filo: è la misura che userai più spesso.
+
 ## Il test dei diodi
 
 Selettore sul simbolo del diodo.
@@ -153,6 +177,12 @@ Un ordine che funziona.
 4. **La continuità**, a circuito spento, dei collegamenti sospetti.
 
 Quasi tutti i guasti si trovano prima di arrivare al punto quattro.
+
+Q: Come si collega il multimetro per misurare una corrente?
+- In parallelo, come per la tensione
++ In serie, aprendo il circuito
+- Con un solo puntale
+= La corrente deve passare attraverso lo strumento.
 
 ## Esercizi
 
@@ -209,6 +239,14 @@ Il principio è uno solo: **scalda il giunto, non lo stagno**.
 
 In tutto, tre o quattro secondi.
 
+Temperatura e tempo vanno insieme: prova a cambiarli e guarda come viene la saldatura.
+
+{{demo:solder}}
+
+Con poca temperatura o poco tempo lo stagno non si attacca.
+Con troppo calore si rovina la scheda.
+In mezzo c'è una zona comoda, ed è lì che devi imparare a stare.
+
 ## Riconoscere una buona saldatura
 
 Una buona saldatura è lucida, liscia e a forma di piccolo cono che sale lungo il terminale.
@@ -221,6 +259,8 @@ Una buona saldatura è lucida, liscia e a forma di piccolo cono che sale lungo i
 | Piazzola sollevata | Troppo calore, troppo a lungo | Meno tempo, punta più pulita |
 
 La saldatura fredda è la più insidiosa: sembra a posto, ma fa contatto a intermittenza.
+
+{{fig:solderjoints}}
 
 ## L'ordine di montaggio
 
@@ -253,6 +293,12 @@ Anche gli SMD si saldano a mano, almeno quelli più grandi.
 Si mette un po' di stagno su una piazzola, si posiziona il componente con le pinzette tenendo fuso lo stagno, poi si salda l'altro lato.
 Per quelli piccoli servono flussante in gel e, più avanti, una stazione ad aria calda.
 
+Q: Dove si appoggia lo stagno mentre si salda?
+- Sulla punta del saldatore
+- Sul corpo del componente
++ Sulla piazzola e sul reoforo già scaldati
+= Lo stagno deve fondere sul metallo caldo: solo così lo bagna.
+
 === schemi-e-datasheet | Schemi e datasheet
 Uno schema elettrico è la lingua in cui si scrivono i circuiti.
 Un datasheet è il manuale di istruzioni di un componente.
@@ -278,6 +324,11 @@ La posizione dei simboli sulla pagina è scelta per chiarezza, e non ha niente a
 | Massa | Tre trattini orizzontali sempre più corti | GND |
 
 Ogni componente ha una sigla con un numero, come R1 o C3, e un valore.
+
+I simboli si imparano come le lettere: vedendoli molte volte.
+Questo gioco te ne mostra uno alla volta.
+
+{{demo:symbols}}
 
 ## Le convenzioni
 
@@ -345,6 +396,12 @@ Senza quello in uscita, questo regolatore oscilla: sta scritto nel datasheet, e 
     `NC` significa non collegato.
     Una barra sopra il nome di un pin, o una `n` davanti, indica che è attivo a livello basso.
 
+Q: In un datasheet, che cosa sono gli Absolute Maximum Ratings?
++ I limiti oltre i quali il componente si rompe
+- I valori consigliati per l'uso normale
+- Le dimensioni del contenitore
+= Non sono valori a cui lavorare: bisogna restarne ben lontani.
+
 ## Esercizi
 
 E: Su uno schema due fili si incrociano senza pallino. Sono collegati?
@@ -388,6 +445,20 @@ Il trigger dice all'oscilloscopio **quando cominciare a disegnare**: ogni volta 
 Così ogni passata si sovrappone alla precedente e l'immagine sta ferma.
 
 Se la traccia balla, il livello di trigger è fuori dal segnale: portalo a metà dell'onda.
+
+## Leggere lo schermo
+
+Lo schermo di un oscilloscopio si legge contando i quadretti, che si chiamano divisioni.
+In orizzontale ogni divisione vale un certo tempo, in verticale un certo numero di volt.
+Per misurare un periodo conti quante divisioni occupa e moltiplichi per il tempo per divisione.
+Per l'ampiezza fai lo stesso in verticale, con i volt per divisione.
+
+{{demo:scope}}
+
+Prova con un segnale da 50 Hz: per vedere due o tre periodi servono 5 o 10 ms per divisione.
+Poi togli il trigger.
+L'onda è la stessa, ma ogni passata parte da un punto diverso e l'immagine non sta ferma.
+Il trigger serve proprio a questo: far partire il disegno sempre dallo stesso punto dell'onda.
 
 ## Le modalità
 
@@ -440,6 +511,12 @@ Per chi lavora con i microcontrollori, spesso serve prima dell'oscilloscopio.
 | Canali | 2 o 4 | 8 o più |
 | Decodifica dei protocolli | Solo sui modelli migliori | Sempre |
 | Serve per | Segnali analogici, disturbi, alimentazioni | Bus digitali, temporizzazioni |
+
+Q: A che cosa serve il trigger?
+- Ad aumentare la luminosità dello schermo
++ A tenere ferma l'immagine, facendo partire ogni passata dallo stesso punto dell'onda
+- A misurare la corrente
+= Senza trigger l'onda scorre sullo schermo.
 
 ## Esercizi
 

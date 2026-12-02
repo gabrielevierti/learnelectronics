@@ -34,6 +34,8 @@ void setup() {
 void loop() {}
 ```
 
+{{sim:buzzer8}}
+
 `tone()` generates a square wave at the given frequency.
 A third parameter sets the duration in milliseconds.
 
@@ -65,6 +67,8 @@ void setup() {
 
 void loop() {}
 ```
+
+{{sim:buzzer8}}
 
 ## Volume
 
@@ -152,6 +156,20 @@ int soundLevel() {
 To find **which frequencies** a sound contains you need the Fourier transform, with a library such as `arduinoFFT`.
 It is the basis of a tuner or of lights that follow music.
 
+## Challenges in the simulator
+
+E: In the melody sketch change the notes to play the C major scale: 262, 294, 330, 349, 392, 440, 494.
+S: Replace the seven values of the `NOTES` array. If you also change how many notes there are, update the 7 in the `for` loop and the `DURATIONS` array.
+
+E: Make the melody twice as fast.
+S: Halve the values of `DURATIONS`: the `delay` that follows each note uses the same numbers and gets shorter by itself.
+
+Q: What does the pitch of a note made with tone() depend on?
++ The frequency
+- The voltage
+- The duration
+= Concert A is at 440 Hz: doubling the frequency goes up one octave.
+
 ## Exercises
 
 E: What is the frequency of the A one octave above the 440 Hz one? And one octave below?
@@ -219,6 +237,14 @@ void saveSettings() {
 The `version` field solves two problems.
 A new EEPROM contains all 255s, so it can be recognized.
 And when you change the structure, you raise the number and the program restarts from defaults instead of reading nonsense.
+
+See what really ends up in the cells.
+
+{{demo:eeprom}}
+
+An `int` takes two cells, a `float` four: that is why two pieces of data cannot sit at the same address.
+Try writing 40000 as an `int`: on an Arduino Uno it does not fit.
+Then raise the writes a day: saving a value on every pass of `loop` wears the memory out in a few hours.
 
 ## Preferences on ESP32
 
@@ -346,6 +372,12 @@ serializeJson(doc, text);   // {"sensor":"livingroom","temperature":21.5,"alarm"
 ```
 
 The same library goes the other way with `deserializeJson()`.
+
+Q: Why do you not write to the EEPROM on every pass of loop()?
+- Because it is too slow to read
+- Because it erases itself
++ Because every cell withstands a limited number of writes
+= About a hundred thousand per cell: you write only when a value really changes.
 
 ## Exercises
 
@@ -564,6 +596,17 @@ For good range.
 - Put them **up high** and away from metal objects.
 - Do not shut them in a metal box.
 
+## Will the signal get there?
+
+The question is settled by a subtraction, provided everything is counted in decibels.
+You start from the transmitted power, take away what is lost along the way, and see whether what arrives is still above the sensitivity of the receiver.
+
+{{demo:link}}
+
+Doubling the distance costs 6 dB; a wall costs about ten, sometimes many more.
+LoRa has receivers so sensitive that they survive enormous losses: that is how it covers kilometres with the same power as a remote control.
+The price is speed: the more sensitive the receiver, the slower the data travel.
+
 ## Making a link reliable
 
 A radio loses packets.
@@ -584,6 +627,12 @@ A well-made system takes that for granted.
 | To talk to a phone | Bluetooth LE |
 | To control radio-controlled sockets | 433 MHz |
 | To send a lot of data or reach the Internet | Wi-Fi |
+
+Q: What do you usually pay to get more range with the same power?
++ Data speed
+- The life of the antenna
+- Nothing
+= Transmitting more slowly makes the signal easier to pick out from the noise.
 
 ## Exercises
 

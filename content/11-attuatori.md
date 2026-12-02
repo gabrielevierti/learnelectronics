@@ -66,6 +66,8 @@ void loop() {
 }
 ```
 
+{{sim:relay7}}
+
 !!! note "Attivo basso"
     Molti moduli si eccitano portando IN a **LOW**.
     Con questi conviene scrivere `HIGH` sul pin prima di configurarlo come uscita, per evitare che il relè scatti all'accensione.
@@ -110,6 +112,12 @@ Se lavori con la rete, le regole minime sono queste.
 Un'elettrovalvola è una bobina che apre il passaggio a un liquido o a un gas.
 Si comanda come un relè: transistor o MOSFET, e diodo di ricircolo.
 Molte lavorano a 12 V in continua o a 24 V in alternata, e in quest'ultimo caso serve un relè.
+
+Q: Perché un pin di Arduino non può comandare direttamente la bobina di un relè?
+- Perché il relè funziona solo a 3,3 V
++ Perché la bobina vuole più corrente di quanta il pin ne possa dare
+- Perché il pin è troppo veloce
+= Serve un transistor in mezzo, con un diodo di ricircolo: i moduli relè li hanno già.
 
 ## Esercizi
 
@@ -182,6 +190,8 @@ void loop() {
 }
 ```
 
+{{sim:motor9}}
+
 Sotto un certo duty cycle il motore non parte: non ha abbastanza coppia per vincere gli attriti.
 Per questo la rampa comincia da 80 e non da zero.
 
@@ -242,6 +252,8 @@ void loop() {
 }
 ```
 
+{{sim:hbridge}}
+
 Il driver ha due alimentazioni: quella logica, alla tensione della scheda, e quella dei motori.
 
 ## I disturbi
@@ -271,6 +283,12 @@ Con un [encoder](@movimento) sull'albero puoi contare i giri, misurare la veloci
 I motori **brushless** non hanno spazzole: la commutazione la fa un circuito elettronico, l'**ESC**.
 Sono più efficienti, più potenti e durano di più.
 Sono i motori dei droni, e l'ESC si comanda con un segnale simile a quello di un servo.
+
+Q: Come si inverte il senso di rotazione di un motore DC?
++ Invertendo il verso della corrente, con un ponte H
+- Abbassando la tensione
+- Cambiando la frequenza del PWM
+= Il ponte H ha quattro interruttori che collegano il motore in un verso o nell'altro.
 
 ## Esercizi
 
@@ -318,6 +336,8 @@ La **larghezza** dell'impulso indica l'angolo.
 
 I valori esatti cambiano da un modello all'altro: molti servo usano impulsi da 0,5 a 2,4 ms per coprire tutti i 180 gradi.
 
+{{fig:servosignal}}
+
 ## Con Arduino
 
 ```cpp
@@ -335,6 +355,8 @@ void loop() {
   servo.write(180);  delay(1000);
 }
 ```
+
+{{sim:servo9}}
 
 Su ESP32 si usa la libreria `ESP32Servo`, con le stesse funzioni.
 
@@ -426,6 +448,8 @@ void loop() {
 }
 ```
 
+{{sim:stepper}}
+
 Per movimenti con accelerazione si usa la libreria `AccelStepper`.
 
 ## Regolare la corrente
@@ -470,6 +494,20 @@ Per questo le macchine fanno una ricerca dello zero all'accensione, andando a to
 | Un angolo entro 180° | Servo |
 | Una posizione precisa su molti giri | Stepper |
 | Tanta potenza e poco peso | Brushless |
+
+## Sfide nel simulatore
+
+E: Nello sketch del servo, fai muovere la squadretta dolcemente, un grado alla volta.
+S: Sostituisci il contenuto di `loop` con due cicli: `for (int a = 0; a <= 180; a++) { servo.write(a); delay(15); }` e poi lo stesso al contrario, da 180 a 0.
+
+E: Nello sketch del motore passo-passo, dimezza il tempo tra un impulso e l'altro. Che cosa cambia?
+S: Il motore gira al doppio della velocità: porta i due `delayMicroseconds(800)` a `400`. Un motore vero, oltre un certo limite, perde passi e si ferma.
+
+Q: Che cosa dice a un servo in quale posizione mettersi?
+- La tensione di alimentazione
+- Il numero di impulsi
++ La durata dell'impulso che riceve
+= Circa 1 ms per un estremo, 2 ms per l'altro, ripetuti ogni 20 ms.
 
 ## Esercizi
 
@@ -525,6 +563,8 @@ void loop() {
 }
 ```
 
+{{sim:lcd-lm35}}
+
 Se lo schermo resta vuoto ma illuminato, gira il trimmer del contrasto sull'adattatore.
 Se non compare niente, l'indirizzo può essere 0x3F: lo trovi con lo [scanner I2C](@i2c).
 
@@ -566,6 +606,8 @@ void loop() {
   delay(100);
 }
 ```
+
+{{sim:oled-pot}}
 
 ## Il buffer
 
@@ -635,6 +677,23 @@ Un display e-paper mantiene l'immagine senza consumare niente.
 Consuma solo durante l'aggiornamento, che però richiede da uno a qualche secondo.
 
 Abbinato al [deep sleep](@deep-sleep) è perfetto per i progetti a batteria: la scheda si sveglia, aggiorna lo schermo e si riaddormenta, mentre l'ultima immagine resta visibile.
+
+## Sfide nel simulatore
+
+E: Nello sketch dell'LCD, scrivi il tuo nome sulla prima riga al posto di «Temperatura».
+S: Cambia il testo dentro `lcd.print("Temperatura")`. Hai 16 caratteri per riga: quelli in più non si vedono.
+
+E: Cancella gli spazi dopo la C in `" C   "`, poi con il cursore porta la temperatura da 12 gradi a 8. Che cosa resta sullo schermo?
+S: Una lettera di troppo: il numero ha perso una cifra, il testo nuovo è più corto e l'ultimo carattere vecchio resta lì. Il display non cancella niente da solo: per questo servono gli spazi.
+
+E: Nello sketch dell'OLED gira la manopola: che cosa rappresenta la barra in basso?
+S: La stessa tensione scritta sopra, in proporzione: a 5 V la barra è piena.
+
+Q: Quanti fili di segnale servono per un display I2C?
++ Due: SDA e SCL
+- Otto
+- Uno solo
+= Più alimentazione e massa. È il motivo per cui i display I2C sono così comodi.
 
 ## Esercizi
 
@@ -711,6 +770,8 @@ void loop() {
   delay(20);
 }
 ```
+
+{{sim:strip30}}
 
 Come con i display, si modifica un array in memoria e poi `show()` lo trasmette.
 
@@ -791,6 +852,12 @@ int indice(int x, int y, int larghezza) {
 
 Se ti interessano le luci e non la programmazione, **WLED** è un firmware già pronto per ESP32.
 Lo carichi sulla scheda, colleghi la striscia e controlli decine di effetti da un'app o da una pagina web.
+
+Q: Quanti pin servono per comandare una striscia di 60 LED WS2812?
+- Sessanta
++ Uno
+- Tre per ogni LED
+= I dati passano da un LED al successivo: ognuno tiene i suoi e inoltra il resto.
 
 ## Esercizi
 

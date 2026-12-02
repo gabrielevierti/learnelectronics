@@ -66,6 +66,8 @@ void loop() {
 }
 ```
 
+{{sim:relay7}}
+
 !!! note "Active low"
     Many modules energize when IN is pulled **LOW**.
     With these it pays to write `HIGH` to the pin before configuring it as an output, so the relay does not click at power-up.
@@ -110,6 +112,12 @@ If you do work with mains, these are the minimum rules.
 A solenoid valve is a coil that opens the way for a liquid or a gas.
 It is driven like a relay: transistor or MOSFET, and flyback diode.
 Many work at 12 V DC or 24 V AC, and in the latter case you need a relay.
+
+Q: Why can an Arduino pin not drive the coil of a relay directly?
+- Because the relay only works at 3.3 V
++ Because the coil wants more current than the pin can give
+- Because the pin is too fast
+= It takes a transistor in between, with a flyback diode: relay modules already have them.
 
 ## Exercises
 
@@ -182,6 +190,8 @@ void loop() {
 }
 ```
 
+{{sim:motor9}}
+
 Below a certain duty cycle the motor does not start: it lacks the torque to overcome friction.
 That is why the ramp starts from 80 and not from zero.
 
@@ -242,6 +252,8 @@ void loop() {
 }
 ```
 
+{{sim:hbridge}}
+
 The driver has two supplies: the logic one, at the board's voltage, and the motor one.
 
 ## Noise
@@ -271,6 +283,12 @@ With an [encoder](@movimento) on the shaft you can count turns, measure speed an
 **Brushless** motors have no brushes: an electronic circuit, the **ESC**, does the commutation.
 They are more efficient, more powerful and longer-lived.
 They are the motors of drones, and the ESC is commanded with a signal like a servo's.
+
+Q: How do you reverse the direction of a DC motor?
++ By reversing the direction of the current, with an H-bridge
+- By lowering the voltage
+- By changing the PWM frequency
+= The H-bridge has four switches that connect the motor one way or the other.
 
 ## Exercises
 
@@ -318,6 +336,8 @@ The **width** of the pulse gives the angle.
 
 The exact values vary between models: many servos use pulses from 0.5 to 2.4 ms to cover the full 180 degrees.
 
+{{fig:servosignal}}
+
 ## With Arduino
 
 ```cpp
@@ -335,6 +355,8 @@ void loop() {
   servo.write(180);  delay(1000);
 }
 ```
+
+{{sim:servo9}}
 
 On ESP32 use the `ESP32Servo` library, with the same functions.
 
@@ -426,6 +448,8 @@ void loop() {
 }
 ```
 
+{{sim:stepper}}
+
 For movements with acceleration use the `AccelStepper` library.
 
 ## Setting the current
@@ -470,6 +494,20 @@ That is why machines home themselves at power-up, by going to touch an endstop.
 | An angle within 180° | Servo |
 | A precise position over many turns | Stepper |
 | Lots of power and little weight | Brushless |
+
+## Challenges in the simulator
+
+E: In the servo sketch, make the horn move gently, one degree at a time.
+S: Replace the contents of `loop` with two loops: `for (int a = 0; a <= 180; a++) { servo.write(a); delay(15); }` and then the same backwards, from 180 to 0.
+
+E: In the stepper motor sketch, halve the time between one pulse and the next. What changes?
+S: The motor turns twice as fast: change the two `delayMicroseconds(800)` into `400`. Past a certain limit a real motor loses steps and stalls.
+
+Q: What tells a servo which position to move to?
+- The supply voltage
+- The number of pulses
++ The length of the pulse it receives
+= About 1 ms for one end, 2 ms for the other, repeated every 20 ms.
 
 ## Exercises
 
@@ -525,6 +563,8 @@ void loop() {
 }
 ```
 
+{{sim:lcd-lm35}}
+
 If the screen stays blank but lit, turn the contrast trimmer on the backpack.
 If nothing appears at all, the address may be 0x3F: find it with the [I2C scanner](@i2c).
 
@@ -566,6 +606,8 @@ void loop() {
   delay(100);
 }
 ```
+
+{{sim:oled-pot}}
 
 ## The buffer
 
@@ -635,6 +677,23 @@ An e-paper display holds its image while using no power.
 It uses power only during a refresh, which however takes from one to a few seconds.
 
 Paired with [deep sleep](@deep-sleep) it is perfect for battery projects: the board wakes, refreshes the screen and goes back to sleep, while the last image stays visible.
+
+## Challenges in the simulator
+
+E: In the LCD sketch, write your name on the first row in place of the word that is there.
+S: Change the text inside the first `lcd.print("...")`. You have 16 characters per row: the extra ones are not shown.
+
+E: Delete the spaces after the C in `" C   "`, then use the slider to take the temperature from 12 degrees to 8. What is left on the screen?
+S: One letter too many: the number lost a digit, the new text is shorter and the last old character stays there. The display erases nothing by itself: that is what the spaces are for.
+
+E: In the OLED sketch turn the knob: what does the bar at the bottom stand for?
+S: The same voltage written above, in proportion: at 5 V the bar is full.
+
+Q: How many signal wires does an I2C display need?
++ Two: SDA and SCL
+- Eight
+- Just one
+= Plus power and ground. That is why I2C displays are so convenient.
 
 ## Exercises
 
@@ -711,6 +770,8 @@ void loop() {
   delay(20);
 }
 ```
+
+{{sim:strip30}}
 
 As with displays, you modify an array in memory and then `show()` transmits it.
 
@@ -791,6 +852,12 @@ int idx(int x, int y, int width) {
 
 If you care about the lights and not the programming, **WLED** is a ready-made firmware for ESP32.
 You flash it to the board, connect the strip and control dozens of effects from an app or a web page.
+
+Q: How many pins does it take to drive a strip of 60 WS2812 LEDs?
+- Sixty
++ One
+- Three for every LED
+= The data pass from one LED to the next: each keeps its own and forwards the rest.
 
 ## Exercises
 

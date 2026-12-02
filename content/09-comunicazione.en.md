@@ -131,6 +131,12 @@ void loop() {
 
 When there are many devices, you need buses: [I2C](@i2c) and [SPI](@spi).
 
+Q: How must TX and RX be connected between two devices?
++ Crossed: the TX of one to the RX of the other
+- TX to TX and RX to RX
+- All four together
+= What one transmits, the other has to receive. And the ground must be shared.
+
 ## Exercises
 
 E: You connected TX to TX and RX to RX and receive nothing. Why?
@@ -159,6 +165,8 @@ All devices connect in parallel to the same two lines, plus supply and ground.
 | --- | --- | --- |
 | Arduino Uno | A4 | A5 |
 | ESP32 | 21 | 22 |
+
+{{fig:i2cbus}}
 
 ## Controller and devices
 
@@ -192,6 +200,14 @@ Many have a jumper to select an alternative one.
 5. The controller generates the **stop** condition.
 
 If nobody answers the address, the controller gets a **NACK**: the device is absent, or the address is wrong.
+
+Below is a complete exchange, drawn bit by bit.
+
+{{demo:i2cframe}}
+
+Change the address and look at the first byte: the seven bits of the address are shifted left, and the eighth says whether this is a write or a read.
+Then untick “The device is there”.
+Nobody holds SDA low on the ninth clock pulse, and the exchange ends there: this is how the controller learns that nobody is at that address.
 
 ## Pull-up resistors
 
@@ -235,6 +251,8 @@ void setup() {
 void loop() {}
 ```
 
+{{sim:i2c}}
+
 If it finds nothing, the problem is in the wiring and not in your code.
 
 ## Reading a register
@@ -274,6 +292,12 @@ With wires longer than a few tens of centimetres errors begin: lower the speed o
 If you need several sensors with the same address, use a **multiplexer** such as the TCA9548A.
 It splits the bus into eight branches, and you choose which to talk to each time.
 
+Q: How does the I2C controller choose which device to talk to?
+- With a dedicated wire for each device
++ With the address, sent at the start of every exchange
+- It always talks to all of them
+= Everyone is on the two wires: only the one that recognises its own address answers.
+
 ## Exercises
 
 E: The scanner finds no device. List three possible causes.
@@ -306,6 +330,8 @@ On modules the names often change: MOSI may be called SDI, DIN or SDA, MISO may 
 | Arduino Uno | 11 | 12 | 13 | 10 |
 | ESP32 | 23 | 19 | 18 | 5 |
 
+{{fig:spibus}}
+
 ## How the device is selected
 
 There are no addresses.
@@ -328,6 +354,15 @@ Transmission and reception happen together: for every byte sent, one is received
 Controller and device must agree on two details of the clock: its idle level and the edge on which data is read.
 There are four combinations, numbered 0 to 3.
 The most widespread is **mode 0**, and the device's datasheet says which to use.
+
+The demo shows the exchange of one byte in the four modes.
+
+{{demo:spi}}
+
+Advance the clock one pulse at a time and watch the two registers at the bottom.
+On every pulse the leftmost bit of the controller goes out on MOSI and into the device, while the one of the device makes the opposite trip on MISO.
+After eight pulses the two bytes have swapped places.
+Changing the mode changes only the resting level of the clock and the edge on which the bits are read.
 
 ## In code
 
@@ -412,6 +447,12 @@ It is the bus of cars, and the ESP32 has a built-in CAN controller.
 
 **USB.** Much more complex.
 Boards with native USB, such as the ESP32-S3 and the Raspberry Pi Pico, can present themselves to the computer as a keyboard, mouse or MIDI device.
+
+Q: What is the CS wire for?
+- To give the clock
+- To carry the data to the controller
++ To choose the device to talk to
+= Every device has its own CS: the active one is the one held low.
 
 ## Exercises
 

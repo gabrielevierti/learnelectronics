@@ -37,6 +37,8 @@ Tutto si scrive con [millis()](@millis) e le macchine a stati.
 | Controllore | Esegue il programma | Arduino, ESP32 |
 | Alimentazione | Dà energia a tutto | Batteria, regolatori |
 
+{{fig:robotblocks}}
+
 ## I tipi di robot
 
 | Tipo | Come si muove | Difficoltà |
@@ -92,6 +94,13 @@ velocità = giri al minuto × 2π × raggio / 60
 
 Un motore da 200 giri al minuto con ruote da 3 cm di raggio fa circa 63 cm al secondo.
 
+Qui il conto è già fatto: metti i numeri del tuo robot.
+
+{{demo:motorpick}}
+
+Raddoppia la massa e la coppia raddoppia.
+Raddoppia il diametro delle ruote e succedono due cose insieme: serve il doppio della coppia, ma bastano metà dei giri.
+
 ## Il baricentro
 
 Un robot stabile ha il peso in basso e vicino al centro degli appoggi.
@@ -143,6 +152,12 @@ Un robot non si accende tutto insieme.
 5. Solo allora aggiungi la funzione successiva.
 
 Quando qualcosa smette di funzionare, sai che è colpa dell'ultima cosa aggiunta.
+
+Q: Quali sono i tre passi che un robot ripete di continuo?
+- Accendere, muovere, spegnere
++ Percepire, decidere, agire
+- Caricare, compilare, eseguire
+= Legge i sensori, sceglie che cosa fare, comanda i motori. E ricomincia.
 
 ## Esercizi
 
@@ -236,6 +251,8 @@ void loop() {
 }
 ```
 
+{{sim:rover}}
+
 Questo esempio usa `delay()` solo per mostrare i movimenti uno alla volta.
 
 ## Perché non va dritto
@@ -306,6 +323,12 @@ Più efficiente in velocità, ma non gira sul posto.
 Combinando i versi di rotazione il robot si sposta in qualunque direzione, anche di lato.
 
 **Cingoli**: si comandano esattamente come una guida differenziale.
+
+Q: Come fa a girare un robot a guida differenziale?
++ Facendo andare le due ruote a velocità diverse
+- Sterzando le ruote davanti
+- Inclinandosi
+= Se le ruote girano in versi opposti, ruota su se stesso.
 
 ## Esercizi
 
@@ -496,6 +519,12 @@ Per un robot in equilibrio o un drone ne servono da 200 a diverse migliaia.
 Molti sistemi funzionano bene con un regolatore **PI**, senza derivata: è il caso tipico della velocità di un motore.
 Altri con un **PD**, senza integrale: per esempio un segui-linea.
 Si aggiunge un termine solo quando il sintomo lo richiede.
+
+Q: Che cosa fa il termine integrale di un PID?
+- Frena le oscillazioni
+- Reagisce all'errore di questo istante
++ Elimina l'errore che resta a regime, accumulandolo nel tempo
+= Il proporzionale guarda il presente, l'integrale il passato, il derivativo la tendenza.
 
 ## Esercizi
 
@@ -693,6 +722,12 @@ Per tempi lunghi l'odometria va unita ad altre misure.
 - **Riferimenti noti**: una linea sul pavimento, un muro, un marcatore.
 - Sui robot più evoluti, un **lidar** o una telecamera, con algoritmi di localizzazione e mappatura.
 
+Q: Perché l'odometria perde precisione con il tempo?
++ Perché i piccoli errori si sommano a ogni passo
+- Perché gli encoder si scaricano
+- Perché il programma rallenta
+= Uno slittamento o un diametro misurato male non vengono mai corretti, a meno di un riferimento esterno.
+
 ## Esercizi
 
 E: Un encoder dà 11 impulsi per giro, il riduttore è 1:30 e la ruota ha un diametro di 43 mm. Quanti millimetri vale un impulso?
@@ -881,6 +916,12 @@ Per andare in un punto preciso, costruire una mappa o scegliere un percorso serv
 A quel livello si lavora spesso con un computer a bordo, come un Raspberry Pi, e con **ROS**, un insieme di strumenti per la robotica.
 Il microcontrollore resta al suo posto: legge gli encoder e chiude i PID dei motori.
 
+Q: In un inseguitore di linea, che cosa viene usato come errore?
+- La velocità del robot
++ Quanto la linea è spostata rispetto al centro del robot
+- La distanza percorsa
+= Su quell'errore lavora il controllo: più la linea è lontana dal centro, più il robot sterza.
+
 ## Esercizi
 
 E: In un segui-linea a due sensori, il sinistro vede nero e il destro bianco. Da che parte è la linea, e che cosa fa il robot?
@@ -1056,6 +1097,12 @@ I servo da modellismo non dicono dove si trovano davvero.
 I **servo seriali**, come i Dynamixel o i Feetech, si collegano tutti allo stesso bus, riportano posizione, carico e temperatura, e si possono rendere cedevoli per essere guidati a mano.
 
 Per bracci più precisi si usano **stepper** con riduttori, come nelle stampanti 3D.
+
+Q: Che cosa calcola la cinematica inversa?
++ Gli angoli dei giunti che portano la pinza in un punto voluto
+- La posizione della pinza dati gli angoli
+- Il peso che il braccio può sollevare
+= La cinematica diretta fa il percorso opposto: dagli angoli alla posizione.
 
 ## Esercizi
 

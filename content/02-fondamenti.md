@@ -56,6 +56,14 @@ Più alto è il serbatoio, più acqua scorre.
 Più stretta è la strozzatura, meno ne passa.
 L'analogia non è perfetta, ma per i circuiti in continua funziona sorprendentemente bene.
 
+Qui l'analogia si muove.
+
+{{demo:water}}
+
+Alza la pressione: l'acqua corre di più.
+Stringi il tubo: rallenta.
+Nel punto stretto le gocce accelerano, ma la portata è la stessa lungo tutto il tubo: anche la corrente è uguale in ogni punto di un circuito in serie.
+
 ## Il circuito chiuso
 
 La corrente scorre solo se ha un percorso chiuso: dal polo positivo, attraverso i componenti, fino al polo negativo.
@@ -66,6 +74,31 @@ Se il percorso si interrompe in un punto qualunque, la corrente si ferma ovunque
     Gli elettroni vanno dal negativo al positivo.
     Per ragioni storiche però negli schemi la corrente si disegna dal positivo al negativo.
     Tutte le formule usano questo verso convenzionale, e lo useremo anche noi.
+
+{{fig:symbols}}
+
+## Ordini di grandezza
+
+Avere in testa qualche numero aiuta a capire subito se un risultato ha senso.
+
+| Tensione | Dove la trovi |
+| --- | --- |
+| 1,5 V | Una pila stilo |
+| 3,3 V | ESP32 e molti sensori |
+| 3,7 V | Una cella al litio |
+| 5 V | USB, Arduino Uno |
+| 12 V | Batteria dell'auto, strisce LED, molti motori |
+| 230 V | La presa di casa: pericolosa |
+
+| Corrente | Chi la assorbe |
+| --- | --- |
+| 10 µA | Un ESP32 in deep sleep |
+| 20 mA | Un LED acceso |
+| 100 mA | Un ESP32 che trasmette in Wi-Fi |
+| 500 mA | Un piccolo servo in movimento |
+| 2 A | Un motore che parte, un telefono in carica |
+
+Tra il primo e l'ultimo numero della seconda tabella ci sono cinque ordini di grandezza: è normale, in elettronica.
 
 ## Multipli e sottomultipli
 
@@ -81,6 +114,18 @@ I valori reali coprono molti ordini di grandezza, quindi si usano i prefissi.
 | pico | p | 10⁻¹² | 22 pF |
 
 Negli schemi il prefisso prende spesso il posto della virgola: `4k7` significa 4,7 kΩ e `2R2` significa 2,2 Ω.
+
+Q: Nell'analogia dell'acqua, a che cosa corrisponde la tensione?
++ Alla pressione che spinge l'acqua
+- Alla quantità d'acqua che passa
+- Alla strozzatura del tubo
+= La tensione è la spinta, la corrente è la portata, la resistenza è la strozzatura.
+
+Q: Quanti milliampere sono 0,02 A?
+- 2 mA
++ 20 mA
+- 200 mA
+= Un ampere sono mille milliampere: 0,02 × 1000 = 20.
 
 ## Esercizi
 
@@ -138,6 +183,24 @@ R = V / I = 5 V / 0,020 A = 250 Ω
 250 Ω non è un valore che si trova in commercio.
 Si sceglie il valore standard più vicino, in genere quello subito superiore: 270 Ω.
 
+## Tre domande, una formula
+
+La stessa formula risponde a tre domande diverse, a seconda di che cosa conosci.
+
+**Quanta corrente passa?**
+Una resistenza da 1 kΩ collegata a 5 V: I = V / R = 5 / 1000 = 5 mA.
+
+**Che resistenza serve?**
+Vuoi far passare 20 mA con una caduta di 3 V: R = V / I = 3 / 0,02 = 150 Ω.
+È il conto che farai più spesso, ogni volta che metti una resistenza in serie a un LED.
+
+**Quanta tensione si perde?**
+Un cavo lungo e sottile ha una resistenza di 0,5 Ω e porta 2 A: V = R × I = 0,5 × 2 = 1 V.
+Su un'alimentazione a 5 V vuol dire arrivare in fondo con 4 V: abbastanza per far riavviare una scheda.
+
+Un trucco per non sbagliare: prima di fare il conto trasforma tutto in volt, ampere e ohm.
+20 mA sono 0,02 A; 4,7 kΩ sono 4700 Ω.
+
 ## Che cosa dice davvero
 
 La legge di Ohm va letta sul singolo componente.
@@ -161,6 +224,18 @@ Una resistenza segue la legge di Ohm: se raddoppi la tensione, raddoppia la corr
 Un LED, un diodo o un transistor no.
 Per loro la relazione tra tensione e corrente è una curva, non una retta.
 La legge di Ohm resta comunque utile, perché si applica alle resistenze che metti intorno a quei componenti.
+
+Q: Una resistenza da 500 Ω è collegata a 5 V. Quanta corrente passa?
+- 100 mA
++ 10 mA
+- 2,5 A
+= I = V / R = 5 / 500 = 0,01 A, cioè 10 mA.
+
+Q: Se raddoppi la resistenza lasciando la stessa tensione, la corrente…
+- raddoppia
+- resta uguale
++ si dimezza
+= Corrente e resistenza sono inversamente proporzionali.
 
 ## Esercizi
 
@@ -212,6 +287,19 @@ Nella formula `P = V² / R` la tensione è al quadrato.
 Raddoppiare la tensione su una resistenza quadruplica il calore.
 La stessa resistenza da 100 Ω che a 5 V dissipa 0,25 W, a 12 V ne dissipa 1,44.
 
+## Quanto scalda una resistenza
+
+Ogni resistenza ha una potenza nominale: quella che riesce a smaltire senza rovinarsi.
+Le più comuni, quelle piccole con i terminali, sono da un quarto di watt.
+Se la potenza che dissipano supera quel valore si scaldano, cambiano colore e alla fine bruciano.
+
+{{demo:power}}
+
+Con 5 V e 220 Ω sei tranquillo.
+Porta la tensione a 12 V e guarda che cosa succede: la tensione è poco più che raddoppiata, ma la potenza è quasi sei volte tanto.
+È l'effetto del quadrato nella formula.
+La demo calcola anche l'energia: un piccolo circuito sempre acceso consuma pochissimo, e in un anno costa pochi centesimi.
+
 ## L'energia
 
 L'energia è la potenza moltiplicata per il tempo.
@@ -250,6 +338,18 @@ Il rapporto tra potenza utile e potenza assorbita è il rendimento.
 Un regolatore che assorbe 1 W e ne consegna 0,9 al carico ha un rendimento del 90%.
 Il resto è calore.
 Ci torneremo nel capitolo sui [regolatori di tensione](@regolatori-di-tensione).
+
+Q: Un LED assorbe 20 mA a 2 V. Quanta potenza consuma?
++ 40 mW
+- 10 mW
+- 400 mW
+= P = V × I = 2 × 0,02 = 0,04 W.
+
+Q: Se raddoppi la tensione ai capi di una resistenza, la potenza che dissipa…
+- raddoppia
+- resta uguale
++ diventa quattro volte tanto
+= P = V² / R: la tensione conta al quadrato.
 
 ## Esercizi
 
@@ -327,11 +427,37 @@ Più sensori collegati alla stessa alimentazione sono in parallelo.
 Un circuito misto si risolve un pezzo alla volta.
 Trovi un gruppo che è tutto in serie o tutto in parallelo, lo sostituisci con la sua resistenza equivalente e ripeti finché ne resta una sola.
 
+## Due controlli veloci
+
+Prima di fidarti di un conto, fai due verifiche a mente.
+
+In serie il totale è sempre più grande della resistenza più grande.
+Se hai 1 kΩ e 10 Ω in serie, il risultato è 1010 Ω: la piccola quasi non conta.
+
+In parallelo il totale è sempre più piccolo della resistenza più piccola.
+Se hai 1 kΩ e 10 Ω in parallelo, il risultato è 9,9 Ω: stavolta è la grande che quasi non conta.
+
+Due resistenze uguali in parallelo valgono la metà di una sola.
+Dieci uguali valgono un decimo.
+È un modo comodo per ottenere un valore che non hai nel cassetto, o per dividere la potenza su più resistenze.
+
 ## Batterie in serie e in parallelo
 
 Vale anche per le sorgenti.
 Due batterie in serie sommano le tensioni: due stilo da 1,5 V danno 3 V.
 Due batterie uguali in parallelo mantengono la tensione e sommano le capacità.
+
+Q: Due resistenze da 1 kΩ in parallelo valgono…
+- 2 kΩ
++ 500 Ω
+- 1 kΩ
+= Due resistenze uguali in parallelo valgono la metà di una.
+
+Q: In un circuito in serie, che cosa è uguale per tutti i componenti?
++ La corrente
+- La tensione
+- La potenza
+= C'è una strada sola: la stessa corrente attraversa tutti i componenti.
 
 ## Esercizi
 
@@ -398,6 +524,18 @@ R = 3 V / 0,015 A = 200 Ω
 Hai appena dimensionato la resistenza di un LED usando solo Kirchhoff e Ohm.
 Lo rifaremo con calma nel capitolo sui [LED](@led).
 
+## Guardale all'opera
+
+Qui le due leggi lavorano insieme su un circuito con tre resistenze.
+R1 è in serie alla batteria; poi la corrente arriva al nodo A e si divide tra R2 e R3.
+
+{{demo:kirchhoff}}
+
+Abbassa R3 fino a renderla molto più piccola di R2: quasi tutta la corrente sceglie quel ramo.
+La somma però non cambia mai: quello che entra nel nodo è quello che esce.
+Guarda anche le tensioni.
+R2 e R3 sono in parallelo, quindi ai loro capi c'è la stessa tensione, e sommata a quella su R1 dà sempre quella della batteria.
+
 ## La massa
 
 In ogni circuito si sceglie un nodo di riferimento e gli si dà il valore 0 V.
@@ -416,6 +554,18 @@ Un metodo che funziona quasi sempre:
 2. Usa la legge delle maglie per trovare la tensione su ogni componente.
 3. Usa la legge di Ohm per trovare le correnti nelle resistenze.
 4. Usa la legge dei nodi per trovare le correnti che mancano.
+
+Q: In un nodo entrano 30 mA ed escono due rami: in uno passano 10 mA. Nell'altro?
+- 40 mA
+- 30 mA
++ 20 mA
+= La corrente che entra in un nodo è uguale a quella che esce.
+
+Q: Una batteria da 9 V alimenta due resistenze in serie. Sulla prima cadono 6 V. Sulla seconda?
++ 3 V
+- 9 V
+- 15 V
+= Lungo una maglia le cadute di tensione, sommate, danno la tensione della sorgente.
 
 ## Esercizi
 
@@ -485,6 +635,18 @@ Un motore o una scheda no.
 Valori troppo bassi sprecano corrente.
 Valori troppo alti rendono il segnale debole e sensibile ai disturbi.
 Per segnali destinati a un microcontrollore, resistenze tra 1 kΩ e 100 kΩ sono quasi sempre una buona scelta.
+
+Q: Un partitore ha due resistenze uguali ed è alimentato a 5 V. Quanto vale l'uscita?
+- 5 V
++ 2,5 V
+- 1 V
+= Con due resistenze uguali la tensione si divide a metà.
+
+Q: Perché un partitore non va bene per alimentare un motore?
++ Perché appena il carico assorbe corrente la tensione in uscita crolla
+- Perché scalda il motore
+- Perché funziona solo in alternata
+= Il partitore va bene per i segnali, non per dare potenza.
 
 ## Esercizi
 
@@ -558,6 +720,15 @@ Un alimentatore trasforma l'alternata in continua in quattro passi.
 
 Il caricatore del telefono fa tutto questo in pochi centimetri cubi.
 
+Qui puoi vedere i due passaggi: prima il raddrizzatore, poi il condensatore che riempie i vuoti.
+
+{{demo:rectifier}}
+
+Parti senza condensatore e passa da un diodo al ponte: le semionde negative vengono ribaltate invece che buttate via.
+Poi aggiungi capacità.
+Tra un picco e l'altro è il condensatore ad alimentare il circuito, e la tensione scende tanto più quanto più corrente gli chiedi.
+Quello che resta si chiama ondulazione, o ripple.
+
 ## I segnali
 
 Alternata non vuol dire solo rete elettrica.
@@ -570,6 +741,18 @@ L'onda quadra è quella del mondo digitale, e la ritroveremo nel capitolo sul [P
     I segnali reali sono spesso una miscela: una tensione continua con una piccola ondulazione sovrapposta.
     L'ondulazione residua di un alimentatore si chiama ripple.
     Un buon alimentatore ne ha pochi millivolt.
+
+Q: Che cosa fa un raddrizzatore?
++ Trasforma l'alternata in una tensione che ha sempre lo stesso verso
+- Aumenta la tensione
+- Trasforma la continua in alternata
+= I diodi lasciano passare la corrente in un solo verso.
+
+Q: La tensione di rete è a 230 V efficaci. Il suo valore di picco è…
+- lo stesso, 230 V
++ più alto, circa 325 V
+- più basso, circa 163 V
+= Il picco di una sinusoide è il valore efficace per la radice di due.
 
 ## Esercizi
 

@@ -112,6 +112,12 @@ Un byte con segno va da −128 a +127 invece che da 0 a 255.
 Su Arduino Uno un `int` è a 16 bit, su ESP32 è a 32.
 Quando la dimensione conta, usa i tipi con il numero nel nome.
 
+Q: Quanto vale 0x1F in decimale?
++ 31
+- 15
+- 115
+= 1 × 16 + 15 = 31.
+
 ## Esercizi
 
 E: Converti 0b11001000 in decimale e in esadecimale.
@@ -217,6 +223,12 @@ L'elemento base è il **flip-flop**, che memorizza un bit e lo aggiorna a ogni c
 
 Mettendo insieme flip-flop e porte si costruiscono contatori, registri, memorie e alla fine processori.
 
+Q: Quando è alta l'uscita di una porta AND a due ingressi?
+- Quando ne è alto almeno uno
+- Quando sono diversi tra loro
++ Solo quando sono alti tutti e due
+= AND vuol dire « e »: servono il primo e il secondo.
+
 ## Esercizi
 
 E: Un sensore alimentato a 5 V ha un'uscita digitale. Puoi collegarlo direttamente a un pin di un ESP32?
@@ -289,6 +301,8 @@ void loop() {
 }
 ```
 
+{{sim:button2}}
+
 Il pulsante va collegato tra il pin e GND.
 È il modo più semplice e più usato.
 
@@ -338,6 +352,8 @@ void loop() {
 }
 ```
 
+{{sim:button2}}
+
 In alternativa si può mettere un condensatore da 100 nF in parallelo al pulsante: insieme al pull-up forma un [circuito RC](@circuiti-rc-e-filtri) che smorza i rimbalzi.
 
 ## Non solo pulsanti
@@ -347,6 +363,20 @@ I pull-up servono ovunque una linea può restare senza nessuno che la comanda.
 - Le linee del bus [I2C](@i2c) hanno bisogno di pull-up per funzionare.
 - Il gate di un [MOSFET](@mosfet) vuole un pull-down per restare spento durante l'avvio.
 - I pin di reset e di abilitazione degli integrati sono quasi sempre tenuti a un livello da una resistenza.
+
+## Sfide nel simulatore
+
+E: Nel primo sketch cambia `INPUT_PULLUP` in `INPUT` e premi Avvia senza toccare il pulsante. Che cosa fa il LED «L» sulla scheda?
+S: Si accende e si spegne a caso: senza resistenza il pin non è collegato a niente e legge il rumore. Il simulatore lo segnala anche con un avviso.
+
+E: Nel secondo sketch porta `RITARDO` a 0 e premi il pulsante una ventina di volte. Il conteggio è giusto? Poi prova con 5.
+S: Con 0 qualche pressione viene contata due volte, perché ogni rimbalzo sembra una pressione nuova. Già con pochi millisecondi il conteggio torna giusto; con un pulsante vero conviene restare tra 20 e 50.
+
+Q: Che cosa legge un ingresso non collegato a niente?
+- Sempre LOW
++ Valori a caso
+- Sempre HIGH
+= È flottante: raccoglie i disturbi. Una resistenza di pull-up o pull-down gli dà un livello certo.
 
 ## Esercizi
 
@@ -464,6 +494,12 @@ dacWrite(25, 128);   // circa metà di 3,3 V
 Quando il DAC manca, si usa il [PWM](@pwm) seguito da un filtro passa-basso.
 Per l'audio di qualità si usano DAC esterni collegati via I2S.
 
+Q: Un ADC a 10 bit con riferimento a 5 V legge 512. Quanti volt sono, all'incirca?
++ 2,5 V
+- 5 V
+- 0,5 V
+= 512 è metà di 1024, quindi metà di 5 V.
+
 ## Esercizi
 
 E: Un Arduino Uno legge 310 su A0. Che tensione c'è sul pin?
@@ -531,6 +567,8 @@ void loop() {
 }
 ```
 
+{{sim:led9}}
+
 Su Arduino Uno il PWM è disponibile solo sui pin segnati con la tilde: 3, 5, 6, 9, 10 e 11.
 La frequenza è circa 490 Hz, e circa 980 Hz sui pin 5 e 6.
 
@@ -585,6 +623,23 @@ Con 10 kΩ e 1 µF il taglio è a 16 Hz: un PWM a 5 kHz diventa una tensione pul
 Un pin eroga pochi milliampere.
 Per un motore o una striscia LED il segnale PWM va mandato al gate di un [MOSFET](@mosfet), che commuta la corrente del carico.
 La potenza media segue il duty cycle, e il MOSFET resta freddo perché è sempre tutto acceso o tutto spento.
+
+Q: `analogWrite(9, 64)` tiene il pin acceso per circa…
++ un quarto del tempo
+- 64 millisecondi
+- sempre, ma a 1,25 V
+= 64 su 255 è circa il 25%. Il pin è sempre a 0 V oppure a 5 V: cambia solo per quanto tempo resta acceso.
+
+## Sfide nel simulatore
+
+E: Rendi la dissolvenza quattro volte più lenta.
+S: Porta i due `delay(5)` a `delay(20)`: ogni livello di luminosità dura quattro volte di più.
+
+E: Sostituisci `analogWrite(LED, valore)` con `digitalWrite(LED, valore)` in tutti e due i cicli. Che cosa vedi?
+S: Il LED resta acceso quasi sempre e si spegne solo per un istante: per `digitalWrite` qualunque numero diverso da zero vuol dire acceso.
+
+E: Fai una dissolvenza che si accende di colpo e si spegne piano.
+S: Cancella il primo ciclo `for`: resta quello in discesa, che parte da 255.
 
 ## Esercizi
 
