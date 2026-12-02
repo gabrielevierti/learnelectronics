@@ -189,7 +189,7 @@ Nonostante il nome, non ha niente a che vedere con l'<a href="../../it/comunicaz
 </table>
 <p>L'ESP32 ha l'I2S integrato.<br />
 Collegato a un <strong>MAX98357A</strong>, che contiene DAC e amplificatore, pilota direttamente un altoparlante con tre fili di segnale.</p>
-<div class="codehilite"><pre><span></span><code><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;Audio.h&gt;</span><span class="w">          </span><span class="c1">// libreria ESP32-audioI2S</span>
+<div class="codehilite"><pre><span></span><code><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;Audio.h&gt;</span><span class="c1">          // libreria ESP32-audioI2S</span>
 
 <span class="n">Audio</span><span class="w"> </span><span class="n">audio</span><span class="p">;</span>
 
@@ -197,7 +197,7 @@ Collegato a un <strong>MAX98357A</strong>, che contiene DAC e amplificatore, pil
 <span class="w">  </span><span class="c1">// ... connessione al Wi-Fi ...</span>
 <span class="w">  </span><span class="n">audio</span><span class="p">.</span><span class="n">setPinout</span><span class="p">(</span><span class="mi">26</span><span class="p">,</span><span class="w"> </span><span class="mi">25</span><span class="p">,</span><span class="w"> </span><span class="mi">22</span><span class="p">);</span><span class="w">              </span><span class="c1">// BCLK, LRCLK, DIN</span>
 <span class="w">  </span><span class="n">audio</span><span class="p">.</span><span class="n">setVolume</span><span class="p">(</span><span class="mi">12</span><span class="p">);</span><span class="w">                      </span><span class="c1">// da 0 a 21</span>
-<span class="w">  </span><span class="n">audio</span><span class="p">.</span><span class="n">connecttohost</span><span class="p">(</span><span class="s">"http://stream.example.com/radio.mp3"</span><span class="p">);</span>
+<span class="w">  </span><span class="n">audio</span><span class="p">.</span><span class="n">connecttohost</span><span class="p">(</span><span class="s">&quot;http://stream.example.com/radio.mp3&quot;</span><span class="p">);</span>
 <span class="p">}</span>
 
 <span class="kt">void</span><span class="w"> </span><span class="nf">loop</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>

@@ -103,15 +103,15 @@ For your own data you generate your own, 128 bits long.</p>
 <span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;BLEServer.h&gt;</span>
 <span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;BLE2902.h&gt;</span>
 
-<span class="cp">#define SERVICE        "4fafc201-1fb5-459e-8fcc-c5c9c331914b"</span>
-<span class="cp">#define CHARACTERISTIC  "beb5483e-36e1-4688-b7f5-ea07361b26a8"</span>
+<span class="cp">#define SERVICE        &quot;4fafc201-1fb5-459e-8fcc-c5c9c331914b&quot;</span>
+<span class="cp">#define CHARACTERISTIC  &quot;beb5483e-36e1-4688-b7f5-ea07361b26a8&quot;</span>
 
 <span class="n">BLECharacteristic</span><span class="w"> </span><span class="o">*</span><span class="n">temperature</span><span class="p">;</span>
 
 <span class="kt">void</span><span class="w"> </span><span class="nf">setup</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
 <span class="w">  </span><span class="n">Serial</span><span class="p">.</span><span class="n">begin</span><span class="p">(</span><span class="mi">115200</span><span class="p">);</span>
 
-<span class="w">  </span><span class="n">BLEDevice</span><span class="o">::</span><span class="n">init</span><span class="p">(</span><span class="s">"Thermometer"</span><span class="p">);</span><span class="w">   </span><span class="c1">// the name that shows up when scanning</span>
+<span class="w">  </span><span class="n">BLEDevice</span><span class="o">::</span><span class="n">init</span><span class="p">(</span><span class="s">&quot;Thermometer&quot;</span><span class="p">);</span><span class="w">   </span><span class="c1">// the name that shows up when scanning</span>
 <span class="w">  </span><span class="n">BLEServer</span><span class="w"> </span><span class="o">*</span><span class="n">server</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">BLEDevice</span><span class="o">::</span><span class="n">createServer</span><span class="p">();</span>
 <span class="w">  </span><span class="n">BLEService</span><span class="w"> </span><span class="o">*</span><span class="n">service</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">server</span><span class="o">-&gt;</span><span class="n">createService</span><span class="p">(</span><span class="n">SERVICE</span><span class="p">);</span>
 
@@ -123,14 +123,14 @@ For your own data you generate your own, 128 bits long.</p>
 <span class="w">  </span><span class="n">service</span><span class="o">-&gt;</span><span class="n">start</span><span class="p">();</span>
 <span class="w">  </span><span class="n">BLEDevice</span><span class="o">::</span><span class="n">getAdvertising</span><span class="p">()</span><span class="o">-&gt;</span><span class="n">addServiceUUID</span><span class="p">(</span><span class="n">SERVICE</span><span class="p">);</span>
 <span class="w">  </span><span class="n">BLEDevice</span><span class="o">::</span><span class="n">startAdvertising</span><span class="p">();</span>
-<span class="w">  </span><span class="n">Serial</span><span class="p">.</span><span class="n">println</span><span class="p">(</span><span class="s">"Waiting for a connection"</span><span class="p">);</span>
+<span class="w">  </span><span class="n">Serial</span><span class="p">.</span><span class="n">println</span><span class="p">(</span><span class="s">&quot;Waiting for a connection&quot;</span><span class="p">);</span>
 <span class="p">}</span>
 
 <span class="kt">void</span><span class="w"> </span><span class="nf">loop</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
 <span class="w">  </span><span class="kt">float</span><span class="w"> </span><span class="n">deg</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">20.0</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">random</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">50</span><span class="p">)</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mf">10.0</span><span class="p">;</span><span class="w">   </span><span class="c1">// in place of a real sensor</span>
 
 <span class="w">  </span><span class="kt">char</span><span class="w"> </span><span class="n">text</span><span class="p">[</span><span class="mi">8</span><span class="p">];</span>
-<span class="w">  </span><span class="n">dtostrf</span><span class="p">(</span><span class="n">deg</span><span class="p">,</span><span class="w"> </span><span class="mi">4</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="n">text</span><span class="p">);</span><span class="w">   </span><span class="c1">// the number as text: "23.4"</span>
+<span class="w">  </span><span class="n">dtostrf</span><span class="p">(</span><span class="n">deg</span><span class="p">,</span><span class="w"> </span><span class="mi">4</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="n">text</span><span class="p">);</span><span class="w">   </span><span class="c1">// the number as text: &quot;23.4&quot;</span>
 <span class="w">  </span><span class="n">temperature</span><span class="o">-&gt;</span><span class="n">setValue</span><span class="p">((</span><span class="kt">uint8_t</span><span class="w"> </span><span class="o">*</span><span class="p">)</span><span class="n">text</span><span class="p">,</span><span class="w"> </span><span class="n">strlen</span><span class="p">(</span><span class="n">text</span><span class="p">));</span>
 <span class="w">  </span><span class="n">temperature</span><span class="o">-&gt;</span><span class="n">notify</span><span class="p">();</span>
 

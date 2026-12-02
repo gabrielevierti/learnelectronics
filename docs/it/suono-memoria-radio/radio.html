@@ -156,14 +156,14 @@ In Europa, sulla banda a 868 MHz, ogni dispositivo può trasmettere solo per una
 <span class="w">  </span><span class="n">Messaggio</span><span class="w"> </span><span class="n">m</span><span class="p">;</span>
 <span class="w">  </span><span class="n">memcpy</span><span class="p">(</span><span class="o">&amp;</span><span class="n">m</span><span class="p">,</span><span class="w"> </span><span class="n">dati</span><span class="p">,</span><span class="w"> </span><span class="k">sizeof</span><span class="p">(</span><span class="n">m</span><span class="p">));</span>
 <span class="w">  </span><span class="n">Serial</span><span class="p">.</span><span class="n">print</span><span class="p">(</span><span class="n">m</span><span class="p">.</span><span class="n">temperatura</span><span class="p">);</span>
-<span class="w">  </span><span class="n">Serial</span><span class="p">.</span><span class="n">print</span><span class="p">(</span><span class="s">" C, batteria "</span><span class="p">);</span>
+<span class="w">  </span><span class="n">Serial</span><span class="p">.</span><span class="n">print</span><span class="p">(</span><span class="s">&quot; C, batteria &quot;</span><span class="p">);</span>
 <span class="w">  </span><span class="n">Serial</span><span class="p">.</span><span class="n">println</span><span class="p">(</span><span class="n">m</span><span class="p">.</span><span class="n">batteria</span><span class="p">);</span>
 <span class="p">}</span>
 
 <span class="kt">void</span><span class="w"> </span><span class="nf">setup</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
 <span class="w">  </span><span class="n">Serial</span><span class="p">.</span><span class="n">begin</span><span class="p">(</span><span class="mi">115200</span><span class="p">);</span>
 <span class="w">  </span><span class="n">WiFi</span><span class="p">.</span><span class="n">mode</span><span class="p">(</span><span class="n">WIFI_STA</span><span class="p">);</span>
-<span class="w">  </span><span class="n">Serial</span><span class="p">.</span><span class="n">println</span><span class="p">(</span><span class="n">WiFi</span><span class="p">.</span><span class="n">macAddress</span><span class="p">());</span><span class="w">      </span><span class="c1">// l'indirizzo da copiare nel trasmettitore</span>
+<span class="w">  </span><span class="n">Serial</span><span class="p">.</span><span class="n">println</span><span class="p">(</span><span class="n">WiFi</span><span class="p">.</span><span class="n">macAddress</span><span class="p">());</span><span class="w">      </span><span class="c1">// l&#39;indirizzo da copiare nel trasmettitore</span>
 <span class="w">  </span><span class="n">esp_now_init</span><span class="p">();</span>
 <span class="w">  </span><span class="n">esp_now_register_recv_cb</span><span class="p">(</span><span class="n">ricevuto</span><span class="p">);</span>
 <span class="p">}</span>
@@ -180,7 +180,7 @@ Ogni modulo può ascoltare fino a sei trasmettitori.</p>
 <span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;RF24.h&gt;</span>
 
 <span class="n">RF24</span><span class="w"> </span><span class="nf">radio</span><span class="p">(</span><span class="mi">9</span><span class="p">,</span><span class="w"> </span><span class="mi">10</span><span class="p">);</span><span class="w">                          </span><span class="c1">// CE, CSN</span>
-<span class="k">const</span><span class="w"> </span><span class="kt">byte</span><span class="w"> </span><span class="n">INDIRIZZO</span><span class="p">[</span><span class="mi">6</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"nodo1"</span><span class="p">;</span>
+<span class="k">const</span><span class="w"> </span><span class="n">byte</span><span class="w"> </span><span class="n">INDIRIZZO</span><span class="p">[</span><span class="mi">6</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;nodo1&quot;</span><span class="p">;</span>
 
 <span class="kt">void</span><span class="w"> </span><span class="nf">setup</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
 <span class="w">  </span><span class="n">radio</span><span class="p">.</span><span class="n">begin</span><span class="p">();</span>
@@ -244,7 +244,7 @@ Usa una modulazione che resta leggibile anche quando il segnale è molto più de
 <span class="w">  </span><span class="n">Serial</span><span class="p">.</span><span class="n">begin</span><span class="p">(</span><span class="mi">115200</span><span class="p">);</span>
 <span class="w">  </span><span class="n">LoRa</span><span class="p">.</span><span class="n">setPins</span><span class="p">(</span><span class="mi">5</span><span class="p">,</span><span class="w"> </span><span class="mi">14</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">);</span><span class="w">                   </span><span class="c1">// NSS, RESET, DIO0</span>
 <span class="w">  </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="n">LoRa</span><span class="p">.</span><span class="n">begin</span><span class="p">(</span><span class="mf">868E6</span><span class="p">))</span><span class="w"> </span><span class="p">{</span><span class="w">                 </span><span class="c1">// 868 MHz</span>
-<span class="w">    </span><span class="n">Serial</span><span class="p">.</span><span class="n">println</span><span class="p">(</span><span class="s">"Modulo LoRa non trovato"</span><span class="p">);</span>
+<span class="w">    </span><span class="n">Serial</span><span class="p">.</span><span class="n">println</span><span class="p">(</span><span class="s">&quot;Modulo LoRa non trovato&quot;</span><span class="p">);</span>
 <span class="w">    </span><span class="k">while</span><span class="w"> </span><span class="p">(</span><span class="nb">true</span><span class="p">)</span><span class="w"> </span><span class="n">delay</span><span class="p">(</span><span class="mi">10</span><span class="p">);</span>
 <span class="w">  </span><span class="p">}</span>
 <span class="w">  </span><span class="n">LoRa</span><span class="p">.</span><span class="n">setSpreadingFactor</span><span class="p">(</span><span class="mi">9</span><span class="p">);</span>
@@ -252,7 +252,7 @@ Usa una modulazione che resta leggibile anche quando il segnale è molto più de
 
 <span class="kt">void</span><span class="w"> </span><span class="nf">loop</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
 <span class="w">  </span><span class="n">LoRa</span><span class="p">.</span><span class="n">beginPacket</span><span class="p">();</span>
-<span class="w">  </span><span class="n">LoRa</span><span class="p">.</span><span class="n">print</span><span class="p">(</span><span class="s">"temperatura=21.5"</span><span class="p">);</span>
+<span class="w">  </span><span class="n">LoRa</span><span class="p">.</span><span class="n">print</span><span class="p">(</span><span class="s">&quot;temperatura=21.5&quot;</span><span class="p">);</span>
 <span class="w">  </span><span class="n">LoRa</span><span class="p">.</span><span class="n">endPacket</span><span class="p">();</span>
 <span class="w">  </span><span class="n">delay</span><span class="p">(</span><span class="mi">60000</span><span class="p">);</span><span class="w">                             </span><span class="c1">// un messaggio al minuto</span>
 <span class="p">}</span>
@@ -271,7 +271,7 @@ Usano la modulazione più semplice possibile: portante accesa per un 1, spenta p
 Non c'è conferma di ricezione, e i disturbi sono frequenti.</p>
 <h2>L'antenna</h2>
 <p>Un'antenna è un conduttore la cui lunghezza è legata alla lunghezza d'onda.</p>
-<div class="codehilite"><pre><span></span><code>lunghezza d'onda = 300 / frequenza in MHz   (in metri)
+<div class="codehilite"><pre><span></span><code>lunghezza d&#39;onda = 300 / frequenza in MHz   (in metri)
 </code></pre></div>
 
 <p>L'antenna più semplice è un filo lungo un quarto d'onda.</p>

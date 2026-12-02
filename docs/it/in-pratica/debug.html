@@ -56,18 +56,18 @@ E ogni progetto è fatto di blocchi: il sensore, il display, la rete.</p>
 <p>Il multimetro in continuità, a circuito spento, risponde a quasi tutte queste domande.</p>
 <h2>Poi il programma</h2>
 <p>La seriale è il primo strumento.</p>
-<div class="codehilite"><pre><span></span><code><span class="n">Serial</span><span class="p">.</span><span class="n">println</span><span class="p">(</span><span class="s">"1: inizio setup"</span><span class="p">);</span>
+<div class="codehilite"><pre><span></span><code><span class="n">Serial</span><span class="p">.</span><span class="n">println</span><span class="p">(</span><span class="s">&quot;1: inizio setup&quot;</span><span class="p">);</span>
 <span class="n">sensore</span><span class="p">.</span><span class="n">begin</span><span class="p">();</span>
-<span class="n">Serial</span><span class="p">.</span><span class="n">println</span><span class="p">(</span><span class="s">"2: sensore avviato"</span><span class="p">);</span>
+<span class="n">Serial</span><span class="p">.</span><span class="n">println</span><span class="p">(</span><span class="s">&quot;2: sensore avviato&quot;</span><span class="p">);</span>
 <span class="n">WiFi</span><span class="p">.</span><span class="n">begin</span><span class="p">(</span><span class="n">SSID</span><span class="p">,</span><span class="w"> </span><span class="n">PASSWORD</span><span class="p">);</span>
-<span class="n">Serial</span><span class="p">.</span><span class="n">println</span><span class="p">(</span><span class="s">"3: wifi avviato"</span><span class="p">);</span>
+<span class="n">Serial</span><span class="p">.</span><span class="n">println</span><span class="p">(</span><span class="s">&quot;3: wifi avviato&quot;</span><span class="p">);</span>
 </code></pre></div>
 
 <p>L'ultima riga stampata dice dove il programma si è fermato.</p>
 <p>Poi si stampano i valori.</p>
-<div class="codehilite"><pre><span></span><code><span class="n">Serial</span><span class="p">.</span><span class="n">print</span><span class="p">(</span><span class="s">"lettura="</span><span class="p">);</span>
+<div class="codehilite"><pre><span></span><code><span class="n">Serial</span><span class="p">.</span><span class="n">print</span><span class="p">(</span><span class="s">&quot;lettura=&quot;</span><span class="p">);</span>
 <span class="n">Serial</span><span class="p">.</span><span class="n">print</span><span class="p">(</span><span class="n">lettura</span><span class="p">);</span>
-<span class="n">Serial</span><span class="p">.</span><span class="n">print</span><span class="p">(</span><span class="s">" soglia="</span><span class="p">);</span>
+<span class="n">Serial</span><span class="p">.</span><span class="n">print</span><span class="p">(</span><span class="s">&quot; soglia=&quot;</span><span class="p">);</span>
 <span class="n">Serial</span><span class="p">.</span><span class="n">println</span><span class="p">(</span><span class="n">soglia</span><span class="p">);</span>
 </code></pre></div>
 
@@ -188,7 +188,7 @@ Quando finisce, il programma non dà errori: comincia a comportarsi in modo assu
 <ul>
 <li>Tieni le stringhe fisse nella flash con la macro <code>F()</code>.</li>
 </ul>
-<div class="codehilite"><pre><span></span><code><span class="n">Serial</span><span class="p">.</span><span class="n">println</span><span class="p">(</span><span class="n">F</span><span class="p">(</span><span class="s">"Questa scritta non occupa RAM"</span><span class="p">));</span>
+<div class="codehilite"><pre><span></span><code><span class="n">Serial</span><span class="p">.</span><span class="n">println</span><span class="p">(</span><span class="n">F</span><span class="p">(</span><span class="s">&quot;Questa scritta non occupa RAM&quot;</span><span class="p">));</span>
 </code></pre></div>
 
 <ul>

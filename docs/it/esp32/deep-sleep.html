@@ -64,12 +64,12 @@ Le variabili normali sono perse.<br />
 
 <span class="kt">void</span><span class="w"> </span><span class="nf">setup</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
 <span class="w">  </span><span class="n">Serial</span><span class="p">.</span><span class="n">begin</span><span class="p">(</span><span class="mi">115200</span><span class="p">);</span>
-<span class="w">  </span><span class="n">Serial</span><span class="p">.</span><span class="n">println</span><span class="p">(</span><span class="s">"Sveglio: leggo il sensore e trasmetto"</span><span class="p">);</span>
+<span class="w">  </span><span class="n">Serial</span><span class="p">.</span><span class="n">println</span><span class="p">(</span><span class="s">&quot;Sveglio: leggo il sensore e trasmetto&quot;</span><span class="p">);</span>
 
 <span class="w">  </span><span class="c1">// ... qui il lavoro vero: lettura, connessione, invio ...</span>
 
 <span class="w">  </span><span class="n">esp_sleep_enable_timer_wakeup</span><span class="p">(</span><span class="n">SECONDI</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mi">1000000ULL</span><span class="p">);</span><span class="w">   </span><span class="c1">// il tempo è in microsecondi</span>
-<span class="w">  </span><span class="n">Serial</span><span class="p">.</span><span class="n">println</span><span class="p">(</span><span class="s">"Vado a dormire"</span><span class="p">);</span>
+<span class="w">  </span><span class="n">Serial</span><span class="p">.</span><span class="n">println</span><span class="p">(</span><span class="s">&quot;Vado a dormire&quot;</span><span class="p">);</span>
 <span class="w">  </span><span class="n">Serial</span><span class="p">.</span><span class="n">flush</span><span class="p">();</span><span class="w">                                        </span><span class="c1">// aspetta che la seriale abbia finito</span>
 <span class="w">  </span><span class="n">esp_deep_sleep_start</span><span class="p">();</span>
 <span class="p">}</span>
@@ -88,7 +88,7 @@ Si sveglia, lavora, si riaddormenta.</p>
 <span class="kt">void</span><span class="w"> </span><span class="nf">setup</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
 <span class="w">  </span><span class="n">Serial</span><span class="p">.</span><span class="n">begin</span><span class="p">(</span><span class="mi">115200</span><span class="p">);</span>
 <span class="w">  </span><span class="n">risvegli</span><span class="o">++</span><span class="p">;</span>
-<span class="w">  </span><span class="n">Serial</span><span class="p">.</span><span class="n">print</span><span class="p">(</span><span class="s">"Risveglio numero "</span><span class="p">);</span>
+<span class="w">  </span><span class="n">Serial</span><span class="p">.</span><span class="n">print</span><span class="p">(</span><span class="s">&quot;Risveglio numero &quot;</span><span class="p">);</span>
 <span class="w">  </span><span class="n">Serial</span><span class="p">.</span><span class="n">println</span><span class="p">(</span><span class="n">risvegli</span><span class="p">);</span>
 
 <span class="w">  </span><span class="n">esp_sleep_enable_timer_wakeup</span><span class="p">(</span><span class="mi">10</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mi">1000000ULL</span><span class="p">);</span>
@@ -110,9 +110,9 @@ Per quello c'è la memoria flash, con la libreria <code>Preferences</code>.</p>
 Il pin ha bisogno di una resistenza di pull-up o pull-down esterna, perché durante il sonno quelle interne normali sono spente.</p>
 <h2>Sapere perché ci si è svegliati</h2>
 <div class="codehilite"><pre><span></span><code><span class="k">switch</span><span class="w"> </span><span class="p">(</span><span class="n">esp_sleep_get_wakeup_cause</span><span class="p">())</span><span class="w"> </span><span class="p">{</span>
-<span class="w">  </span><span class="k">case</span><span class="w"> </span><span class="no">ESP_SLEEP_WAKEUP_TIMER</span><span class="p">:</span><span class="w"> </span><span class="n">Serial</span><span class="p">.</span><span class="n">println</span><span class="p">(</span><span class="s">"Timer"</span><span class="p">);</span><span class="w"> </span><span class="k">break</span><span class="p">;</span>
-<span class="w">  </span><span class="k">case</span><span class="w"> </span><span class="no">ESP_SLEEP_WAKEUP_EXT0</span><span class="p">:</span><span class="w">  </span><span class="n">Serial</span><span class="p">.</span><span class="n">println</span><span class="p">(</span><span class="s">"Pin esterno"</span><span class="p">);</span><span class="w"> </span><span class="k">break</span><span class="p">;</span>
-<span class="w">  </span><span class="k">default</span><span class="o">:</span><span class="w">                     </span><span class="n">Serial</span><span class="p">.</span><span class="n">println</span><span class="p">(</span><span class="s">"Accensione o reset"</span><span class="p">);</span><span class="w"> </span><span class="k">break</span><span class="p">;</span>
+<span class="w">  </span><span class="k">case</span><span class="w"> </span><span class="no">ESP_SLEEP_WAKEUP_TIMER</span><span class="p">:</span><span class="w"> </span><span class="n">Serial</span><span class="p">.</span><span class="n">println</span><span class="p">(</span><span class="s">&quot;Timer&quot;</span><span class="p">);</span><span class="w"> </span><span class="k">break</span><span class="p">;</span>
+<span class="w">  </span><span class="k">case</span><span class="w"> </span><span class="no">ESP_SLEEP_WAKEUP_EXT0</span><span class="p">:</span><span class="w">  </span><span class="n">Serial</span><span class="p">.</span><span class="n">println</span><span class="p">(</span><span class="s">&quot;Pin esterno&quot;</span><span class="p">);</span><span class="w"> </span><span class="k">break</span><span class="p">;</span>
+<span class="w">  </span><span class="k">default</span><span class="o">:</span><span class="w">                     </span><span class="n">Serial</span><span class="p">.</span><span class="n">println</span><span class="p">(</span><span class="s">&quot;Accensione o reset&quot;</span><span class="p">);</span><span class="w"> </span><span class="k">break</span><span class="p">;</span>
 <span class="p">}</span>
 </code></pre></div>
 
@@ -148,7 +148,7 @@ La CPU si ferma ma la RAM resta alimentata: al risveglio il programma riprende d
 Consuma circa 0,8 mA, e si sveglia in meno di un millisecondo.</p>
 <div class="codehilite"><pre><span></span><code><span class="n">esp_sleep_enable_timer_wakeup</span><span class="p">(</span><span class="mi">5</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mi">1000000ULL</span><span class="p">);</span>
 <span class="n">esp_light_sleep_start</span><span class="p">();</span>
-<span class="n">Serial</span><span class="p">.</span><span class="n">println</span><span class="p">(</span><span class="s">"Riprendo da qui"</span><span class="p">);</span>
+<span class="n">Serial</span><span class="p">.</span><span class="n">println</span><span class="p">(</span><span class="s">&quot;Riprendo da qui&quot;</span><span class="p">);</span>
 </code></pre></div>
 
 <div class="quiz"><p class="quiz-q">Che cosa succede al programma quando l'ESP32 si sveglia dal deep sleep?</p><div class="quiz-opts"><button type="button" data-ok="0">Riprende dalla riga dopo</button><button type="button" data-ok="0">Resta fermo finché non premi reset</button><button type="button" data-ok="1">Riparte da capo, da setup()</button></div><p class="quiz-out" aria-live="polite" hidden></p><p class="quiz-why" hidden>La RAM normale si perde: quello che deve sopravvivere va nella memoria RTC.</p></div>

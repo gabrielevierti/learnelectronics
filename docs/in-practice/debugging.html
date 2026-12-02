@@ -56,18 +56,18 @@ And every project is made of blocks: the sensor, the display, the network.</p>
 <p>The multimeter in continuity mode, with the circuit off, answers nearly all these questions.</p>
 <h2>Then the program</h2>
 <p>Serial is the first tool.</p>
-<div class="codehilite"><pre><span></span><code><span class="n">Serial</span><span class="p">.</span><span class="n">println</span><span class="p">(</span><span class="s">"1: setup started"</span><span class="p">);</span>
+<div class="codehilite"><pre><span></span><code><span class="n">Serial</span><span class="p">.</span><span class="n">println</span><span class="p">(</span><span class="s">&quot;1: setup started&quot;</span><span class="p">);</span>
 <span class="n">sensor</span><span class="p">.</span><span class="n">begin</span><span class="p">();</span>
-<span class="n">Serial</span><span class="p">.</span><span class="n">println</span><span class="p">(</span><span class="s">"2: sensor started"</span><span class="p">);</span>
+<span class="n">Serial</span><span class="p">.</span><span class="n">println</span><span class="p">(</span><span class="s">&quot;2: sensor started&quot;</span><span class="p">);</span>
 <span class="n">WiFi</span><span class="p">.</span><span class="n">begin</span><span class="p">(</span><span class="n">SSID</span><span class="p">,</span><span class="w"> </span><span class="n">PASSWORD</span><span class="p">);</span>
-<span class="n">Serial</span><span class="p">.</span><span class="n">println</span><span class="p">(</span><span class="s">"3: wifi started"</span><span class="p">);</span>
+<span class="n">Serial</span><span class="p">.</span><span class="n">println</span><span class="p">(</span><span class="s">&quot;3: wifi started&quot;</span><span class="p">);</span>
 </code></pre></div>
 
 <p>The last line printed tells you where the program stopped.</p>
 <p>Then print the values.</p>
-<div class="codehilite"><pre><span></span><code><span class="n">Serial</span><span class="p">.</span><span class="n">print</span><span class="p">(</span><span class="s">"reading="</span><span class="p">);</span>
+<div class="codehilite"><pre><span></span><code><span class="n">Serial</span><span class="p">.</span><span class="n">print</span><span class="p">(</span><span class="s">&quot;reading=&quot;</span><span class="p">);</span>
 <span class="n">Serial</span><span class="p">.</span><span class="n">print</span><span class="p">(</span><span class="n">reading</span><span class="p">);</span>
-<span class="n">Serial</span><span class="p">.</span><span class="n">print</span><span class="p">(</span><span class="s">" threshold="</span><span class="p">);</span>
+<span class="n">Serial</span><span class="p">.</span><span class="n">print</span><span class="p">(</span><span class="s">&quot; threshold=&quot;</span><span class="p">);</span>
 <span class="n">Serial</span><span class="p">.</span><span class="n">println</span><span class="p">(</span><span class="n">threshold</span><span class="p">);</span>
 </code></pre></div>
 
@@ -188,7 +188,7 @@ When it runs out, the program gives no error: it starts behaving absurdly.</p>
 <ul>
 <li>Keep fixed strings in flash with the <code>F()</code> macro.</li>
 </ul>
-<div class="codehilite"><pre><span></span><code><span class="n">Serial</span><span class="p">.</span><span class="n">println</span><span class="p">(</span><span class="n">F</span><span class="p">(</span><span class="s">"This text takes up no RAM"</span><span class="p">));</span>
+<div class="codehilite"><pre><span></span><code><span class="n">Serial</span><span class="p">.</span><span class="n">println</span><span class="p">(</span><span class="n">F</span><span class="p">(</span><span class="s">&quot;This text takes up no RAM&quot;</span><span class="p">));</span>
 </code></pre></div>
 
 <ul>

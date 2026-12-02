@@ -58,7 +58,7 @@ Questa tecnica si chiama <strong>polling</strong>.</p>
 <div class="codehilite"><pre><span></span><code><span class="k">const</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">PULSANTE</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">2</span><span class="p">;</span>
 <span class="k">volatile</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">conteggio</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
 
-<span class="kt">void</span><span class="w"> </span><span class="nf">contaPressione</span><span class="p">()</span><span class="w"> </span><span class="p">{</span><span class="w">     </span><span class="c1">// la funzione chiamata dall'interrupt</span>
+<span class="kt">void</span><span class="w"> </span><span class="nf">contaPressione</span><span class="p">()</span><span class="w"> </span><span class="p">{</span><span class="w">     </span><span class="c1">// la funzione chiamata dall&#39;interrupt</span>
 <span class="w">  </span><span class="n">conteggio</span><span class="o">++</span><span class="p">;</span>
 <span class="p">}</span>
 
@@ -70,7 +70,7 @@ Questa tecnica si chiama <strong>polling</strong>.</p>
 
 <span class="kt">void</span><span class="w"> </span><span class="nf">loop</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
 <span class="w">  </span><span class="n">Serial</span><span class="p">.</span><span class="n">println</span><span class="p">(</span><span class="n">conteggio</span><span class="p">);</span>
-<span class="w">  </span><span class="n">delay</span><span class="p">(</span><span class="mi">1000</span><span class="p">);</span><span class="w">              </span><span class="c1">// l'interrupt scatta anche durante il delay</span>
+<span class="w">  </span><span class="n">delay</span><span class="p">(</span><span class="mi">1000</span><span class="p">);</span><span class="w">              </span><span class="c1">// l&#39;interrupt scatta anche durante il delay</span>
 <span class="p">}</span>
 </code></pre></div>
 
@@ -121,7 +121,7 @@ Imposta una variabile ed esci.</p>
 <span class="kt">void</span><span class="w"> </span><span class="nf">loop</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
 <span class="w">  </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">evento</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
 <span class="w">    </span><span class="n">evento</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">false</span><span class="p">;</span>
-<span class="w">    </span><span class="n">Serial</span><span class="p">.</span><span class="n">println</span><span class="p">(</span><span class="s">"Movimento rilevato"</span><span class="p">);</span><span class="w">   </span><span class="c1">// il lavoro lungo si fa qui</span>
+<span class="w">    </span><span class="n">Serial</span><span class="p">.</span><span class="n">println</span><span class="p">(</span><span class="s">&quot;Movimento rilevato&quot;</span><span class="p">);</span><span class="w">   </span><span class="c1">// il lavoro lungo si fa qui</span>
 <span class="w">  </span><span class="p">}</span>
 <span class="p">}</span>
 </code></pre></div>
