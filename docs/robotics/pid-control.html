@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PID Control · learnelectronics</title>
+<meta name="description" content="Learn electronics from scratch: from Ohm&#x27;s law to robots with Arduino and ESP32, with theory, practice and interactive demos.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg viewBox='0 0 32 32' aria-hidden='true'%3E%3Crect width='32' height='32' rx='7' fill='%23fe8b3c'/%3E%3Cpath d='M4 16h5l2-6 4 12 4-12 2 6h7' fill='none' stroke='%23202a34' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<script>(function(){var t;try{t=localStorage.getItem("theme")}catch(e){}document.documentElement.dataset.theme=t||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");})();</script>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body class="">
+<a class="skip" href="#view">Skip to content</a>
+<header class="topbar">
+<button class="icon-btn" id="menu-toggle" type="button" data-aria="menu"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 4h14M2 9h14M2 14h14"/></svg></button>
+<a class="brand" href="../index.html"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#fe8b3c"/><path d="M4 16h5l2-6 4 12 4-12 2 6h7" fill="none" stroke="#202a34" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>learn<b>electronics</b></span></a>
+<div class="search" role="search"><input id="search-input" type="search" autocomplete="off" data-aria="search"><div class="search-results" id="search-results" hidden></div></div>
+<button class="icon-btn" id="search-toggle" type="button" data-aria="search"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="8" cy="8" r="5"/><path d="M12 12l4 4"/></svg></button>
+<div class="site-lang"><a href="../robotics/pid-control.html" aria-current="true">EN</a><a href="../it/robotica/controllo-pid.html">IT</a></div>
+<button class="icon-btn" id="theme-toggle" type="button" data-aria="theme"><svg width="18" height="18" viewBox="0 0 18 18" fill="currentColor"><path d="M9 1a8 8 0 1 0 0 16V1z"/><circle cx="9" cy="9" r="7.2" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
+<a class="icon-btn" href="https://github.com/gabrielevierti" aria-label="GitHub"><svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0a8 8 0 0 0-2.53 15.59c.4.07.55-.17.55-.38l-.01-1.49c-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.42 7.42 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48l-.01 2.2c0 .21.15.46.55.38A8 8 0 0 0 8 0z"/></svg></a>
+</header>
+<div class="layout">
+<nav class="sidebar" data-aria="chapters"><div class="nav-section"><h4>Getting Started</h4><ul><li><a data-slug="introduzione" href="../getting-started/introduction.html">Introduction</a></li><li><a data-slug="attrezzatura" href="../getting-started/equipment.html">Equipment</a></li><li><a data-slug="sicurezza" href="../getting-started/safety.html">Safety</a></li></ul></div><div class="nav-section"><h4>Fundamentals</h4><ul><li><a data-slug="tensione-corrente-resistenza" href="../fundamentals/voltage-current-resistance.html">Voltage, Current, Resistance</a></li><li><a data-slug="legge-di-ohm" href="../fundamentals/ohms-law.html">Ohm&#x27;s Law</a></li><li><a data-slug="potenza-ed-energia" href="../fundamentals/power-and-energy.html">Power and Energy</a></li><li><a data-slug="serie-e-parallelo" href="../fundamentals/series-and-parallel.html">Series and Parallel</a></li><li><a data-slug="leggi-di-kirchhoff" href="../fundamentals/kirchhoffs-laws.html">Kirchhoff&#x27;s Laws</a></li><li><a data-slug="partitore-di-tensione" href="../fundamentals/voltage-divider.html">Voltage Divider</a></li><li><a data-slug="continua-e-alternata" href="../fundamentals/dc-and-ac.html">DC and AC</a></li></ul></div><div class="nav-section"><h4>Passive Components</h4><ul><li><a data-slug="resistenze" href="../passive-components/resistors.html">Resistors</a></li><li><a data-slug="condensatori" href="../passive-components/capacitors.html">Capacitors</a></li><li><a data-slug="induttori" href="../passive-components/inductors.html">Inductors</a></li><li><a data-slug="circuiti-rc-e-filtri" href="../passive-components/rc-circuits-and-filters.html">RC Circuits and Filters</a></li></ul></div><div class="nav-section"><h4>Semiconductors</h4><ul><li><a data-slug="diodi" href="../semiconductors/diodes.html">Diodes</a></li><li><a data-slug="led" href="../semiconductors/led.html">LEDs</a></li><li><a data-slug="transistor-bjt" href="../semiconductors/bjt-transistors.html">BJT Transistors</a></li><li><a data-slug="mosfet" href="../semiconductors/mosfet.html">MOSFETs</a></li><li><a data-slug="amplificatori-operazionali" href="../semiconductors/op-amps.html">Op-Amps</a></li><li><a data-slug="timer-555" href="../semiconductors/555-timer.html">The 555 Timer</a></li></ul></div><div class="nav-section"><h4>In the Lab</h4><ul><li><a data-slug="breadboard" href="../in-the-lab/breadboard.html">Breadboard</a></li><li><a data-slug="multimetro" href="../in-the-lab/multimeter.html">Multimeter</a></li><li><a data-slug="saldatura" href="../in-the-lab/soldering.html">Soldering</a></li><li><a data-slug="schemi-e-datasheet" href="../in-the-lab/schematics-and-datasheets.html">Schematics and Datasheets</a></li><li><a data-slug="oscilloscopio" href="../in-the-lab/oscilloscope.html">Oscilloscope</a></li></ul></div><div class="nav-section"><h4>Digital Electronics</h4><ul><li><a data-slug="binario-ed-esadecimale" href="../digital-electronics/binary-and-hexadecimal.html">Binary and Hexadecimal</a></li><li><a data-slug="livelli-logici-e-porte" href="../digital-electronics/logic-levels-and-gates.html">Logic Levels and Gates</a></li><li><a data-slug="pull-up-e-pull-down" href="../digital-electronics/pull-up-and-pull-down.html">Pull-Up and Pull-Down</a></li><li><a data-slug="adc-e-dac" href="../digital-electronics/adc-and-dac.html">ADC and DAC</a></li><li><a data-slug="pwm" href="../digital-electronics/pwm.html">PWM</a></li></ul></div><div class="nav-section"><h4>Arduino</h4><ul><li><a data-slug="microcontrollori" href="../arduino/microcontrollers.html">Microcontrollers</a></li><li><a data-slug="primo-sketch" href="../arduino/first-sketch.html">The First Sketch</a></li><li><a data-slug="ingressi-e-uscite-digitali" href="../arduino/digital-inputs-and-outputs.html">Digital Inputs and Outputs</a></li><li><a data-slug="ingressi-analogici" href="../arduino/analog-inputs.html">Analog Inputs</a></li><li><a data-slug="seriale" href="../arduino/serial.html">Serial Communication</a></li><li><a data-slug="millis" href="../arduino/millis.html">Doing Several Things with millis</a></li><li><a data-slug="interrupt" href="../arduino/interrupts.html">Interrupts</a></li></ul></div><div class="nav-section"><h4>ESP32</h4><ul><li><a data-slug="conoscere-esp32" href="../esp32/meet-the-esp32.html">Meet the ESP32</a></li><li><a data-slug="gpio-esp32" href="../esp32/esp32-gpio.html">GPIO and Peripherals</a></li><li><a data-slug="wifi" href="../esp32/wifi.html">Wi-Fi</a></li><li><a data-slug="bluetooth-le" href="../esp32/bluetooth-le.html">Bluetooth LE</a></li><li><a data-slug="deep-sleep" href="../esp32/deep-sleep.html">Deep Sleep</a></li></ul></div><div class="nav-section"><h4>Communication</h4><ul><li><a data-slug="uart" href="../communication/uart.html">UART</a></li><li><a data-slug="i2c" href="../communication/i2c.html">I2C</a></li><li><a data-slug="spi" href="../communication/spi.html">SPI</a></li></ul></div><div class="nav-section"><h4>Sensors</h4><ul><li><a data-slug="come-funziona-un-sensore" href="../sensors/how-a-sensor-works.html">How a Sensor Works</a></li><li><a data-slug="temperatura-e-umidita" href="../sensors/temperature-and-humidity.html">Temperature and Humidity</a></li><li><a data-slug="luce" href="../sensors/light.html">Light</a></li><li><a data-slug="distanza" href="../sensors/distance.html">Distance</a></li><li><a data-slug="movimento" href="../sensors/motion.html">Motion</a></li></ul></div><div class="nav-section"><h4>Actuators</h4><ul><li><a data-slug="rele-e-carichi" href="../actuators/relays-and-loads.html">Relays and Loads</a></li><li><a data-slug="motori-dc" href="../actuators/dc-motors.html">DC Motors</a></li><li><a data-slug="servo-e-stepper" href="../actuators/servos-and-steppers.html">Servos and Steppers</a></li><li><a data-slug="display" href="../actuators/displays.html">Displays</a></li><li><a data-slug="led-indirizzabili" href="../actuators/addressable-leds.html">Addressable LEDs</a></li></ul></div><div class="nav-section"><h4>Displays and Interfaces</h4><ul><li><a data-slug="disegnare-sullo-schermo" href="../displays-and-interfaces/drawing-on-the-screen.html">Drawing on the Screen</a></li><li><a data-slug="touch-e-menu" href="../displays-and-interfaces/touch-and-menus.html">Touch and Menus</a></li><li><a data-slug="immagini-e-animazioni" href="../displays-and-interfaces/images-and-animations.html">Images and Animations</a></li></ul></div><div class="nav-section"><h4>Sound, Memory and Radio</h4><ul><li><a data-slug="suono" href="../sound-memory-and-radio/sound.html">Sound</a></li><li><a data-slug="salvare-i-dati" href="../sound-memory-and-radio/saving-data.html">Saving Data</a></li><li><a data-slug="radio" href="../sound-memory-and-radio/radio.html">Radio</a></li></ul></div><div class="nav-section"><h4>Robotics</h4><ul><li><a data-slug="anatomia-di-un-robot" href="../robotics/anatomy-of-a-robot.html">Anatomy of a Robot</a></li><li><a data-slug="guida-differenziale" href="../robotics/differential-drive.html">Differential Drive</a></li><li><a data-slug="controllo-pid" href="../robotics/pid-control.html">PID Control</a></li><li><a data-slug="odometria" href="../robotics/odometry.html">Encoders and Odometry</a></li><li><a data-slug="comportamenti-robot" href="../robotics/robot-behaviours.html">Behaviours</a></li><li><a data-slug="bracci-robotici" href="../robotics/robot-arms.html">Robot Arms</a></li></ul></div><div class="nav-section"><h4>Power</h4><ul><li><a data-slug="batterie" href="../power/batteries.html">Batteries</a></li><li><a data-slug="regolatori-di-tensione" href="../power/voltage-regulators.html">Voltage Regulators</a></li><li><a data-slug="autonomia" href="../power/battery-life.html">Battery Life</a></li></ul></div><div class="nav-section"><h4>In Practice</h4><ul><li><a data-slug="dal-prototipo-al-pcb" href="../in-practice/from-prototype-to-pcb.html">From Prototype to PCB</a></li><li><a data-slug="debug" href="../in-practice/debugging.html">Debugging</a></li><li><a data-slug="stazione-meteo" href="../in-practice/weather-station.html">Project: Weather Station</a></li></ul></div><div class="nav-section"><h4>Resources</h4><ul><li><a data-slug="componenti" href="../components.html">Components</a></li></ul></div></nav>
+<main class="content"><div id="view"><article data-slug="controllo-pid"><p class="crumb">Robotics</p><h1>PID Control</h1><p>Telling a motor "go at 60%" guarantees nothing: the real speed depends on load, battery, floor.<br />
+To really get what you ask for you must measure the result and keep correcting.<br />
+PID is the most widely used way to do it.</p>
+<h2>Open loop and closed loop</h2>
+<p>In <strong>open loop</strong> you give a command and hope.</p>
+<p>In <strong>closed loop</strong> you measure what happens, compare it with what you wanted and correct.<br />
+This is <strong>feedback</strong>.</p>
+<p>Three words to fix in mind.</p>
+<table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Meaning</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Setpoint</td>
+<td>The wanted value</td>
+<td>100 rpm</td>
+</tr>
+<tr>
+<td>Measurement</td>
+<td>The real value</td>
+<td>85 rpm</td>
+</tr>
+<tr>
+<td>Error</td>
+<td>Setpoint − measurement</td>
+<td>15</td>
+</tr>
+</tbody>
+</table>
+<p>The controller turns the error into a command for the motor.</p>
+<h2>P: proportional</h2>
+<p>The simplest idea: the bigger the error, the stronger the correction.</p>
+<div class="codehilite"><pre><span></span><code>command = Kp × error
+</code></pre></div>
+
+<p>With a low <strong>Kp</strong> the system is slow.<br />
+With a high Kp it is quick, but overshoots the target and oscillates.</p>
+<p>The proportional term alone has a flaw: when the error becomes small, so does the command, and it may not be enough to overcome friction and load.<br />
+The system stops near the target without reaching it.<br />
+This is called <strong>steady-state error</strong>.</p>
+<h2>I: integral</h2>
+<p>The integral term adds up the error over time.</p>
+<div class="codehilite"><pre><span></span><code>integral = integral + error × dt
+command = Kp × error + Ki × integral
+</code></pre></div>
+
+<p>As long as even a small error remains, the sum grows and the command increases, until it is cancelled.<br />
+That is what removes steady-state error.</p>
+<p>Too much <strong>Ki</strong> causes slow, wide oscillations.</p>
+<h2>D: derivative</h2>
+<p>The derivative term looks at how fast the error is changing.</p>
+<div class="codehilite"><pre><span></span><code>derivative = (error − previous error) / dt
+</code></pre></div>
+
+<p>If you are approaching the target fast, it brakes in advance.<br />
+It damps oscillations and reduces overshoot.</p>
+<p>Too much <strong>Kd</strong> makes the system jittery, because it amplifies measurement noise.</p>
+<h2>Try it</h2>
+<div class="lm-demo" data-demo="pid"></div>
+
+<p>Start with Ki and Kd at zero.<br />
+Raise Kp until the response is quick but oscillates.<br />
+Add Kd to damp it.<br />
+Add Ki to remove the final error.</p>
+<h2>The code</h2>
+<div class="codehilite"><pre><span></span><code><span class="k">struct</span><span class="w"> </span><span class="nc">PID</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="kt">float</span><span class="w"> </span><span class="n">kp</span><span class="p">,</span><span class="w"> </span><span class="n">ki</span><span class="p">,</span><span class="w"> </span><span class="n">kd</span><span class="p">;</span>
+<span class="w">  </span><span class="kt">float</span><span class="w"> </span><span class="n">integral</span><span class="p">;</span>
+<span class="w">  </span><span class="kt">float</span><span class="w"> </span><span class="n">previousMeasurement</span><span class="p">;</span>
+
+<span class="w">  </span><span class="kt">float</span><span class="w"> </span><span class="nf">compute</span><span class="p">(</span><span class="kt">float</span><span class="w"> </span><span class="n">setpoint</span><span class="p">,</span><span class="w"> </span><span class="kt">float</span><span class="w"> </span><span class="n">measurement</span><span class="p">,</span><span class="w"> </span><span class="kt">float</span><span class="w"> </span><span class="n">dt</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kt">float</span><span class="w"> </span><span class="n">error</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">setpoint</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">measurement</span><span class="p">;</span>
+
+<span class="w">    </span><span class="n">integral</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="n">error</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">dt</span><span class="p">;</span>
+<span class="w">    </span><span class="n">integral</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">constrain</span><span class="p">(</span><span class="n">integral</span><span class="p">,</span><span class="w"> </span><span class="mi">-200</span><span class="p">,</span><span class="w"> </span><span class="mi">200</span><span class="p">);</span><span class="w">   </span><span class="c1">// anti-windup</span>
+
+<span class="w">    </span><span class="kt">float</span><span class="w"> </span><span class="n">derivative</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">-</span><span class="p">(</span><span class="n">measurement</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">previousMeasurement</span><span class="p">)</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">dt</span><span class="p">;</span><span class="w">   </span><span class="c1">// derivative on measurement</span>
+<span class="w">    </span><span class="n">previousMeasurement</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">measurement</span><span class="p">;</span>
+
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">constrain</span><span class="p">(</span><span class="n">kp</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">error</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">ki</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">integral</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">kd</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">derivative</span><span class="p">,</span><span class="w"> </span><span class="mi">-255</span><span class="p">,</span><span class="w"> </span><span class="mi">255</span><span class="p">);</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="p">};</span>
+
+<span class="n">PID</span><span class="w"> </span><span class="n">speed</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="mf">2.0</span><span class="p">,</span><span class="w"> </span><span class="mf">5.0</span><span class="p">,</span><span class="w"> </span><span class="mf">0.05</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">};</span><span class="w">   </span><span class="c1">// kp, ki, kd, then the two internal values at zero</span>
+
+<span class="kt">void</span><span class="w"> </span><span class="nf">loop</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="k">static</span><span class="w"> </span><span class="kt">unsigned</span><span class="w"> </span><span class="kt">long</span><span class="w"> </span><span class="n">last</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="w">  </span><span class="kt">unsigned</span><span class="w"> </span><span class="kt">long</span><span class="w"> </span><span class="n">now</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">millis</span><span class="p">();</span>
+<span class="w">  </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">now</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">last</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mi">20</span><span class="p">)</span><span class="w"> </span><span class="k">return</span><span class="p">;</span><span class="w">   </span><span class="c1">// 50 times a second</span>
+<span class="w">  </span><span class="kt">float</span><span class="w"> </span><span class="n">dt</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="n">now</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">last</span><span class="p">)</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mf">1000.0</span><span class="p">;</span>
+<span class="w">  </span><span class="n">last</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">now</span><span class="p">;</span>
+
+<span class="w">  </span><span class="kt">float</span><span class="w"> </span><span class="n">measurement</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">readRpm</span><span class="p">();</span>
+<span class="w">  </span><span class="kt">int</span><span class="w"> </span><span class="n">command</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">speed</span><span class="p">.</span><span class="n">compute</span><span class="p">(</span><span class="mi">100</span><span class="p">,</span><span class="w"> </span><span class="n">measurement</span><span class="p">,</span><span class="w"> </span><span class="n">dt</span><span class="p">);</span>
+<span class="w">  </span><span class="n">motor</span><span class="p">(</span><span class="n">command</span><span class="p">);</span>
+<span class="p">}</span>
+</code></pre></div>
+
+<h2>Two details that matter</h2>
+<p><strong>Anti-windup.</strong><br />
+If the motor is already at maximum and the error does not go away, the integral keeps growing.<br />
+When the error finally changes sign, it takes a long time to work off that sum, and the system overshoots badly.<br />
+Limiting the integral avoids the problem.</p>
+<p><strong>Derivative on measurement.</strong><br />
+If you change the setpoint abruptly, the error jumps and its derivative spikes enormously.<br />
+Computing the derivative on the measurement, which never jumps, removes the spike.</p>
+<h2>Tuning by hand</h2>
+<p>A method that nearly always works.</p>
+<ol>
+<li>Set Ki and Kd to zero.</li>
+<li>Raise Kp until the system oscillates steadily, then cut it to about half.</li>
+<li>Raise Kd until the oscillations die out quickly.</li>
+<li>Raise Ki until the residual error disappears in an acceptable time.</li>
+<li>Test with real disturbances: a load, a slope, an almost flat battery.</li>
+</ol>
+<p>Print setpoint and measurement to the Serial Plotter: tuning is done by watching the curves.</p>
+<table>
+<thead>
+<tr>
+<th>Symptom</th>
+<th>Remedy</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Slow response</td>
+<td>Raise Kp</td>
+</tr>
+<tr>
+<td>Oscillates around the target</td>
+<td>Lower Kp or raise Kd</td>
+</tr>
+<tr>
+<td>Stops short of the target</td>
+<td>Raise Ki</td>
+</tr>
+<tr>
+<td>Overshoots a lot and returns slowly</td>
+<td>Lower Ki, check the anti-windup</td>
+</tr>
+<tr>
+<td>Vibrates and makes noise</td>
+<td>Lower Kd, filter the measurement</td>
+</tr>
+</tbody>
+</table>
+<h2>The real test: a balancing robot</h2>
+<p>A robot on two wheels is an inverted pendulum: left alone, it falls in about half a second.<br />
+To stay up it has to keep bringing its wheels back under its own centre of mass.<br />
+The error of the PID is the tilt, the command is the power to the motors.</p>
+<div class="lm-demo" data-demo="balance"></div>
+
+<p>Follow the method above, and watch what each term does.</p>
+<ul>
+<li>With a low <strong>Kp</strong> the robot falls at once; raise it and the robot starts to hold itself up, but it rocks.</li>
+<li><strong>Kd</strong> stops the rocking. Too much, and the motors buzz.</li>
+<li>Without <strong>Ki</strong> the robot stays tilted by a hair, just enough to keep accelerating until the motors cannot keep up. The integral removes that error.</li>
+</ul>
+<p>The robot now stays up, but it does not know where it is: after a push it stops further away.<br />
+Bringing it back to the start takes a <strong>second loop</strong>, a slower one, that reads the encoders and decides how many degrees to lean the robot to come back.<br />
+A loop that sets the setpoint of another one is called <strong>cascade control</strong>: the checkbox under the demo turns it on.</p>
+<h2>The cycle time</h2>
+<p>PID assumes the calculations happen at regular intervals.<br />
+For a motor 50-100 cycles a second is enough.<br />
+For a balancing robot or a drone you need from 200 to several thousand.</p>
+<h2>Where it is used</h2>
+<ul>
+<li><strong>Motor speed</strong>, with an encoder as the measurement.</li>
+<li><strong>Robot heading</strong>, with a gyroscope: the error becomes the speed difference between the two wheels.</li>
+<li><strong>Line following</strong>: the error is the line's position relative to the centre.</li>
+<li><strong>Balancing on two wheels</strong>: the error is the tilt.</li>
+<li><strong>Temperature</strong> of an oven or a 3D printer nozzle.</li>
+<li><strong>Drone attitude</strong>: three PIDs, one per axis.</li>
+</ul>
+<h2>You do not always need all of it</h2>
+<p>Many systems work well with a <strong>PI</strong> controller, no derivative: the typical case for motor speed.<br />
+Others with a <strong>PD</strong>, no integral: a line follower, for instance.<br />
+Add a term only when the symptom calls for it.</p>
+<h2>Exercises</h2>
+<ol class="ex"><li>The setpoint is 200 and the measurement 170. With Kp = 1.5 and no other terms, what is the command?<details class="solution"><summary>Show solution</summary><p>The error is 30, the command 1.5 × 30 = 45.</p></details></li><li>A motor controlled with the P term alone settles at 190 rpm instead of the 200 requested. Which term do you add, and why?<details class="solution"><summary>Show solution</summary><p>The integral term. It adds up the residual error over time and raises the command until the error is cancelled.</p></details></li><li>After the wheel has been blocked for a long time, the motor restarts and far exceeds the wanted speed. What is the cause?<details class="solution"><summary>Show solution</summary><p>Integral windup: during the block the sum of errors grew out of all proportion. It must be limited.</p></details></li><li>In the balancing robot demo, with Kp = 8, Kd = 0.3 and Ki = 0 the robot holds for a few seconds, then speeds up and falls. Why?<details class="solution"><summary>Show solution</summary><p>Making the motors spin at a given speed takes a command, and with the P term alone there is a command only if there is an error. So the robot stays tilted slightly forward, and a tilted pendulum keeps accelerating. The integral term supplies that command without needing the error.</p></details></li></ol></article><nav class="pager"><a class="prev" href="../robotics/differential-drive.html"><small>Previous</small>Differential Drive</a><a class="next" href="../robotics/odometry.html"><small>Next</small>Encoders and Odometry</a></nav></div>
+<footer class="site-footer"><p>© 2026 Gabriele Vierti. All rights reserved.</p><a href="https://github.com/gabrielevierti"><svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0a8 8 0 0 0-2.53 15.59c.4.07.55-.17.55-.38l-.01-1.49c-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.42 7.42 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48l-.01 2.2c0 .21.15.46.55.38A8 8 0 0 0 8 0z"/></svg> github.com/gabrielevierti</a></footer>
+</main>
+<aside class="toc" hidden><h4>On this page</h4><ul></ul></aside>
+</div>
+
+<script>window.LE={"single": false, "root": "../", "total": 73, "T": {"en": {"menu": "Open the chapter list", "search": "Search", "theme": "Switch between light and dark", "copy": "Copy", "copied": "Copied", "none": "No results for", "progress": "{n} of {total} chapters read.", "chapters": "Chapters", "desc": "Learn electronics from scratch: from Ohm's law to robots with Arduino and ESP32, with theory, practice and interactive demos."}, "it": {"menu": "Apri l'elenco dei capitoli", "search": "Cerca", "theme": "Passa dal tema chiaro a quello scuro", "copy": "Copia", "copied": "Copiato", "none": "Nessun risultato per", "progress": "{n} capitoli letti su {total}.", "chapters": "Capitoli", "desc": "Impara l'elettronica da zero: dalla legge di Ohm ai robot con Arduino ed ESP32, con teoria, pratica e demo interattive."}}};</script><script src="../assets/search-index.en.js"></script><script src="../assets/parts.js"></script><script src="../assets/catalog.js"></script><script src="../assets/demos.js"></script><script src="../assets/scene3d.js"></script><script src="../assets/demos3d.js"></script><script src="../assets/site.js"></script>
+</body>
+</html>

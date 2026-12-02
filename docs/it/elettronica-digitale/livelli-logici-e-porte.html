@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Livelli logici e porte · learnelectronics</title>
+<meta name="description" content="Impara l&#x27;elettronica da zero: dalla legge di Ohm ai robot con Arduino ed ESP32, con teoria, pratica e demo interattive.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg viewBox='0 0 32 32' aria-hidden='true'%3E%3Crect width='32' height='32' rx='7' fill='%23fe8b3c'/%3E%3Cpath d='M4 16h5l2-6 4 12 4-12 2 6h7' fill='none' stroke='%23202a34' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<script>(function(){var t;try{t=localStorage.getItem("theme")}catch(e){}document.documentElement.dataset.theme=t||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");})();</script>
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body class="">
+<a class="skip" href="#view">Vai al contenuto</a>
+<header class="topbar">
+<button class="icon-btn" id="menu-toggle" type="button" data-aria="menu"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 4h14M2 9h14M2 14h14"/></svg></button>
+<a class="brand" href="../../it/index.html"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#fe8b3c"/><path d="M4 16h5l2-6 4 12 4-12 2 6h7" fill="none" stroke="#202a34" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>learn<b>electronics</b></span></a>
+<div class="search" role="search"><input id="search-input" type="search" autocomplete="off" data-aria="search"><div class="search-results" id="search-results" hidden></div></div>
+<button class="icon-btn" id="search-toggle" type="button" data-aria="search"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="8" cy="8" r="5"/><path d="M12 12l4 4"/></svg></button>
+<div class="site-lang"><a href="../../digital-electronics/logic-levels-and-gates.html">EN</a><a href="../../it/elettronica-digitale/livelli-logici-e-porte.html" aria-current="true">IT</a></div>
+<button class="icon-btn" id="theme-toggle" type="button" data-aria="theme"><svg width="18" height="18" viewBox="0 0 18 18" fill="currentColor"><path d="M9 1a8 8 0 1 0 0 16V1z"/><circle cx="9" cy="9" r="7.2" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
+<a class="icon-btn" href="https://github.com/gabrielevierti" aria-label="GitHub"><svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0a8 8 0 0 0-2.53 15.59c.4.07.55-.17.55-.38l-.01-1.49c-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.42 7.42 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48l-.01 2.2c0 .21.15.46.55.38A8 8 0 0 0 8 0z"/></svg></a>
+</header>
+<div class="layout">
+<nav class="sidebar" data-aria="chapters"><div class="nav-section"><h4>Per iniziare</h4><ul><li><a data-slug="introduzione" href="../../it/per-iniziare/introduzione.html">Introduzione</a></li><li><a data-slug="attrezzatura" href="../../it/per-iniziare/attrezzatura.html">Attrezzatura</a></li><li><a data-slug="sicurezza" href="../../it/per-iniziare/sicurezza.html">Sicurezza</a></li></ul></div><div class="nav-section"><h4>Fondamenti</h4><ul><li><a data-slug="tensione-corrente-resistenza" href="../../it/fondamenti/tensione-corrente-resistenza.html">Tensione, corrente, resistenza</a></li><li><a data-slug="legge-di-ohm" href="../../it/fondamenti/legge-di-ohm.html">Legge di Ohm</a></li><li><a data-slug="potenza-ed-energia" href="../../it/fondamenti/potenza-ed-energia.html">Potenza ed energia</a></li><li><a data-slug="serie-e-parallelo" href="../../it/fondamenti/serie-e-parallelo.html">Serie e parallelo</a></li><li><a data-slug="leggi-di-kirchhoff" href="../../it/fondamenti/leggi-di-kirchhoff.html">Leggi di Kirchhoff</a></li><li><a data-slug="partitore-di-tensione" href="../../it/fondamenti/partitore-di-tensione.html">Partitore di tensione</a></li><li><a data-slug="continua-e-alternata" href="../../it/fondamenti/continua-e-alternata.html">Continua e alternata</a></li></ul></div><div class="nav-section"><h4>Componenti passivi</h4><ul><li><a data-slug="resistenze" href="../../it/componenti-passivi/resistenze.html">Resistenze</a></li><li><a data-slug="condensatori" href="../../it/componenti-passivi/condensatori.html">Condensatori</a></li><li><a data-slug="induttori" href="../../it/componenti-passivi/induttori.html">Induttori</a></li><li><a data-slug="circuiti-rc-e-filtri" href="../../it/componenti-passivi/circuiti-rc-e-filtri.html">Circuiti RC e filtri</a></li></ul></div><div class="nav-section"><h4>Semiconduttori</h4><ul><li><a data-slug="diodi" href="../../it/semiconduttori/diodi.html">Diodi</a></li><li><a data-slug="led" href="../../it/semiconduttori/led.html">LED</a></li><li><a data-slug="transistor-bjt" href="../../it/semiconduttori/transistor-bjt.html">Transistor BJT</a></li><li><a data-slug="mosfet" href="../../it/semiconduttori/mosfet.html">MOSFET</a></li><li><a data-slug="amplificatori-operazionali" href="../../it/semiconduttori/amplificatori-operazionali.html">Amplificatori operazionali</a></li><li><a data-slug="timer-555" href="../../it/semiconduttori/timer-555.html">Timer 555</a></li></ul></div><div class="nav-section"><h4>In laboratorio</h4><ul><li><a data-slug="breadboard" href="../../it/in-laboratorio/breadboard.html">Breadboard</a></li><li><a data-slug="multimetro" href="../../it/in-laboratorio/multimetro.html">Multimetro</a></li><li><a data-slug="saldatura" href="../../it/in-laboratorio/saldatura.html">Saldatura</a></li><li><a data-slug="schemi-e-datasheet" href="../../it/in-laboratorio/schemi-e-datasheet.html">Schemi e datasheet</a></li><li><a data-slug="oscilloscopio" href="../../it/in-laboratorio/oscilloscopio.html">Oscilloscopio</a></li></ul></div><div class="nav-section"><h4>Elettronica digitale</h4><ul><li><a data-slug="binario-ed-esadecimale" href="../../it/elettronica-digitale/binario-ed-esadecimale.html">Binario ed esadecimale</a></li><li><a data-slug="livelli-logici-e-porte" href="../../it/elettronica-digitale/livelli-logici-e-porte.html">Livelli logici e porte</a></li><li><a data-slug="pull-up-e-pull-down" href="../../it/elettronica-digitale/pull-up-e-pull-down.html">Pull-up e pull-down</a></li><li><a data-slug="adc-e-dac" href="../../it/elettronica-digitale/adc-e-dac.html">ADC e DAC</a></li><li><a data-slug="pwm" href="../../it/elettronica-digitale/pwm.html">PWM</a></li></ul></div><div class="nav-section"><h4>Arduino</h4><ul><li><a data-slug="microcontrollori" href="../../it/arduino/microcontrollori.html">Microcontrollori</a></li><li><a data-slug="primo-sketch" href="../../it/arduino/primo-sketch.html">Il primo sketch</a></li><li><a data-slug="ingressi-e-uscite-digitali" href="../../it/arduino/ingressi-e-uscite-digitali.html">Ingressi e uscite digitali</a></li><li><a data-slug="ingressi-analogici" href="../../it/arduino/ingressi-analogici.html">Ingressi analogici</a></li><li><a data-slug="seriale" href="../../it/arduino/seriale.html">Comunicazione seriale</a></li><li><a data-slug="millis" href="../../it/arduino/millis.html">Fare più cose con millis</a></li><li><a data-slug="interrupt" href="../../it/arduino/interrupt.html">Interrupt</a></li></ul></div><div class="nav-section"><h4>ESP32</h4><ul><li><a data-slug="conoscere-esp32" href="../../it/esp32/conoscere-esp32.html">Conoscere l&#x27;ESP32</a></li><li><a data-slug="gpio-esp32" href="../../it/esp32/gpio-esp32.html">GPIO e periferiche</a></li><li><a data-slug="wifi" href="../../it/esp32/wifi.html">Wi-Fi</a></li><li><a data-slug="bluetooth-le" href="../../it/esp32/bluetooth-le.html">Bluetooth LE</a></li><li><a data-slug="deep-sleep" href="../../it/esp32/deep-sleep.html">Deep sleep</a></li></ul></div><div class="nav-section"><h4>Comunicazione</h4><ul><li><a data-slug="uart" href="../../it/comunicazione/uart.html">UART</a></li><li><a data-slug="i2c" href="../../it/comunicazione/i2c.html">I2C</a></li><li><a data-slug="spi" href="../../it/comunicazione/spi.html">SPI</a></li></ul></div><div class="nav-section"><h4>Sensori</h4><ul><li><a data-slug="come-funziona-un-sensore" href="../../it/sensori/come-funziona-un-sensore.html">Come funziona un sensore</a></li><li><a data-slug="temperatura-e-umidita" href="../../it/sensori/temperatura-e-umidita.html">Temperatura e umidità</a></li><li><a data-slug="luce" href="../../it/sensori/luce.html">Luce</a></li><li><a data-slug="distanza" href="../../it/sensori/distanza.html">Distanza</a></li><li><a data-slug="movimento" href="../../it/sensori/movimento.html">Movimento</a></li></ul></div><div class="nav-section"><h4>Attuatori</h4><ul><li><a data-slug="rele-e-carichi" href="../../it/attuatori/rele-e-carichi.html">Relè e carichi</a></li><li><a data-slug="motori-dc" href="../../it/attuatori/motori-dc.html">Motori DC</a></li><li><a data-slug="servo-e-stepper" href="../../it/attuatori/servo-e-stepper.html">Servo e stepper</a></li><li><a data-slug="display" href="../../it/attuatori/display.html">Display</a></li><li><a data-slug="led-indirizzabili" href="../../it/attuatori/led-indirizzabili.html">LED indirizzabili</a></li></ul></div><div class="nav-section"><h4>Schermi e interfacce</h4><ul><li><a data-slug="disegnare-sullo-schermo" href="../../it/schermi/disegnare-sullo-schermo.html">Disegnare sullo schermo</a></li><li><a data-slug="touch-e-menu" href="../../it/schermi/touch-e-menu.html">Touch e menu</a></li><li><a data-slug="immagini-e-animazioni" href="../../it/schermi/immagini-e-animazioni.html">Immagini e animazioni</a></li></ul></div><div class="nav-section"><h4>Suono, memoria e radio</h4><ul><li><a data-slug="suono" href="../../it/suono-memoria-radio/suono.html">Suono</a></li><li><a data-slug="salvare-i-dati" href="../../it/suono-memoria-radio/salvare-i-dati.html">Salvare i dati</a></li><li><a data-slug="radio" href="../../it/suono-memoria-radio/radio.html">Radio</a></li></ul></div><div class="nav-section"><h4>Robotica</h4><ul><li><a data-slug="anatomia-di-un-robot" href="../../it/robotica/anatomia-di-un-robot.html">Anatomia di un robot</a></li><li><a data-slug="guida-differenziale" href="../../it/robotica/guida-differenziale.html">Guida differenziale</a></li><li><a data-slug="controllo-pid" href="../../it/robotica/controllo-pid.html">Controllo PID</a></li><li><a data-slug="odometria" href="../../it/robotica/odometria.html">Encoder e odometria</a></li><li><a data-slug="comportamenti-robot" href="../../it/robotica/comportamenti-robot.html">Comportamenti</a></li><li><a data-slug="bracci-robotici" href="../../it/robotica/bracci-robotici.html">Bracci robotici</a></li></ul></div><div class="nav-section"><h4>Alimentazione</h4><ul><li><a data-slug="batterie" href="../../it/alimentazione/batterie.html">Batterie</a></li><li><a data-slug="regolatori-di-tensione" href="../../it/alimentazione/regolatori-di-tensione.html">Regolatori di tensione</a></li><li><a data-slug="autonomia" href="../../it/alimentazione/autonomia.html">Autonomia</a></li></ul></div><div class="nav-section"><h4>In pratica</h4><ul><li><a data-slug="dal-prototipo-al-pcb" href="../../it/in-pratica/dal-prototipo-al-pcb.html">Dal prototipo al PCB</a></li><li><a data-slug="debug" href="../../it/in-pratica/debug.html">Debug</a></li><li><a data-slug="stazione-meteo" href="../../it/in-pratica/stazione-meteo.html">Progetto: stazione meteo</a></li></ul></div><div class="nav-section"><h4>Risorse</h4><ul><li><a data-slug="componenti" href="../../it/componenti.html">Componenti</a></li></ul></div></nav>
+<main class="content"><div id="view"><article data-slug="livelli-logici-e-porte"><p class="crumb">Elettronica digitale</p><h1>Livelli logici e porte</h1><p>Un bit è un'idea astratta.<br />
+Su un filo diventa una tensione, e servono delle regole per decidere quale tensione vale 0 e quale vale 1.</p>
+<h2>I livelli logici</h2>
+<p>Un'uscita digitale produce una tensione vicina a 0 V per il livello basso e vicina all'alimentazione per quello alto.<br />
+Un ingresso non pretende valori esatti: accetta degli intervalli.</p>
+<p>Per un Arduino Uno a 5 V:</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Tensione</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Letto sicuramente come LOW</td>
+<td>sotto 1,5 V</td>
+</tr>
+<tr>
+<td>Zona non definita</td>
+<td>tra 1,5 V e 3 V</td>
+</tr>
+<tr>
+<td>Letto sicuramente come HIGH</td>
+<td>sopra 3 V</td>
+</tr>
+</tbody>
+</table>
+<p>Nella zona di mezzo il risultato non è garantito.<br />
+I segnali digitali devono attraversarla in fretta, senza fermarsi.</p>
+<h2>5 V e 3,3 V</h2>
+<p>Le due famiglie più diffuse lavorano a tensioni diverse.</p>
+<table>
+<thead>
+<tr>
+<th>Scheda</th>
+<th>Tensione logica</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Arduino Uno, Nano, Mega</td>
+<td>5 V</td>
+</tr>
+<tr>
+<td>ESP32, ESP8266, Raspberry Pi Pico, Arduino Nano 33</td>
+<td>3,3 V</td>
+</tr>
+</tbody>
+</table>
+<p>Collegarle tra loro richiede attenzione.</p>
+<p><strong>Da 3,3 V a 5 V.</strong> Di solito funziona: 3,3 V sono sopra la soglia di 3 V che un ingresso a 5 V considera alto.</p>
+<p><strong>Da 5 V a 3,3 V.</strong> È pericoloso.<br />
+Un ingresso a 3,3 V non è fatto per ricevere 5 V, e può danneggiarsi.</p>
+<h2>Adattare i livelli</h2>
+<p>Per portare un segnale da 5 V a 3,3 V ci sono tre strade.</p>
+<ul>
+<li>Un <a href="../../it/fondamenti/partitore-di-tensione.html">partitore di tensione</a> con 1 kΩ e 2 kΩ. Semplice, va bene per segnali lenti e in una sola direzione.</li>
+<li>Un <strong>level shifter</strong>, un modulo con dei MOSFET che converte in entrambe le direzioni. È la soluzione giusta per I2C.</li>
+<li>Un integrato dedicato come il 74LVC245, per segnali veloci.</li>
+</ul>
+<h2>Le porte logiche</h2>
+<p>Una porta logica prende uno o più bit in ingresso e ne produce uno in uscita secondo una regola fissa.<br />
+Sono i mattoni con cui è costruito ogni circuito digitale, processori compresi.</p>
+<table>
+<thead>
+<tr>
+<th>Porta</th>
+<th>L'uscita è 1 quando</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>NOT</td>
+<td>L'ingresso è 0</td>
+</tr>
+<tr>
+<td>AND</td>
+<td>Tutti gli ingressi sono 1</td>
+</tr>
+<tr>
+<td>OR</td>
+<td>Almeno un ingresso è 1</td>
+</tr>
+<tr>
+<td>XOR</td>
+<td>Gli ingressi sono diversi</td>
+</tr>
+<tr>
+<td>NAND</td>
+<td>Non tutti gli ingressi sono 1</td>
+</tr>
+<tr>
+<td>NOR</td>
+<td>Nessun ingresso è 1</td>
+</tr>
+</tbody>
+</table>
+<div class="lm-demo" data-demo="gates"></div>
+
+<p>Con le sole porte NAND si può costruire qualunque altra porta, e quindi qualunque circuito digitale.</p>
+<h2>Le stesse operazioni nel codice</h2>
+<p>Le porte corrispondono agli operatori logici che usi nelle condizioni.</p>
+<div class="codehilite"><pre><span></span><code><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">portaAperta</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">allarmeInserito</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">suona</span><span class="p">();</span><span class="w"> </span><span class="p">}</span><span class="w">     </span><span class="c1">// AND</span>
+<span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">pulsanteA</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="n">pulsanteB</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">accendi</span><span class="p">();</span><span class="w"> </span><span class="p">}</span><span class="w">           </span><span class="c1">// OR</span>
+<span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="n">sensoreAttivo</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">aspetta</span><span class="p">();</span><span class="w"> </span><span class="p">}</span><span class="w">                   </span><span class="c1">// NOT</span>
+</code></pre></div>
+
+<h2>I circuiti integrati logici</h2>
+<p>Le porte si comprano già fatte, in integrati della serie <strong>74</strong>.<br />
+Un 74HC08 contiene quattro porte AND, un 74HC04 sei NOT.</p>
+<p>Oggi le porte singole si usano poco, perché un microcontrollore fa lo stesso lavoro via software.<br />
+Restano molto utili due integrati.</p>
+<p><strong>74HC595, registro a scorrimento.</strong> Con tre pin del microcontrollore comandi otto uscite, e collegandone più di uno in cascata ne comandi quante vuoi.</p>
+<p><strong>74HC165.</strong> Fa il contrario: legge otto ingressi usando tre pin.</p>
+<h2>Combinatorio e sequenziale</h2>
+<p>Un circuito <strong>combinatorio</strong> ha un'uscita che dipende solo dagli ingressi di quel momento.<br />
+Le porte sono combinatorie.</p>
+<p>Un circuito <strong>sequenziale</strong> ha memoria: l'uscita dipende anche da ciò che è successo prima.<br />
+L'elemento base è il <strong>flip-flop</strong>, che memorizza un bit e lo aggiorna a ogni colpo di un segnale di sincronismo, il <strong>clock</strong>.</p>
+<p>Mettendo insieme flip-flop e porte si costruiscono contatori, registri, memorie e alla fine processori.</p>
+<h2>Esercizi</h2>
+<ol class="ex"><li>Un sensore alimentato a 5 V ha un'uscita digitale. Puoi collegarlo direttamente a un pin di un ESP32?<details class="solution"><summary>Mostra la soluzione</summary><p>No. L'uscita alta è a 5 V, oltre il massimo dei pin dell'ESP32. Serve un partitore o un level shifter.</p></details></li><li>Qual è l'uscita di una porta XOR con ingressi 1 e 1? E di una NAND con ingressi 1 e 0?<details class="solution"><summary>Mostra la soluzione</summary><p>XOR dà 0, perché gli ingressi sono uguali. NAND dà 1, perché non tutti gli ingressi sono a 1.</p></details></li><li>Hai bisogno di comandare 16 LED ma ti restano liberi solo tre pin. Come fai?<details class="solution"><summary>Mostra la soluzione</summary><p>Con due registri a scorrimento 74HC595 collegati in cascata: tre pin comandano tutte e sedici le uscite.</p></details></li></ol></article><nav class="pager"><a class="prev" href="../../it/elettronica-digitale/binario-ed-esadecimale.html"><small>Precedente</small>Binario ed esadecimale</a><a class="next" href="../../it/elettronica-digitale/pull-up-e-pull-down.html"><small>Successivo</small>Pull-up e pull-down</a></nav></div>
+<footer class="site-footer"><p>© 2026 Gabriele Vierti. Tutti i diritti riservati.</p><a href="https://github.com/gabrielevierti"><svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0a8 8 0 0 0-2.53 15.59c.4.07.55-.17.55-.38l-.01-1.49c-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.42 7.42 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48l-.01 2.2c0 .21.15.46.55.38A8 8 0 0 0 8 0z"/></svg> github.com/gabrielevierti</a></footer>
+</main>
+<aside class="toc" hidden><h4>In questa pagina</h4><ul></ul></aside>
+</div>
+
+<script>window.LE={"single": false, "root": "../../", "total": 73, "T": {"en": {"menu": "Open the chapter list", "search": "Search", "theme": "Switch between light and dark", "copy": "Copy", "copied": "Copied", "none": "No results for", "progress": "{n} of {total} chapters read.", "chapters": "Chapters", "desc": "Learn electronics from scratch: from Ohm's law to robots with Arduino and ESP32, with theory, practice and interactive demos."}, "it": {"menu": "Apri l'elenco dei capitoli", "search": "Cerca", "theme": "Passa dal tema chiaro a quello scuro", "copy": "Copia", "copied": "Copiato", "none": "Nessun risultato per", "progress": "{n} capitoli letti su {total}.", "chapters": "Capitoli", "desc": "Impara l'elettronica da zero: dalla legge di Ohm ai robot con Arduino ed ESP32, con teoria, pratica e demo interattive."}}};</script><script src="../../assets/search-index.it.js"></script><script src="../../assets/parts.js"></script><script src="../../assets/catalog.js"></script><script src="../../assets/demos.js"></script><script src="../../assets/scene3d.js"></script><script src="../../assets/demos3d.js"></script><script src="../../assets/site.js"></script>
+</body>
+</html>

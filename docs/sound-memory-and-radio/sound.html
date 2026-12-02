@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sound · learnelectronics</title>
+<meta name="description" content="Learn electronics from scratch: from Ohm&#x27;s law to robots with Arduino and ESP32, with theory, practice and interactive demos.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg viewBox='0 0 32 32' aria-hidden='true'%3E%3Crect width='32' height='32' rx='7' fill='%23fe8b3c'/%3E%3Cpath d='M4 16h5l2-6 4 12 4-12 2 6h7' fill='none' stroke='%23202a34' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<script>(function(){var t;try{t=localStorage.getItem("theme")}catch(e){}document.documentElement.dataset.theme=t||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");})();</script>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body class="">
+<a class="skip" href="#view">Skip to content</a>
+<header class="topbar">
+<button class="icon-btn" id="menu-toggle" type="button" data-aria="menu"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 4h14M2 9h14M2 14h14"/></svg></button>
+<a class="brand" href="../index.html"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#fe8b3c"/><path d="M4 16h5l2-6 4 12 4-12 2 6h7" fill="none" stroke="#202a34" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>learn<b>electronics</b></span></a>
+<div class="search" role="search"><input id="search-input" type="search" autocomplete="off" data-aria="search"><div class="search-results" id="search-results" hidden></div></div>
+<button class="icon-btn" id="search-toggle" type="button" data-aria="search"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="8" cy="8" r="5"/><path d="M12 12l4 4"/></svg></button>
+<div class="site-lang"><a href="../sound-memory-and-radio/sound.html" aria-current="true">EN</a><a href="../it/suono-memoria-radio/suono.html">IT</a></div>
+<button class="icon-btn" id="theme-toggle" type="button" data-aria="theme"><svg width="18" height="18" viewBox="0 0 18 18" fill="currentColor"><path d="M9 1a8 8 0 1 0 0 16V1z"/><circle cx="9" cy="9" r="7.2" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
+<a class="icon-btn" href="https://github.com/gabrielevierti" aria-label="GitHub"><svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0a8 8 0 0 0-2.53 15.59c.4.07.55-.17.55-.38l-.01-1.49c-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.42 7.42 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48l-.01 2.2c0 .21.15.46.55.38A8 8 0 0 0 8 0z"/></svg></a>
+</header>
+<div class="layout">
+<nav class="sidebar" data-aria="chapters"><div class="nav-section"><h4>Getting Started</h4><ul><li><a data-slug="introduzione" href="../getting-started/introduction.html">Introduction</a></li><li><a data-slug="attrezzatura" href="../getting-started/equipment.html">Equipment</a></li><li><a data-slug="sicurezza" href="../getting-started/safety.html">Safety</a></li></ul></div><div class="nav-section"><h4>Fundamentals</h4><ul><li><a data-slug="tensione-corrente-resistenza" href="../fundamentals/voltage-current-resistance.html">Voltage, Current, Resistance</a></li><li><a data-slug="legge-di-ohm" href="../fundamentals/ohms-law.html">Ohm&#x27;s Law</a></li><li><a data-slug="potenza-ed-energia" href="../fundamentals/power-and-energy.html">Power and Energy</a></li><li><a data-slug="serie-e-parallelo" href="../fundamentals/series-and-parallel.html">Series and Parallel</a></li><li><a data-slug="leggi-di-kirchhoff" href="../fundamentals/kirchhoffs-laws.html">Kirchhoff&#x27;s Laws</a></li><li><a data-slug="partitore-di-tensione" href="../fundamentals/voltage-divider.html">Voltage Divider</a></li><li><a data-slug="continua-e-alternata" href="../fundamentals/dc-and-ac.html">DC and AC</a></li></ul></div><div class="nav-section"><h4>Passive Components</h4><ul><li><a data-slug="resistenze" href="../passive-components/resistors.html">Resistors</a></li><li><a data-slug="condensatori" href="../passive-components/capacitors.html">Capacitors</a></li><li><a data-slug="induttori" href="../passive-components/inductors.html">Inductors</a></li><li><a data-slug="circuiti-rc-e-filtri" href="../passive-components/rc-circuits-and-filters.html">RC Circuits and Filters</a></li></ul></div><div class="nav-section"><h4>Semiconductors</h4><ul><li><a data-slug="diodi" href="../semiconductors/diodes.html">Diodes</a></li><li><a data-slug="led" href="../semiconductors/led.html">LEDs</a></li><li><a data-slug="transistor-bjt" href="../semiconductors/bjt-transistors.html">BJT Transistors</a></li><li><a data-slug="mosfet" href="../semiconductors/mosfet.html">MOSFETs</a></li><li><a data-slug="amplificatori-operazionali" href="../semiconductors/op-amps.html">Op-Amps</a></li><li><a data-slug="timer-555" href="../semiconductors/555-timer.html">The 555 Timer</a></li></ul></div><div class="nav-section"><h4>In the Lab</h4><ul><li><a data-slug="breadboard" href="../in-the-lab/breadboard.html">Breadboard</a></li><li><a data-slug="multimetro" href="../in-the-lab/multimeter.html">Multimeter</a></li><li><a data-slug="saldatura" href="../in-the-lab/soldering.html">Soldering</a></li><li><a data-slug="schemi-e-datasheet" href="../in-the-lab/schematics-and-datasheets.html">Schematics and Datasheets</a></li><li><a data-slug="oscilloscopio" href="../in-the-lab/oscilloscope.html">Oscilloscope</a></li></ul></div><div class="nav-section"><h4>Digital Electronics</h4><ul><li><a data-slug="binario-ed-esadecimale" href="../digital-electronics/binary-and-hexadecimal.html">Binary and Hexadecimal</a></li><li><a data-slug="livelli-logici-e-porte" href="../digital-electronics/logic-levels-and-gates.html">Logic Levels and Gates</a></li><li><a data-slug="pull-up-e-pull-down" href="../digital-electronics/pull-up-and-pull-down.html">Pull-Up and Pull-Down</a></li><li><a data-slug="adc-e-dac" href="../digital-electronics/adc-and-dac.html">ADC and DAC</a></li><li><a data-slug="pwm" href="../digital-electronics/pwm.html">PWM</a></li></ul></div><div class="nav-section"><h4>Arduino</h4><ul><li><a data-slug="microcontrollori" href="../arduino/microcontrollers.html">Microcontrollers</a></li><li><a data-slug="primo-sketch" href="../arduino/first-sketch.html">The First Sketch</a></li><li><a data-slug="ingressi-e-uscite-digitali" href="../arduino/digital-inputs-and-outputs.html">Digital Inputs and Outputs</a></li><li><a data-slug="ingressi-analogici" href="../arduino/analog-inputs.html">Analog Inputs</a></li><li><a data-slug="seriale" href="../arduino/serial.html">Serial Communication</a></li><li><a data-slug="millis" href="../arduino/millis.html">Doing Several Things with millis</a></li><li><a data-slug="interrupt" href="../arduino/interrupts.html">Interrupts</a></li></ul></div><div class="nav-section"><h4>ESP32</h4><ul><li><a data-slug="conoscere-esp32" href="../esp32/meet-the-esp32.html">Meet the ESP32</a></li><li><a data-slug="gpio-esp32" href="../esp32/esp32-gpio.html">GPIO and Peripherals</a></li><li><a data-slug="wifi" href="../esp32/wifi.html">Wi-Fi</a></li><li><a data-slug="bluetooth-le" href="../esp32/bluetooth-le.html">Bluetooth LE</a></li><li><a data-slug="deep-sleep" href="../esp32/deep-sleep.html">Deep Sleep</a></li></ul></div><div class="nav-section"><h4>Communication</h4><ul><li><a data-slug="uart" href="../communication/uart.html">UART</a></li><li><a data-slug="i2c" href="../communication/i2c.html">I2C</a></li><li><a data-slug="spi" href="../communication/spi.html">SPI</a></li></ul></div><div class="nav-section"><h4>Sensors</h4><ul><li><a data-slug="come-funziona-un-sensore" href="../sensors/how-a-sensor-works.html">How a Sensor Works</a></li><li><a data-slug="temperatura-e-umidita" href="../sensors/temperature-and-humidity.html">Temperature and Humidity</a></li><li><a data-slug="luce" href="../sensors/light.html">Light</a></li><li><a data-slug="distanza" href="../sensors/distance.html">Distance</a></li><li><a data-slug="movimento" href="../sensors/motion.html">Motion</a></li></ul></div><div class="nav-section"><h4>Actuators</h4><ul><li><a data-slug="rele-e-carichi" href="../actuators/relays-and-loads.html">Relays and Loads</a></li><li><a data-slug="motori-dc" href="../actuators/dc-motors.html">DC Motors</a></li><li><a data-slug="servo-e-stepper" href="../actuators/servos-and-steppers.html">Servos and Steppers</a></li><li><a data-slug="display" href="../actuators/displays.html">Displays</a></li><li><a data-slug="led-indirizzabili" href="../actuators/addressable-leds.html">Addressable LEDs</a></li></ul></div><div class="nav-section"><h4>Displays and Interfaces</h4><ul><li><a data-slug="disegnare-sullo-schermo" href="../displays-and-interfaces/drawing-on-the-screen.html">Drawing on the Screen</a></li><li><a data-slug="touch-e-menu" href="../displays-and-interfaces/touch-and-menus.html">Touch and Menus</a></li><li><a data-slug="immagini-e-animazioni" href="../displays-and-interfaces/images-and-animations.html">Images and Animations</a></li></ul></div><div class="nav-section"><h4>Sound, Memory and Radio</h4><ul><li><a data-slug="suono" href="../sound-memory-and-radio/sound.html">Sound</a></li><li><a data-slug="salvare-i-dati" href="../sound-memory-and-radio/saving-data.html">Saving Data</a></li><li><a data-slug="radio" href="../sound-memory-and-radio/radio.html">Radio</a></li></ul></div><div class="nav-section"><h4>Robotics</h4><ul><li><a data-slug="anatomia-di-un-robot" href="../robotics/anatomy-of-a-robot.html">Anatomy of a Robot</a></li><li><a data-slug="guida-differenziale" href="../robotics/differential-drive.html">Differential Drive</a></li><li><a data-slug="controllo-pid" href="../robotics/pid-control.html">PID Control</a></li><li><a data-slug="odometria" href="../robotics/odometry.html">Encoders and Odometry</a></li><li><a data-slug="comportamenti-robot" href="../robotics/robot-behaviours.html">Behaviours</a></li><li><a data-slug="bracci-robotici" href="../robotics/robot-arms.html">Robot Arms</a></li></ul></div><div class="nav-section"><h4>Power</h4><ul><li><a data-slug="batterie" href="../power/batteries.html">Batteries</a></li><li><a data-slug="regolatori-di-tensione" href="../power/voltage-regulators.html">Voltage Regulators</a></li><li><a data-slug="autonomia" href="../power/battery-life.html">Battery Life</a></li></ul></div><div class="nav-section"><h4>In Practice</h4><ul><li><a data-slug="dal-prototipo-al-pcb" href="../in-practice/from-prototype-to-pcb.html">From Prototype to PCB</a></li><li><a data-slug="debug" href="../in-practice/debugging.html">Debugging</a></li><li><a data-slug="stazione-meteo" href="../in-practice/weather-station.html">Project: Weather Station</a></li></ul></div><div class="nav-section"><h4>Resources</h4><ul><li><a data-slug="componenti" href="../components.html">Components</a></li></ul></div></nav>
+<main class="content"><div id="view"><article data-slug="suono"><p class="crumb">Sound, Memory and Radio</p><h1>Sound</h1><p>A sound is a vibration of the air.<br />
+To make one you just move a membrane back and forth, and for that a square wave on a pin is enough.<br />
+From there to real music is a longer step, but the ESP32 makes it easy.</p>
+<h2>Two kinds of buzzer</h2>
+<p>They look alike, but behave differently.</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Active buzzer</th>
+<th>Passive buzzer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Inside</td>
+<td>An oscillator</td>
+<td>Only the vibrating element</td>
+</tr>
+<tr>
+<td>Driven with</td>
+<td>A DC voltage</td>
+<td>A square wave</td>
+</tr>
+<tr>
+<td>Sound</td>
+<td>One fixed note</td>
+<td>The frequency you send it</td>
+</tr>
+<tr>
+<td>Recognized by</td>
+<td>Sealed base, sticker on top</td>
+<td>Circuit board visible on the base</td>
+</tr>
+</tbody>
+</table>
+<p>An active buzzer connected to 5 V sounds by itself.<br />
+A passive one only clicks.</p>
+<h2>tone()</h2>
+<div class="codehilite"><pre><span></span><code><span class="k">const</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">BUZZER</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">8</span><span class="p">;</span>
+
+<span class="kt">void</span><span class="w"> </span><span class="nf">setup</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="n">tone</span><span class="p">(</span><span class="n">BUZZER</span><span class="p">,</span><span class="w"> </span><span class="mi">440</span><span class="p">);</span><span class="w">   </span><span class="c1">// an A at 440 Hz</span>
+<span class="w">  </span><span class="n">delay</span><span class="p">(</span><span class="mi">500</span><span class="p">);</span>
+<span class="w">  </span><span class="n">noTone</span><span class="p">(</span><span class="n">BUZZER</span><span class="p">);</span>
+<span class="p">}</span>
+
+<span class="kt">void</span><span class="w"> </span><span class="nf">loop</span><span class="p">()</span><span class="w"> </span><span class="p">{}</span>
+</code></pre></div>
+
+<p><code>tone()</code> generates a square wave at the given frequency.<br />
+A third parameter sets the duration in milliseconds.</p>
+<div class="lm-demo" data-demo="tone"></div>
+
+<h2>The notes</h2>
+<p>A note's frequency doubles with each octave.<br />
+Between one note and the next of the twelve in an octave the ratio is always the same, about 1.06.</p>
+<table>
+<thead>
+<tr>
+<th>Note</th>
+<th>C4</th>
+<th>D4</th>
+<th>E4</th>
+<th>F4</th>
+<th>G4</th>
+<th>A4</th>
+<th>B4</th>
+<th>C5</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Hz</td>
+<td>262</td>
+<td>294</td>
+<td>330</td>
+<td>349</td>
+<td>392</td>
+<td>440</td>
+<td>494</td>
+<td>523</td>
+</tr>
+</tbody>
+</table>
+<h2>A melody</h2>
+<div class="codehilite"><pre><span></span><code><span class="k">const</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">BUZZER</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">8</span><span class="p">;</span>
+
+<span class="k">const</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">NOTES</span><span class="p">[]</span><span class="w">   </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="mi">262</span><span class="p">,</span><span class="w"> </span><span class="mi">262</span><span class="p">,</span><span class="w"> </span><span class="mi">392</span><span class="p">,</span><span class="w"> </span><span class="mi">392</span><span class="p">,</span><span class="w"> </span><span class="mi">440</span><span class="p">,</span><span class="w"> </span><span class="mi">440</span><span class="p">,</span><span class="w"> </span><span class="mi">392</span><span class="p">};</span>
+<span class="k">const</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">DURATIONS</span><span class="p">[]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="mi">300</span><span class="p">,</span><span class="w"> </span><span class="mi">300</span><span class="p">,</span><span class="w"> </span><span class="mi">300</span><span class="p">,</span><span class="w"> </span><span class="mi">300</span><span class="p">,</span><span class="w"> </span><span class="mi">300</span><span class="p">,</span><span class="w"> </span><span class="mi">300</span><span class="p">,</span><span class="w"> </span><span class="mi">600</span><span class="p">};</span>
+
+<span class="kt">void</span><span class="w"> </span><span class="nf">setup</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mi">7</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="o">++</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">tone</span><span class="p">(</span><span class="n">BUZZER</span><span class="p">,</span><span class="w"> </span><span class="n">NOTES</span><span class="p">[</span><span class="n">i</span><span class="p">],</span><span class="w"> </span><span class="n">DURATIONS</span><span class="p">[</span><span class="n">i</span><span class="p">]);</span>
+<span class="w">    </span><span class="n">delay</span><span class="p">(</span><span class="n">DURATIONS</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mf">1.3</span><span class="p">);</span><span class="w">   </span><span class="c1">// a short pause separates the notes</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="p">}</span>
+
+<span class="kt">void</span><span class="w"> </span><span class="nf">loop</span><span class="p">()</span><span class="w"> </span><span class="p">{}</span>
+</code></pre></div>
+
+<h2>Volume</h2>
+<p>A pin supplies a few milliamps: fine for a piezo buzzer, not for a loudspeaker.<br />
+An 8 Ω speaker connected straight to a pin overloads it.</p>
+<p>You need at least a transistor, or better a small amplifier.</p>
+<h2>Real audio</h2>
+<p>A square wave sounds harsh.<br />
+To play music or speech you need samples: thousands of values per second describing the shape of the wave.</p>
+<table>
+<thead>
+<tr>
+<th>Quality</th>
+<th>Samples per second</th>
+<th>Bits</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Telephone speech</td>
+<td>8 000</td>
+<td>8</td>
+</tr>
+<tr>
+<td>Clear speech</td>
+<td>16 000</td>
+<td>16</td>
+</tr>
+<tr>
+<td>CD</td>
+<td>44 100</td>
+<td>16</td>
+</tr>
+</tbody>
+</table>
+<p>One second of stereo CD audio takes 176 kB.<br />
+That is why compressed files such as MP3 are used, decoded while playing.</p>
+<h2>I2S</h2>
+<p><strong>I2S</strong> is a bus made for digital audio.<br />
+Despite the name, it has nothing to do with <a href="../communication/i2c.html">I2C</a>.</p>
+<table>
+<thead>
+<tr>
+<th>Line</th>
+<th>Function</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>BCLK</td>
+<td>The bit clock</td>
+</tr>
+<tr>
+<td>LRCLK or WS</td>
+<td>Says whether the sample is for the left or right channel</td>
+</tr>
+<tr>
+<td>DIN / DOUT</td>
+<td>The data</td>
+</tr>
+</tbody>
+</table>
+<p>The ESP32 has I2S built in.<br />
+Connected to a <strong>MAX98357A</strong>, which holds a DAC and an amplifier, it drives a speaker directly with three signal wires.</p>
+<div class="codehilite"><pre><span></span><code><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;Audio.h&gt;</span><span class="w">   </span><span class="c1">// ESP32-audioI2S library</span>
+
+<span class="n">Audio</span><span class="w"> </span><span class="n">audio</span><span class="p">;</span>
+
+<span class="kt">void</span><span class="w"> </span><span class="nf">setup</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="c1">// ... Wi-Fi connection ...</span>
+<span class="w">  </span><span class="n">audio</span><span class="p">.</span><span class="n">setPinout</span><span class="p">(</span><span class="mi">26</span><span class="p">,</span><span class="w"> </span><span class="mi">25</span><span class="p">,</span><span class="w"> </span><span class="mi">22</span><span class="p">);</span><span class="w">   </span><span class="c1">// BCLK, LRCLK, DIN</span>
+<span class="w">  </span><span class="n">audio</span><span class="p">.</span><span class="n">setVolume</span><span class="p">(</span><span class="mi">12</span><span class="p">);</span><span class="w">           </span><span class="c1">// from 0 to 21</span>
+<span class="w">  </span><span class="n">audio</span><span class="p">.</span><span class="n">connecttohost</span><span class="p">(</span><span class="s">"http://stream.example.com/radio.mp3"</span><span class="p">);</span>
+<span class="p">}</span>
+
+<span class="kt">void</span><span class="w"> </span><span class="nf">loop</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="n">audio</span><span class="p">.</span><span class="n">loop</span><span class="p">();</span><span class="w">   </span><span class="c1">// decodes and sends the samples</span>
+<span class="p">}</span>
+</code></pre></div>
+
+<p>With an SD card instead of the network, the same library plays MP3 and WAV files.</p>
+<h2>Ready-made modules</h2>
+<p>The <strong>DFPlayer Mini</strong> is a complete MP3 player with its own microSD slot and a 3 W amplifier.<br />
+It is controlled over <a href="../communication/uart.html">UART</a> with simple commands: play track 3, turn the volume up.<br />
+It is the quickest way to make an Arduino Uno project talk.</p>
+<h2>Microphones</h2>
+<table>
+<thead>
+<tr>
+<th>Microphone</th>
+<th>Output</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>MAX4466, MAX9814</td>
+<td>Analog</td>
+<td>Electret with amplifier, read with <code>analogRead()</code></td>
+</tr>
+<tr>
+<td>INMP441</td>
+<td>Digital I2S</td>
+<td>Much better quality, only with ESP32 and the like</td>
+</tr>
+<tr>
+<td>KY-038</td>
+<td>Analog and digital threshold</td>
+<td>Detects a noise, does not record</td>
+</tr>
+</tbody>
+</table>
+<p>To measure <strong>loudness</strong> just sample for a few tens of milliseconds and take the difference between maximum and minimum.</p>
+<div class="codehilite"><pre><span></span><code><span class="kt">int</span><span class="w"> </span><span class="nf">soundLevel</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="kt">int</span><span class="w"> </span><span class="n">lowest</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1023</span><span class="p">,</span><span class="w"> </span><span class="n">highest</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="w">  </span><span class="kt">unsigned</span><span class="w"> </span><span class="kt">long</span><span class="w"> </span><span class="n">start</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">millis</span><span class="p">();</span>
+<span class="w">  </span><span class="k">while</span><span class="w"> </span><span class="p">(</span><span class="n">millis</span><span class="p">()</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">start</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mi">50</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w">   </span><span class="c1">// 50 ms: long enough for low-pitched sounds</span>
+<span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">v</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">analogRead</span><span class="p">(</span><span class="n">A0</span><span class="p">);</span>
+<span class="w">    </span><span class="n">lowest</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">min</span><span class="p">(</span><span class="n">lowest</span><span class="p">,</span><span class="w"> </span><span class="n">v</span><span class="p">);</span>
+<span class="w">    </span><span class="n">highest</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">max</span><span class="p">(</span><span class="n">highest</span><span class="p">,</span><span class="w"> </span><span class="n">v</span><span class="p">);</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="w">  </span><span class="k">return</span><span class="w"> </span><span class="n">highest</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">lowest</span><span class="p">;</span><span class="w">   </span><span class="c1">// peak-to-peak amplitude</span>
+<span class="p">}</span>
+</code></pre></div>
+
+<p>To find <strong>which frequencies</strong> a sound contains you need the Fourier transform, with a library such as <code>arduinoFFT</code>.<br />
+It is the basis of a tuner or of lights that follow music.</p>
+<h2>Exercises</h2>
+<ol class="ex"><li>What is the frequency of the A one octave above the 440 Hz one? And one octave below?<details class="solution"><summary>Show solution</summary><p>880 Hz and 220 Hz: with each octave the frequency doubles or halves.</p></details></li><li>You connect a buzzer to 5 V and hear only a click. What kind of buzzer is it?<details class="solution"><summary>Show solution</summary><p>Passive. It has no internal oscillator: drive it with a square wave, for example with <code>tone()</code>.</p></details></li><li>How much space does one minute of mono audio at 16 000 samples per second and 16 bits take?<details class="solution"><summary>Show solution</summary><p>16 000 × 2 bytes × 60 s = 1 920 000 bytes, about 1.9 MB.</p></details></li></ol></article><nav class="pager"><a class="prev" href="../displays-and-interfaces/images-and-animations.html"><small>Previous</small>Images and Animations</a><a class="next" href="../sound-memory-and-radio/saving-data.html"><small>Next</small>Saving Data</a></nav></div>
+<footer class="site-footer"><p>© 2026 Gabriele Vierti. All rights reserved.</p><a href="https://github.com/gabrielevierti"><svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0a8 8 0 0 0-2.53 15.59c.4.07.55-.17.55-.38l-.01-1.49c-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.42 7.42 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48l-.01 2.2c0 .21.15.46.55.38A8 8 0 0 0 8 0z"/></svg> github.com/gabrielevierti</a></footer>
+</main>
+<aside class="toc" hidden><h4>On this page</h4><ul></ul></aside>
+</div>
+
+<script>window.LE={"single": false, "root": "../", "total": 73, "T": {"en": {"menu": "Open the chapter list", "search": "Search", "theme": "Switch between light and dark", "copy": "Copy", "copied": "Copied", "none": "No results for", "progress": "{n} of {total} chapters read.", "chapters": "Chapters", "desc": "Learn electronics from scratch: from Ohm's law to robots with Arduino and ESP32, with theory, practice and interactive demos."}, "it": {"menu": "Apri l'elenco dei capitoli", "search": "Cerca", "theme": "Passa dal tema chiaro a quello scuro", "copy": "Copia", "copied": "Copiato", "none": "Nessun risultato per", "progress": "{n} capitoli letti su {total}.", "chapters": "Capitoli", "desc": "Impara l'elettronica da zero: dalla legge di Ohm ai robot con Arduino ed ESP32, con teoria, pratica e demo interattive."}}};</script><script src="../assets/search-index.en.js"></script><script src="../assets/parts.js"></script><script src="../assets/catalog.js"></script><script src="../assets/demos.js"></script><script src="../assets/scene3d.js"></script><script src="../assets/demos3d.js"></script><script src="../assets/site.js"></script>
+</body>
+</html>

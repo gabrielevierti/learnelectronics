@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Immagini e animazioni · learnelectronics</title>
+<meta name="description" content="Impara l&#x27;elettronica da zero: dalla legge di Ohm ai robot con Arduino ed ESP32, con teoria, pratica e demo interattive.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg viewBox='0 0 32 32' aria-hidden='true'%3E%3Crect width='32' height='32' rx='7' fill='%23fe8b3c'/%3E%3Cpath d='M4 16h5l2-6 4 12 4-12 2 6h7' fill='none' stroke='%23202a34' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<script>(function(){var t;try{t=localStorage.getItem("theme")}catch(e){}document.documentElement.dataset.theme=t||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");})();</script>
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body class="">
+<a class="skip" href="#view">Vai al contenuto</a>
+<header class="topbar">
+<button class="icon-btn" id="menu-toggle" type="button" data-aria="menu"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 4h14M2 9h14M2 14h14"/></svg></button>
+<a class="brand" href="../../it/index.html"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#fe8b3c"/><path d="M4 16h5l2-6 4 12 4-12 2 6h7" fill="none" stroke="#202a34" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>learn<b>electronics</b></span></a>
+<div class="search" role="search"><input id="search-input" type="search" autocomplete="off" data-aria="search"><div class="search-results" id="search-results" hidden></div></div>
+<button class="icon-btn" id="search-toggle" type="button" data-aria="search"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="8" cy="8" r="5"/><path d="M12 12l4 4"/></svg></button>
+<div class="site-lang"><a href="../../displays-and-interfaces/images-and-animations.html">EN</a><a href="../../it/schermi/immagini-e-animazioni.html" aria-current="true">IT</a></div>
+<button class="icon-btn" id="theme-toggle" type="button" data-aria="theme"><svg width="18" height="18" viewBox="0 0 18 18" fill="currentColor"><path d="M9 1a8 8 0 1 0 0 16V1z"/><circle cx="9" cy="9" r="7.2" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
+<a class="icon-btn" href="https://github.com/gabrielevierti" aria-label="GitHub"><svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0a8 8 0 0 0-2.53 15.59c.4.07.55-.17.55-.38l-.01-1.49c-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.42 7.42 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48l-.01 2.2c0 .21.15.46.55.38A8 8 0 0 0 8 0z"/></svg></a>
+</header>
+<div class="layout">
+<nav class="sidebar" data-aria="chapters"><div class="nav-section"><h4>Per iniziare</h4><ul><li><a data-slug="introduzione" href="../../it/per-iniziare/introduzione.html">Introduzione</a></li><li><a data-slug="attrezzatura" href="../../it/per-iniziare/attrezzatura.html">Attrezzatura</a></li><li><a data-slug="sicurezza" href="../../it/per-iniziare/sicurezza.html">Sicurezza</a></li></ul></div><div class="nav-section"><h4>Fondamenti</h4><ul><li><a data-slug="tensione-corrente-resistenza" href="../../it/fondamenti/tensione-corrente-resistenza.html">Tensione, corrente, resistenza</a></li><li><a data-slug="legge-di-ohm" href="../../it/fondamenti/legge-di-ohm.html">Legge di Ohm</a></li><li><a data-slug="potenza-ed-energia" href="../../it/fondamenti/potenza-ed-energia.html">Potenza ed energia</a></li><li><a data-slug="serie-e-parallelo" href="../../it/fondamenti/serie-e-parallelo.html">Serie e parallelo</a></li><li><a data-slug="leggi-di-kirchhoff" href="../../it/fondamenti/leggi-di-kirchhoff.html">Leggi di Kirchhoff</a></li><li><a data-slug="partitore-di-tensione" href="../../it/fondamenti/partitore-di-tensione.html">Partitore di tensione</a></li><li><a data-slug="continua-e-alternata" href="../../it/fondamenti/continua-e-alternata.html">Continua e alternata</a></li></ul></div><div class="nav-section"><h4>Componenti passivi</h4><ul><li><a data-slug="resistenze" href="../../it/componenti-passivi/resistenze.html">Resistenze</a></li><li><a data-slug="condensatori" href="../../it/componenti-passivi/condensatori.html">Condensatori</a></li><li><a data-slug="induttori" href="../../it/componenti-passivi/induttori.html">Induttori</a></li><li><a data-slug="circuiti-rc-e-filtri" href="../../it/componenti-passivi/circuiti-rc-e-filtri.html">Circuiti RC e filtri</a></li></ul></div><div class="nav-section"><h4>Semiconduttori</h4><ul><li><a data-slug="diodi" href="../../it/semiconduttori/diodi.html">Diodi</a></li><li><a data-slug="led" href="../../it/semiconduttori/led.html">LED</a></li><li><a data-slug="transistor-bjt" href="../../it/semiconduttori/transistor-bjt.html">Transistor BJT</a></li><li><a data-slug="mosfet" href="../../it/semiconduttori/mosfet.html">MOSFET</a></li><li><a data-slug="amplificatori-operazionali" href="../../it/semiconduttori/amplificatori-operazionali.html">Amplificatori operazionali</a></li><li><a data-slug="timer-555" href="../../it/semiconduttori/timer-555.html">Timer 555</a></li></ul></div><div class="nav-section"><h4>In laboratorio</h4><ul><li><a data-slug="breadboard" href="../../it/in-laboratorio/breadboard.html">Breadboard</a></li><li><a data-slug="multimetro" href="../../it/in-laboratorio/multimetro.html">Multimetro</a></li><li><a data-slug="saldatura" href="../../it/in-laboratorio/saldatura.html">Saldatura</a></li><li><a data-slug="schemi-e-datasheet" href="../../it/in-laboratorio/schemi-e-datasheet.html">Schemi e datasheet</a></li><li><a data-slug="oscilloscopio" href="../../it/in-laboratorio/oscilloscopio.html">Oscilloscopio</a></li></ul></div><div class="nav-section"><h4>Elettronica digitale</h4><ul><li><a data-slug="binario-ed-esadecimale" href="../../it/elettronica-digitale/binario-ed-esadecimale.html">Binario ed esadecimale</a></li><li><a data-slug="livelli-logici-e-porte" href="../../it/elettronica-digitale/livelli-logici-e-porte.html">Livelli logici e porte</a></li><li><a data-slug="pull-up-e-pull-down" href="../../it/elettronica-digitale/pull-up-e-pull-down.html">Pull-up e pull-down</a></li><li><a data-slug="adc-e-dac" href="../../it/elettronica-digitale/adc-e-dac.html">ADC e DAC</a></li><li><a data-slug="pwm" href="../../it/elettronica-digitale/pwm.html">PWM</a></li></ul></div><div class="nav-section"><h4>Arduino</h4><ul><li><a data-slug="microcontrollori" href="../../it/arduino/microcontrollori.html">Microcontrollori</a></li><li><a data-slug="primo-sketch" href="../../it/arduino/primo-sketch.html">Il primo sketch</a></li><li><a data-slug="ingressi-e-uscite-digitali" href="../../it/arduino/ingressi-e-uscite-digitali.html">Ingressi e uscite digitali</a></li><li><a data-slug="ingressi-analogici" href="../../it/arduino/ingressi-analogici.html">Ingressi analogici</a></li><li><a data-slug="seriale" href="../../it/arduino/seriale.html">Comunicazione seriale</a></li><li><a data-slug="millis" href="../../it/arduino/millis.html">Fare più cose con millis</a></li><li><a data-slug="interrupt" href="../../it/arduino/interrupt.html">Interrupt</a></li></ul></div><div class="nav-section"><h4>ESP32</h4><ul><li><a data-slug="conoscere-esp32" href="../../it/esp32/conoscere-esp32.html">Conoscere l&#x27;ESP32</a></li><li><a data-slug="gpio-esp32" href="../../it/esp32/gpio-esp32.html">GPIO e periferiche</a></li><li><a data-slug="wifi" href="../../it/esp32/wifi.html">Wi-Fi</a></li><li><a data-slug="bluetooth-le" href="../../it/esp32/bluetooth-le.html">Bluetooth LE</a></li><li><a data-slug="deep-sleep" href="../../it/esp32/deep-sleep.html">Deep sleep</a></li></ul></div><div class="nav-section"><h4>Comunicazione</h4><ul><li><a data-slug="uart" href="../../it/comunicazione/uart.html">UART</a></li><li><a data-slug="i2c" href="../../it/comunicazione/i2c.html">I2C</a></li><li><a data-slug="spi" href="../../it/comunicazione/spi.html">SPI</a></li></ul></div><div class="nav-section"><h4>Sensori</h4><ul><li><a data-slug="come-funziona-un-sensore" href="../../it/sensori/come-funziona-un-sensore.html">Come funziona un sensore</a></li><li><a data-slug="temperatura-e-umidita" href="../../it/sensori/temperatura-e-umidita.html">Temperatura e umidità</a></li><li><a data-slug="luce" href="../../it/sensori/luce.html">Luce</a></li><li><a data-slug="distanza" href="../../it/sensori/distanza.html">Distanza</a></li><li><a data-slug="movimento" href="../../it/sensori/movimento.html">Movimento</a></li></ul></div><div class="nav-section"><h4>Attuatori</h4><ul><li><a data-slug="rele-e-carichi" href="../../it/attuatori/rele-e-carichi.html">Relè e carichi</a></li><li><a data-slug="motori-dc" href="../../it/attuatori/motori-dc.html">Motori DC</a></li><li><a data-slug="servo-e-stepper" href="../../it/attuatori/servo-e-stepper.html">Servo e stepper</a></li><li><a data-slug="display" href="../../it/attuatori/display.html">Display</a></li><li><a data-slug="led-indirizzabili" href="../../it/attuatori/led-indirizzabili.html">LED indirizzabili</a></li></ul></div><div class="nav-section"><h4>Schermi e interfacce</h4><ul><li><a data-slug="disegnare-sullo-schermo" href="../../it/schermi/disegnare-sullo-schermo.html">Disegnare sullo schermo</a></li><li><a data-slug="touch-e-menu" href="../../it/schermi/touch-e-menu.html">Touch e menu</a></li><li><a data-slug="immagini-e-animazioni" href="../../it/schermi/immagini-e-animazioni.html">Immagini e animazioni</a></li></ul></div><div class="nav-section"><h4>Suono, memoria e radio</h4><ul><li><a data-slug="suono" href="../../it/suono-memoria-radio/suono.html">Suono</a></li><li><a data-slug="salvare-i-dati" href="../../it/suono-memoria-radio/salvare-i-dati.html">Salvare i dati</a></li><li><a data-slug="radio" href="../../it/suono-memoria-radio/radio.html">Radio</a></li></ul></div><div class="nav-section"><h4>Robotica</h4><ul><li><a data-slug="anatomia-di-un-robot" href="../../it/robotica/anatomia-di-un-robot.html">Anatomia di un robot</a></li><li><a data-slug="guida-differenziale" href="../../it/robotica/guida-differenziale.html">Guida differenziale</a></li><li><a data-slug="controllo-pid" href="../../it/robotica/controllo-pid.html">Controllo PID</a></li><li><a data-slug="odometria" href="../../it/robotica/odometria.html">Encoder e odometria</a></li><li><a data-slug="comportamenti-robot" href="../../it/robotica/comportamenti-robot.html">Comportamenti</a></li><li><a data-slug="bracci-robotici" href="../../it/robotica/bracci-robotici.html">Bracci robotici</a></li></ul></div><div class="nav-section"><h4>Alimentazione</h4><ul><li><a data-slug="batterie" href="../../it/alimentazione/batterie.html">Batterie</a></li><li><a data-slug="regolatori-di-tensione" href="../../it/alimentazione/regolatori-di-tensione.html">Regolatori di tensione</a></li><li><a data-slug="autonomia" href="../../it/alimentazione/autonomia.html">Autonomia</a></li></ul></div><div class="nav-section"><h4>In pratica</h4><ul><li><a data-slug="dal-prototipo-al-pcb" href="../../it/in-pratica/dal-prototipo-al-pcb.html">Dal prototipo al PCB</a></li><li><a data-slug="debug" href="../../it/in-pratica/debug.html">Debug</a></li><li><a data-slug="stazione-meteo" href="../../it/in-pratica/stazione-meteo.html">Progetto: stazione meteo</a></li></ul></div><div class="nav-section"><h4>Risorse</h4><ul><li><a data-slug="componenti" href="../../it/componenti.html">Componenti</a></li></ul></div></nav>
+<main class="content"><div id="view"><article data-slug="immagini-e-animazioni"><p class="crumb">Schermi e interfacce</p><h1>Immagini e animazioni</h1><p>Testo e rettangoli bastano per un termometro.<br />
+Per un'icona, un logo o una faccia che si muove servono le immagini, e per muoverle senza sfarfallio servono un paio di tecniche.</p>
+<h2>Le bitmap monocromatiche</h2>
+<p>Su un display a un colore un'immagine è una sequenza di bit: 1 acceso, 0 spento.<br />
+Ogni riga è impacchettata in byte.</p>
+<div class="codehilite"><pre><span></span><code><span class="c1">// un cuore 8 × 8: ogni byte è una riga, ogni bit un pixel</span>
+<span class="k">const</span><span class="w"> </span><span class="kt">unsigned</span><span class="w"> </span><span class="kt">char</span><span class="w"> </span><span class="n">CUORE</span><span class="p">[]</span><span class="w"> </span><span class="n">PROGMEM</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="mb">0b01100110</span><span class="p">,</span>
+<span class="w">  </span><span class="mb">0b11111111</span><span class="p">,</span>
+<span class="w">  </span><span class="mb">0b11111111</span><span class="p">,</span>
+<span class="w">  </span><span class="mb">0b11111111</span><span class="p">,</span>
+<span class="w">  </span><span class="mb">0b01111110</span><span class="p">,</span>
+<span class="w">  </span><span class="mb">0b00111100</span><span class="p">,</span>
+<span class="w">  </span><span class="mb">0b00011000</span><span class="p">,</span>
+<span class="w">  </span><span class="mb">0b00000000</span>
+<span class="p">};</span>
+
+<span class="n">display</span><span class="p">.</span><span class="n">drawBitmap</span><span class="p">(</span><span class="mi">60</span><span class="p">,</span><span class="w"> </span><span class="mi">28</span><span class="p">,</span><span class="w"> </span><span class="n">CUORE</span><span class="p">,</span><span class="w"> </span><span class="mi">8</span><span class="p">,</span><span class="w"> </span><span class="mi">8</span><span class="p">,</span><span class="w"> </span><span class="n">SSD1306_WHITE</span><span class="p">);</span><span class="w">   </span><span class="c1">// x, y, dati, larghezza, altezza, colore</span>
+</code></pre></div>
+
+<p><code>PROGMEM</code> tiene l'immagine nella memoria flash invece che nella RAM.<br />
+Su un Arduino Uno è indispensabile.</p>
+<p>Per convertire un'immagine vera si usa uno strumento come <strong>image2cpp</strong>, che produce l'array da incollare nello sketch.</p>
+<h2>Quanto occupa un'immagine</h2>
+<div class="codehilite"><pre><span></span><code>monocromatica: larghezza × altezza / 8 byte
+RGB565:        larghezza × altezza × 2 byte
+</code></pre></div>
+
+<table>
+<thead>
+<tr>
+<th>Immagine</th>
+<th>Monocromatica</th>
+<th>RGB565</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Icona 32 × 32</td>
+<td>128 byte</td>
+<td>2 kB</td>
+</tr>
+<tr>
+<td>128 × 64</td>
+<td>1 kB</td>
+<td>16 kB</td>
+</tr>
+<tr>
+<td>240 × 240</td>
+<td>7,2 kB</td>
+<td>115 kB</td>
+</tr>
+<tr>
+<td>320 × 240</td>
+<td>9,6 kB</td>
+<td>154 kB</td>
+</tr>
+</tbody>
+</table>
+<p>Un'immagine a schermo intero a colori non entra nella RAM di molti microcontrollori.<br />
+Si tiene nella flash, e si disegna leggendola da lì.</p>
+<h2>Immagini a colori</h2>
+<div class="codehilite"><pre><span></span><code><span class="c1">// LOGO è un array di uint16_t in formato RGB565, largo 64 e alto 64</span>
+<span class="n">tft</span><span class="p">.</span><span class="n">pushImage</span><span class="p">(</span><span class="mi">88</span><span class="p">,</span><span class="w"> </span><span class="mi">40</span><span class="p">,</span><span class="w"> </span><span class="mi">64</span><span class="p">,</span><span class="w"> </span><span class="mi">64</span><span class="p">,</span><span class="w"> </span><span class="n">LOGO</span><span class="p">);</span>
+</code></pre></div>
+
+<p>Per le fotografie conviene il formato <strong>JPEG</strong>, molto più compatto.<br />
+Si salva il file sulla scheda SD o nella flash, e una libreria come <code>TJpg_Decoder</code> lo decodifica a blocchi mentre lo disegna.</p>
+<h2>Lo sfarfallio</h2>
+<p>Il modo ingenuo di animare qualcosa è cancellare tutto e ridisegnare.</p>
+<div class="codehilite"><pre><span></span><code><span class="n">tft</span><span class="p">.</span><span class="n">fillScreen</span><span class="p">(</span><span class="n">TFT_BLACK</span><span class="p">);</span><span class="w">        </span><span class="c1">// per un istante lo schermo è nero</span>
+<span class="n">tft</span><span class="p">.</span><span class="n">fillCircle</span><span class="p">(</span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="n">y</span><span class="p">,</span><span class="w"> </span><span class="mi">10</span><span class="p">,</span><span class="w"> </span><span class="n">TFT_ORANGE</span><span class="p">);</span>
+</code></pre></div>
+
+<p>Su un TFT ogni comando arriva subito sullo schermo.<br />
+Tra la cancellazione e il nuovo disegno l'occhio vede lo schermo vuoto: è lo sfarfallio.</p>
+<p>Ci sono tre rimedi, dal più semplice al più efficace.</p>
+<h2>Ridisegnare solo ciò che cambia</h2>
+<p>Si cancella l'oggetto nella vecchia posizione e lo si ridisegna nella nuova.</p>
+<div class="codehilite"><pre><span></span><code><span class="n">tft</span><span class="p">.</span><span class="n">fillCircle</span><span class="p">(</span><span class="n">vecchiaX</span><span class="p">,</span><span class="w"> </span><span class="n">vecchiaY</span><span class="p">,</span><span class="w"> </span><span class="mi">10</span><span class="p">,</span><span class="w"> </span><span class="n">TFT_BLACK</span><span class="p">);</span><span class="w">   </span><span class="c1">// cancella solo la pallina</span>
+<span class="n">tft</span><span class="p">.</span><span class="n">fillCircle</span><span class="p">(</span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="n">y</span><span class="p">,</span><span class="w"> </span><span class="mi">10</span><span class="p">,</span><span class="w"> </span><span class="n">TFT_ORANGE</span><span class="p">);</span>
+<span class="n">vecchiaX</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">x</span><span class="p">;</span>
+<span class="n">vecchiaY</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">y</span><span class="p">;</span>
+</code></pre></div>
+
+<p>Per i numeri, basta scrivere il testo con il colore di sfondo.</p>
+<div class="codehilite"><pre><span></span><code><span class="n">tft</span><span class="p">.</span><span class="n">setTextColor</span><span class="p">(</span><span class="n">TFT_WHITE</span><span class="p">,</span><span class="w"> </span><span class="n">TFT_BLACK</span><span class="p">);</span><span class="w">   </span><span class="c1">// secondo colore: lo sfondo</span>
+<span class="n">tft</span><span class="p">.</span><span class="n">setTextPadding</span><span class="p">(</span><span class="mi">80</span><span class="p">);</span><span class="w">                   </span><span class="c1">// larghezza da coprire sempre</span>
+<span class="n">tft</span><span class="p">.</span><span class="n">drawString</span><span class="p">(</span><span class="n">String</span><span class="p">(</span><span class="n">valore</span><span class="p">),</span><span class="w"> </span><span class="mi">20</span><span class="p">,</span><span class="w"> </span><span class="mi">40</span><span class="p">,</span><span class="w"> </span><span class="mi">4</span><span class="p">);</span>
+</code></pre></div>
+
+<h2>Gli sprite</h2>
+<p>Uno <strong>sprite</strong> è un piccolo schermo in memoria.<br />
+Ci disegni dentro con calma, poi lo trasferisci sul display in un colpo solo.<br />
+L'occhio vede solo l'immagine finita.</p>
+<div class="codehilite"><pre><span></span><code><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;TFT_eSPI.h&gt;</span>
+
+<span class="n">TFT_eSPI</span><span class="w"> </span><span class="n">tft</span><span class="p">;</span>
+<span class="n">TFT_eSprite</span><span class="w"> </span><span class="n">sprite</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">TFT_eSprite</span><span class="p">(</span><span class="o">&amp;</span><span class="n">tft</span><span class="p">);</span>
+
+<span class="kt">void</span><span class="w"> </span><span class="nf">setup</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="n">tft</span><span class="p">.</span><span class="n">init</span><span class="p">();</span>
+<span class="w">  </span><span class="n">tft</span><span class="p">.</span><span class="n">fillScreen</span><span class="p">(</span><span class="n">TFT_BLACK</span><span class="p">);</span>
+<span class="w">  </span><span class="n">sprite</span><span class="p">.</span><span class="n">createSprite</span><span class="p">(</span><span class="mi">120</span><span class="p">,</span><span class="w"> </span><span class="mi">120</span><span class="p">);</span><span class="w">           </span><span class="c1">// 120 × 120 × 2 = 28,8 kB di RAM</span>
+<span class="p">}</span>
+
+<span class="kt">void</span><span class="w"> </span><span class="nf">loop</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="k">static</span><span class="w"> </span><span class="kt">float</span><span class="w"> </span><span class="n">angolo</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="w">  </span><span class="n">sprite</span><span class="p">.</span><span class="n">fillSprite</span><span class="p">(</span><span class="n">TFT_BLACK</span><span class="p">);</span><span class="w">            </span><span class="c1">// tutto questo avviene in memoria</span>
+<span class="w">  </span><span class="n">sprite</span><span class="p">.</span><span class="n">drawCircle</span><span class="p">(</span><span class="mi">60</span><span class="p">,</span><span class="w"> </span><span class="mi">60</span><span class="p">,</span><span class="w"> </span><span class="mi">55</span><span class="p">,</span><span class="w"> </span><span class="n">TFT_WHITE</span><span class="p">);</span>
+<span class="w">  </span><span class="n">sprite</span><span class="p">.</span><span class="n">fillCircle</span><span class="p">(</span><span class="mi">60</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">45</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">cos</span><span class="p">(</span><span class="n">angolo</span><span class="p">),</span><span class="w"> </span><span class="mi">60</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">45</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">sin</span><span class="p">(</span><span class="n">angolo</span><span class="p">),</span><span class="w"> </span><span class="mi">8</span><span class="p">,</span><span class="w"> </span><span class="n">TFT_ORANGE</span><span class="p">);</span>
+<span class="w">  </span><span class="n">sprite</span><span class="p">.</span><span class="n">pushSprite</span><span class="p">(</span><span class="mi">60</span><span class="p">,</span><span class="w"> </span><span class="mi">100</span><span class="p">);</span><span class="w">              </span><span class="c1">// e arriva sullo schermo tutto insieme</span>
+<span class="w">  </span><span class="n">angolo</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="mf">0.1</span><span class="p">;</span>
+<span class="p">}</span>
+</code></pre></div>
+
+<p>È la tecnica del <strong>doppio buffer</strong>, la stessa che un OLED usa già con <code>display()</code>.</p>
+<h2>Quanti fotogrammi al secondo</h2>
+<p>La velocità dipende soprattutto da quanti pixel mandi al display.</p>
+<p>Uno schermo 320 × 240 a colori sono 153 600 byte.<br />
+Con l'SPI a 40 MHz passano circa 5 MB al secondo: in teoria una trentina di schermi interi.<br />
+In pratica meno, perché bisogna anche calcolare che cosa disegnare.</p>
+<p>Per misurare:</p>
+<div class="codehilite"><pre><span></span><code><span class="kt">unsigned</span><span class="w"> </span><span class="kt">long</span><span class="w"> </span><span class="n">inizio</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">millis</span><span class="p">();</span>
+<span class="n">disegnaFotogramma</span><span class="p">();</span>
+<span class="n">Serial</span><span class="p">.</span><span class="n">println</span><span class="p">(</span><span class="mf">1000.0</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="p">(</span><span class="n">millis</span><span class="p">()</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">inizio</span><span class="p">));</span><span class="w">   </span><span class="c1">// fotogrammi al secondo</span>
+</code></pre></div>
+
+<p>Per un'animazione fluida bastano 20-30 fotogrammi al secondo.</p>
+<h2>Muovere le cose bene</h2>
+<p><strong>Usa il tempo, non i fotogrammi.</strong><br />
+Se sposti un oggetto di 2 pixel a ogni giro, la sua velocità dipende da quanto è veloce il programma.<br />
+Meglio calcolare lo spostamento dal tempo trascorso.</p>
+<div class="codehilite"><pre><span></span><code><span class="kt">unsigned</span><span class="w"> </span><span class="kt">long</span><span class="w"> </span><span class="n">adesso</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">millis</span><span class="p">();</span>
+<span class="kt">float</span><span class="w"> </span><span class="n">dt</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="n">adesso</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">ultimoFotogramma</span><span class="p">)</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mf">1000.0</span><span class="p">;</span><span class="w">   </span><span class="c1">// secondi dall'ultimo fotogramma</span>
+<span class="n">ultimoFotogramma</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">adesso</span><span class="p">;</span>
+<span class="n">x</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="n">velocita</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">dt</span><span class="p">;</span><span class="w">                                </span><span class="c1">// velocità in pixel al secondo</span>
+</code></pre></div>
+
+<p><strong>Ammorbidisci le partenze e gli arrivi.</strong><br />
+Un movimento a velocità costante sembra meccanico.<br />
+Una curva di <em>easing</em> lo rende naturale.</p>
+<div class="codehilite"><pre><span></span><code><span class="kt">float</span><span class="w"> </span><span class="nf">easeInOut</span><span class="p">(</span><span class="kt">float</span><span class="w"> </span><span class="n">t</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w">             </span><span class="c1">// t da 0 a 1</span>
+<span class="w">  </span><span class="k">return</span><span class="w"> </span><span class="n">t</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">t</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="p">(</span><span class="mi">3</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">t</span><span class="p">);</span>
+<span class="p">}</span>
+
+<span class="kt">float</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">inizio</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="p">(</span><span class="n">fine</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">inizio</span><span class="p">)</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">easeInOut</span><span class="p">(</span><span class="n">progresso</span><span class="p">);</span>
+</code></pre></div>
+
+<h2>Una faccia espressiva</h2>
+<p>Gli occhi di un robot da scrivania sono due rettangoli arrotondati.<br />
+Tutta l'espressione sta in pochi numeri.</p>
+<div class="codehilite"><pre><span></span><code><span class="k">struct</span><span class="w"> </span><span class="nc">Occhi</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="kt">float</span><span class="w"> </span><span class="n">apertura</span><span class="p">;</span><span class="w"> </span><span class="kt">float</span><span class="w"> </span><span class="n">sguardoX</span><span class="p">;</span><span class="w"> </span><span class="kt">float</span><span class="w"> </span><span class="n">inclinazione</span><span class="p">;</span><span class="w"> </span><span class="p">};</span>
+
+<span class="kt">void</span><span class="w"> </span><span class="nf">disegnaOcchi</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">Occhi</span><span class="w"> </span><span class="o">&amp;</span><span class="n">o</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="n">sprite</span><span class="p">.</span><span class="n">fillSprite</span><span class="p">(</span><span class="n">TFT_BLACK</span><span class="p">);</span>
+<span class="w">  </span><span class="kt">int</span><span class="w"> </span><span class="n">h</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">60</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">o</span><span class="p">.</span><span class="n">apertura</span><span class="p">;</span><span class="w">                          </span><span class="c1">// 1 = aperti, 0 = chiusi</span>
+<span class="w">  </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">lato</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">-1</span><span class="p">;</span><span class="w"> </span><span class="n">lato</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span><span class="w"> </span><span class="n">lato</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="mi">2</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">cx</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">120</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">lato</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mi">50</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">o</span><span class="p">.</span><span class="n">sguardoX</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mi">15</span><span class="p">;</span>
+<span class="w">    </span><span class="n">sprite</span><span class="p">.</span><span class="n">fillRoundRect</span><span class="p">(</span><span class="n">cx</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">25</span><span class="p">,</span><span class="w"> </span><span class="mi">120</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">h</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="mi">50</span><span class="p">,</span><span class="w"> </span><span class="n">max</span><span class="p">(</span><span class="n">h</span><span class="p">,</span><span class="w"> </span><span class="mi">6</span><span class="p">),</span><span class="w"> </span><span class="mi">12</span><span class="p">,</span><span class="w"> </span><span class="n">TFT_CYAN</span><span class="p">);</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="w">  </span><span class="n">sprite</span><span class="p">.</span><span class="n">pushSprite</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">);</span>
+<span class="p">}</span>
+</code></pre></div>
+
+<p>Per un battito di ciglia, <code>apertura</code> scende da 1 a 0 e risale in 150 millisecondi, a intervalli casuali tra due e sei secondi.<br />
+Per passare da un'espressione all'altra si interpolano i numeri con l'easing: è così che pochi parametri danno l'impressione di un carattere.</p>
+<h2>Le animazioni a fotogrammi</h2>
+<p>Per animazioni disegnate a mano si tiene una serie di bitmap e le si mostra in sequenza.</p>
+<div class="codehilite"><pre><span></span><code><span class="k">const</span><span class="w"> </span><span class="kt">unsigned</span><span class="w"> </span><span class="kt">char</span><span class="w"> </span><span class="o">*</span><span class="k">const</span><span class="w"> </span><span class="n">FOTOGRAMMI</span><span class="p">[]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="n">CAMMINA_1</span><span class="p">,</span><span class="w"> </span><span class="n">CAMMINA_2</span><span class="p">,</span><span class="w"> </span><span class="n">CAMMINA_3</span><span class="p">,</span><span class="w"> </span><span class="n">CAMMINA_4</span><span class="p">};</span>
+
+<span class="kt">int</span><span class="w"> </span><span class="n">indice</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="n">millis</span><span class="p">()</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mi">120</span><span class="p">)</span><span class="w"> </span><span class="o">%</span><span class="w"> </span><span class="mi">4</span><span class="p">;</span><span class="w">      </span><span class="c1">// un fotogramma ogni 120 ms</span>
+<span class="n">display</span><span class="p">.</span><span class="n">clearDisplay</span><span class="p">();</span>
+<span class="n">display</span><span class="p">.</span><span class="n">drawBitmap</span><span class="p">(</span><span class="mi">48</span><span class="p">,</span><span class="w"> </span><span class="mi">16</span><span class="p">,</span><span class="w"> </span><span class="n">FOTOGRAMMI</span><span class="p">[</span><span class="n">indice</span><span class="p">],</span><span class="w"> </span><span class="mi">32</span><span class="p">,</span><span class="w"> </span><span class="mi">32</span><span class="p">,</span><span class="w"> </span><span class="n">SSD1306_WHITE</span><span class="p">);</span>
+<span class="n">display</span><span class="p">.</span><span class="n">display</span><span class="p">();</span>
+</code></pre></div>
+
+<p>Il limite è la memoria: ogni fotogramma occupa spazio nella flash.</p>
+<h2>Esercizi</h2>
+<ol class="ex"><li>Quanta memoria occupa un'immagine RGB565 da 100 × 80 pixel?<details class="solution"><summary>Mostra la soluzione</summary><p>100 × 80 × 2 = 16 000 byte, circa 16 kB.</p></details></li><li>Un numero su un TFT lascia tracce delle cifre precedenti. Qual è il rimedio più semplice?<details class="solution"><summary>Mostra la soluzione</summary><p>Scrivere il testo indicando anche il colore di sfondo, con <code>setTextColor(colore, sfondo)</code>, e fissare una larghezza con <code>setTextPadding()</code>.</p></details></li><li>Perché conviene calcolare il movimento dal tempo trascorso e non da un valore fisso per fotogramma?<details class="solution"><summary>Mostra la soluzione</summary><p>La durata di un fotogramma cambia con il carico del programma. Usando il tempo, l'oggetto si muove alla stessa velocità anche se i fotogrammi al secondo variano.</p></details></li></ol></article><nav class="pager"><a class="prev" href="../../it/schermi/touch-e-menu.html"><small>Precedente</small>Touch e menu</a><a class="next" href="../../it/suono-memoria-radio/suono.html"><small>Successivo</small>Suono</a></nav></div>
+<footer class="site-footer"><p>© 2026 Gabriele Vierti. Tutti i diritti riservati.</p><a href="https://github.com/gabrielevierti"><svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0a8 8 0 0 0-2.53 15.59c.4.07.55-.17.55-.38l-.01-1.49c-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.42 7.42 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48l-.01 2.2c0 .21.15.46.55.38A8 8 0 0 0 8 0z"/></svg> github.com/gabrielevierti</a></footer>
+</main>
+<aside class="toc" hidden><h4>In questa pagina</h4><ul></ul></aside>
+</div>
+
+<script>window.LE={"single": false, "root": "../../", "total": 73, "T": {"en": {"menu": "Open the chapter list", "search": "Search", "theme": "Switch between light and dark", "copy": "Copy", "copied": "Copied", "none": "No results for", "progress": "{n} of {total} chapters read.", "chapters": "Chapters", "desc": "Learn electronics from scratch: from Ohm's law to robots with Arduino and ESP32, with theory, practice and interactive demos."}, "it": {"menu": "Apri l'elenco dei capitoli", "search": "Cerca", "theme": "Passa dal tema chiaro a quello scuro", "copy": "Copia", "copied": "Copiato", "none": "Nessun risultato per", "progress": "{n} capitoli letti su {total}.", "chapters": "Capitoli", "desc": "Impara l'elettronica da zero: dalla legge di Ohm ai robot con Arduino ed ESP32, con teoria, pratica e demo interattive."}}};</script><script src="../../assets/search-index.it.js"></script><script src="../../assets/parts.js"></script><script src="../../assets/catalog.js"></script><script src="../../assets/demos.js"></script><script src="../../assets/scene3d.js"></script><script src="../../assets/demos3d.js"></script><script src="../../assets/site.js"></script>
+</body>
+</html>

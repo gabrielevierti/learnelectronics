@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Progetto: stazione meteo · learnelectronics</title>
+<meta name="description" content="Impara l&#x27;elettronica da zero: dalla legge di Ohm ai robot con Arduino ed ESP32, con teoria, pratica e demo interattive.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg viewBox='0 0 32 32' aria-hidden='true'%3E%3Crect width='32' height='32' rx='7' fill='%23fe8b3c'/%3E%3Cpath d='M4 16h5l2-6 4 12 4-12 2 6h7' fill='none' stroke='%23202a34' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<script>(function(){var t;try{t=localStorage.getItem("theme")}catch(e){}document.documentElement.dataset.theme=t||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");})();</script>
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body class="">
+<a class="skip" href="#view">Vai al contenuto</a>
+<header class="topbar">
+<button class="icon-btn" id="menu-toggle" type="button" data-aria="menu"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 4h14M2 9h14M2 14h14"/></svg></button>
+<a class="brand" href="../../it/index.html"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#fe8b3c"/><path d="M4 16h5l2-6 4 12 4-12 2 6h7" fill="none" stroke="#202a34" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>learn<b>electronics</b></span></a>
+<div class="search" role="search"><input id="search-input" type="search" autocomplete="off" data-aria="search"><div class="search-results" id="search-results" hidden></div></div>
+<button class="icon-btn" id="search-toggle" type="button" data-aria="search"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="8" cy="8" r="5"/><path d="M12 12l4 4"/></svg></button>
+<div class="site-lang"><a href="../../in-practice/weather-station.html">EN</a><a href="../../it/in-pratica/stazione-meteo.html" aria-current="true">IT</a></div>
+<button class="icon-btn" id="theme-toggle" type="button" data-aria="theme"><svg width="18" height="18" viewBox="0 0 18 18" fill="currentColor"><path d="M9 1a8 8 0 1 0 0 16V1z"/><circle cx="9" cy="9" r="7.2" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
+<a class="icon-btn" href="https://github.com/gabrielevierti" aria-label="GitHub"><svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0a8 8 0 0 0-2.53 15.59c.4.07.55-.17.55-.38l-.01-1.49c-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.42 7.42 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48l-.01 2.2c0 .21.15.46.55.38A8 8 0 0 0 8 0z"/></svg></a>
+</header>
+<div class="layout">
+<nav class="sidebar" data-aria="chapters"><div class="nav-section"><h4>Per iniziare</h4><ul><li><a data-slug="introduzione" href="../../it/per-iniziare/introduzione.html">Introduzione</a></li><li><a data-slug="attrezzatura" href="../../it/per-iniziare/attrezzatura.html">Attrezzatura</a></li><li><a data-slug="sicurezza" href="../../it/per-iniziare/sicurezza.html">Sicurezza</a></li></ul></div><div class="nav-section"><h4>Fondamenti</h4><ul><li><a data-slug="tensione-corrente-resistenza" href="../../it/fondamenti/tensione-corrente-resistenza.html">Tensione, corrente, resistenza</a></li><li><a data-slug="legge-di-ohm" href="../../it/fondamenti/legge-di-ohm.html">Legge di Ohm</a></li><li><a data-slug="potenza-ed-energia" href="../../it/fondamenti/potenza-ed-energia.html">Potenza ed energia</a></li><li><a data-slug="serie-e-parallelo" href="../../it/fondamenti/serie-e-parallelo.html">Serie e parallelo</a></li><li><a data-slug="leggi-di-kirchhoff" href="../../it/fondamenti/leggi-di-kirchhoff.html">Leggi di Kirchhoff</a></li><li><a data-slug="partitore-di-tensione" href="../../it/fondamenti/partitore-di-tensione.html">Partitore di tensione</a></li><li><a data-slug="continua-e-alternata" href="../../it/fondamenti/continua-e-alternata.html">Continua e alternata</a></li></ul></div><div class="nav-section"><h4>Componenti passivi</h4><ul><li><a data-slug="resistenze" href="../../it/componenti-passivi/resistenze.html">Resistenze</a></li><li><a data-slug="condensatori" href="../../it/componenti-passivi/condensatori.html">Condensatori</a></li><li><a data-slug="induttori" href="../../it/componenti-passivi/induttori.html">Induttori</a></li><li><a data-slug="circuiti-rc-e-filtri" href="../../it/componenti-passivi/circuiti-rc-e-filtri.html">Circuiti RC e filtri</a></li></ul></div><div class="nav-section"><h4>Semiconduttori</h4><ul><li><a data-slug="diodi" href="../../it/semiconduttori/diodi.html">Diodi</a></li><li><a data-slug="led" href="../../it/semiconduttori/led.html">LED</a></li><li><a data-slug="transistor-bjt" href="../../it/semiconduttori/transistor-bjt.html">Transistor BJT</a></li><li><a data-slug="mosfet" href="../../it/semiconduttori/mosfet.html">MOSFET</a></li><li><a data-slug="amplificatori-operazionali" href="../../it/semiconduttori/amplificatori-operazionali.html">Amplificatori operazionali</a></li><li><a data-slug="timer-555" href="../../it/semiconduttori/timer-555.html">Timer 555</a></li></ul></div><div class="nav-section"><h4>In laboratorio</h4><ul><li><a data-slug="breadboard" href="../../it/in-laboratorio/breadboard.html">Breadboard</a></li><li><a data-slug="multimetro" href="../../it/in-laboratorio/multimetro.html">Multimetro</a></li><li><a data-slug="saldatura" href="../../it/in-laboratorio/saldatura.html">Saldatura</a></li><li><a data-slug="schemi-e-datasheet" href="../../it/in-laboratorio/schemi-e-datasheet.html">Schemi e datasheet</a></li><li><a data-slug="oscilloscopio" href="../../it/in-laboratorio/oscilloscopio.html">Oscilloscopio</a></li></ul></div><div class="nav-section"><h4>Elettronica digitale</h4><ul><li><a data-slug="binario-ed-esadecimale" href="../../it/elettronica-digitale/binario-ed-esadecimale.html">Binario ed esadecimale</a></li><li><a data-slug="livelli-logici-e-porte" href="../../it/elettronica-digitale/livelli-logici-e-porte.html">Livelli logici e porte</a></li><li><a data-slug="pull-up-e-pull-down" href="../../it/elettronica-digitale/pull-up-e-pull-down.html">Pull-up e pull-down</a></li><li><a data-slug="adc-e-dac" href="../../it/elettronica-digitale/adc-e-dac.html">ADC e DAC</a></li><li><a data-slug="pwm" href="../../it/elettronica-digitale/pwm.html">PWM</a></li></ul></div><div class="nav-section"><h4>Arduino</h4><ul><li><a data-slug="microcontrollori" href="../../it/arduino/microcontrollori.html">Microcontrollori</a></li><li><a data-slug="primo-sketch" href="../../it/arduino/primo-sketch.html">Il primo sketch</a></li><li><a data-slug="ingressi-e-uscite-digitali" href="../../it/arduino/ingressi-e-uscite-digitali.html">Ingressi e uscite digitali</a></li><li><a data-slug="ingressi-analogici" href="../../it/arduino/ingressi-analogici.html">Ingressi analogici</a></li><li><a data-slug="seriale" href="../../it/arduino/seriale.html">Comunicazione seriale</a></li><li><a data-slug="millis" href="../../it/arduino/millis.html">Fare più cose con millis</a></li><li><a data-slug="interrupt" href="../../it/arduino/interrupt.html">Interrupt</a></li></ul></div><div class="nav-section"><h4>ESP32</h4><ul><li><a data-slug="conoscere-esp32" href="../../it/esp32/conoscere-esp32.html">Conoscere l&#x27;ESP32</a></li><li><a data-slug="gpio-esp32" href="../../it/esp32/gpio-esp32.html">GPIO e periferiche</a></li><li><a data-slug="wifi" href="../../it/esp32/wifi.html">Wi-Fi</a></li><li><a data-slug="bluetooth-le" href="../../it/esp32/bluetooth-le.html">Bluetooth LE</a></li><li><a data-slug="deep-sleep" href="../../it/esp32/deep-sleep.html">Deep sleep</a></li></ul></div><div class="nav-section"><h4>Comunicazione</h4><ul><li><a data-slug="uart" href="../../it/comunicazione/uart.html">UART</a></li><li><a data-slug="i2c" href="../../it/comunicazione/i2c.html">I2C</a></li><li><a data-slug="spi" href="../../it/comunicazione/spi.html">SPI</a></li></ul></div><div class="nav-section"><h4>Sensori</h4><ul><li><a data-slug="come-funziona-un-sensore" href="../../it/sensori/come-funziona-un-sensore.html">Come funziona un sensore</a></li><li><a data-slug="temperatura-e-umidita" href="../../it/sensori/temperatura-e-umidita.html">Temperatura e umidità</a></li><li><a data-slug="luce" href="../../it/sensori/luce.html">Luce</a></li><li><a data-slug="distanza" href="../../it/sensori/distanza.html">Distanza</a></li><li><a data-slug="movimento" href="../../it/sensori/movimento.html">Movimento</a></li></ul></div><div class="nav-section"><h4>Attuatori</h4><ul><li><a data-slug="rele-e-carichi" href="../../it/attuatori/rele-e-carichi.html">Relè e carichi</a></li><li><a data-slug="motori-dc" href="../../it/attuatori/motori-dc.html">Motori DC</a></li><li><a data-slug="servo-e-stepper" href="../../it/attuatori/servo-e-stepper.html">Servo e stepper</a></li><li><a data-slug="display" href="../../it/attuatori/display.html">Display</a></li><li><a data-slug="led-indirizzabili" href="../../it/attuatori/led-indirizzabili.html">LED indirizzabili</a></li></ul></div><div class="nav-section"><h4>Schermi e interfacce</h4><ul><li><a data-slug="disegnare-sullo-schermo" href="../../it/schermi/disegnare-sullo-schermo.html">Disegnare sullo schermo</a></li><li><a data-slug="touch-e-menu" href="../../it/schermi/touch-e-menu.html">Touch e menu</a></li><li><a data-slug="immagini-e-animazioni" href="../../it/schermi/immagini-e-animazioni.html">Immagini e animazioni</a></li></ul></div><div class="nav-section"><h4>Suono, memoria e radio</h4><ul><li><a data-slug="suono" href="../../it/suono-memoria-radio/suono.html">Suono</a></li><li><a data-slug="salvare-i-dati" href="../../it/suono-memoria-radio/salvare-i-dati.html">Salvare i dati</a></li><li><a data-slug="radio" href="../../it/suono-memoria-radio/radio.html">Radio</a></li></ul></div><div class="nav-section"><h4>Robotica</h4><ul><li><a data-slug="anatomia-di-un-robot" href="../../it/robotica/anatomia-di-un-robot.html">Anatomia di un robot</a></li><li><a data-slug="guida-differenziale" href="../../it/robotica/guida-differenziale.html">Guida differenziale</a></li><li><a data-slug="controllo-pid" href="../../it/robotica/controllo-pid.html">Controllo PID</a></li><li><a data-slug="odometria" href="../../it/robotica/odometria.html">Encoder e odometria</a></li><li><a data-slug="comportamenti-robot" href="../../it/robotica/comportamenti-robot.html">Comportamenti</a></li><li><a data-slug="bracci-robotici" href="../../it/robotica/bracci-robotici.html">Bracci robotici</a></li></ul></div><div class="nav-section"><h4>Alimentazione</h4><ul><li><a data-slug="batterie" href="../../it/alimentazione/batterie.html">Batterie</a></li><li><a data-slug="regolatori-di-tensione" href="../../it/alimentazione/regolatori-di-tensione.html">Regolatori di tensione</a></li><li><a data-slug="autonomia" href="../../it/alimentazione/autonomia.html">Autonomia</a></li></ul></div><div class="nav-section"><h4>In pratica</h4><ul><li><a data-slug="dal-prototipo-al-pcb" href="../../it/in-pratica/dal-prototipo-al-pcb.html">Dal prototipo al PCB</a></li><li><a data-slug="debug" href="../../it/in-pratica/debug.html">Debug</a></li><li><a data-slug="stazione-meteo" href="../../it/in-pratica/stazione-meteo.html">Progetto: stazione meteo</a></li></ul></div><div class="nav-section"><h4>Risorse</h4><ul><li><a data-slug="componenti" href="../../it/componenti.html">Componenti</a></li></ul></div></nav>
+<main class="content"><div id="view"><article data-slug="stazione-meteo"><p class="crumb">In pratica</p><h1>Progetto: stazione meteo</h1><p>Questo progetto mette insieme quasi tutto quello che hai visto.<br />
+Una stazione meteo a batteria che misura temperatura, umidità e pressione, le mostra su una pagina web e dura mesi.</p>
+<h2>Che cosa serve</h2>
+<table>
+<thead>
+<tr>
+<th>Componente</th>
+<th>Ruolo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Scheda ESP32</td>
+<td>Microcontrollore e Wi-Fi</td>
+</tr>
+<tr>
+<td>BME280 su schedina I2C</td>
+<td>Temperatura, umidità, pressione</td>
+</tr>
+<tr>
+<td>Cella 18650 con portabatteria</td>
+<td>Alimentazione</td>
+</tr>
+<tr>
+<td>Modulo TP4056 con protezione</td>
+<td>Carica e protezione della cella</td>
+</tr>
+<tr>
+<td>Regolatore LDO a 3,3 V (HT7333 o MCP1700)</td>
+<td>Alimentazione dell'ESP32</td>
+</tr>
+<tr>
+<td>Due resistenze da 1 MΩ, un condensatore da 100 nF</td>
+<td>Misura della batteria</td>
+</tr>
+</tbody>
+</table>
+<h2>Lo schema</h2>
+<p><strong>Alimentazione.</strong></p>
+<ol>
+<li>Cella → piazzole B+ e B− del TP4056.</li>
+<li>OUT+ del TP4056 → ingresso del regolatore.</li>
+<li>Uscita del regolatore → pin 3V3 dell'ESP32.</li>
+<li>Tutte le masse insieme.</li>
+<li>Un condensatore da 10 µF all'ingresso e uno all'uscita del regolatore, più 470 µF vicino all'ESP32 per i picchi del Wi-Fi.</li>
+</ol>
+<p><strong>Sensore.</strong></p>
+<table>
+<thead>
+<tr>
+<th>BME280</th>
+<th>ESP32</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>VCC</td>
+<td>3V3</td>
+</tr>
+<tr>
+<td>GND</td>
+<td>GND</td>
+</tr>
+<tr>
+<td>SDA</td>
+<td>GPIO 21</td>
+</tr>
+<tr>
+<td>SCL</td>
+<td>GPIO 22</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Misura della batteria.</strong></p>
+<p>Due resistenze da 1 MΩ in serie tra il positivo della cella e massa.<br />
+Il punto di mezzo va al GPIO 34, con 100 nF verso massa.</p>
+<p>Si usa il GPIO 34 perché appartiene all'ADC1, che funziona anche con il Wi-Fi acceso.</p>
+<h2>I conti</h2>
+<p>Prima di costruire, i numeri.</p>
+<p><strong>Il partitore.</strong> Con due resistenze uguali la tensione si dimezza: 4,2 V diventano 2,1 V, dentro il campo dell'ADC.<br />
+La corrente sprecata è 4,2 V / 2 MΩ ≈ 2 µA.</p>
+<p><strong>Il regolatore.</strong> L'HT7333 ha un dropout di circa 0,1 V: regola finché la cella è sopra 3,4 V.<br />
+A riposo consuma 4 µA.</p>
+<p><strong>L'autonomia.</strong> Una misura ogni dieci minuti.</p>
+<table>
+<thead>
+<tr>
+<th>Fase</th>
+<th>Corrente</th>
+<th>Durata</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Avvio e lettura</td>
+<td>40 mA</td>
+<td>0,5 s</td>
+</tr>
+<tr>
+<td>Wi-Fi e invio</td>
+<td>130 mA</td>
+<td>3 s</td>
+</tr>
+<tr>
+<td>Deep sleep, tutto compreso</td>
+<td>0,03 mA</td>
+<td>596,5 s</td>
+</tr>
+</tbody>
+</table>
+<div class="codehilite"><pre><span></span><code>I media = (40 × 0,5 + 130 × 3 + 0,03 × 596,5) / 600 ≈ 0,71 mA
+</code></pre></div>
+
+<p>Con una cella da 2500 mAh e l'80% utilizzabile: 2000 / 0,71 ≈ 2800 ore, quasi quattro mesi.</p>
+<h2>Il programma</h2>
+<p>La scheda si sveglia, legge, trasmette e si riaddormenta.<br />
+Tutto avviene nel <code>setup()</code>.</p>
+<div class="codehilite"><pre><span></span><code><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;WiFi.h&gt;</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;HTTPClient.h&gt;</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;Wire.h&gt;</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;Adafruit_BME280.h&gt;</span>
+
+<span class="k">const</span><span class="w"> </span><span class="kt">char</span><span class="w"> </span><span class="o">*</span><span class="n">SSID</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"nome-della-rete"</span><span class="p">;</span>
+<span class="k">const</span><span class="w"> </span><span class="kt">char</span><span class="w"> </span><span class="o">*</span><span class="n">PASSWORD</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"password"</span><span class="p">;</span>
+<span class="k">const</span><span class="w"> </span><span class="kt">char</span><span class="w"> </span><span class="o">*</span><span class="n">SERVER</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"http://192.168.1.50:8080/misure"</span><span class="p">;</span>
+
+<span class="k">const</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">PIN_BATTERIA</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">34</span><span class="p">;</span>
+<span class="k">const</span><span class="w"> </span><span class="kt">uint64_t</span><span class="w"> </span><span class="n">INTERVALLO_SECONDI</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">600</span><span class="p">;</span>
+
+<span class="n">RTC_DATA_ATTR</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">numeroMisura</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w">     </span><span class="c1">// sopravvive al deep sleep</span>
+
+<span class="n">Adafruit_BME280</span><span class="w"> </span><span class="n">bme</span><span class="p">;</span>
+
+<span class="kt">void</span><span class="w"> </span><span class="nf">dormi</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="n">esp_sleep_enable_timer_wakeup</span><span class="p">(</span><span class="n">INTERVALLO_SECONDI</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mi">1000000ULL</span><span class="p">);</span>
+<span class="w">  </span><span class="n">Serial</span><span class="p">.</span><span class="n">flush</span><span class="p">();</span>
+<span class="w">  </span><span class="n">esp_deep_sleep_start</span><span class="p">();</span>
+<span class="p">}</span>
+
+<span class="kt">bool</span><span class="w"> </span><span class="nf">connetti</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="n">WiFi</span><span class="p">.</span><span class="n">mode</span><span class="p">(</span><span class="n">WIFI_STA</span><span class="p">);</span>
+<span class="w">  </span><span class="n">WiFi</span><span class="p">.</span><span class="n">begin</span><span class="p">(</span><span class="n">SSID</span><span class="p">,</span><span class="w"> </span><span class="n">PASSWORD</span><span class="p">);</span>
+<span class="w">  </span><span class="kt">unsigned</span><span class="w"> </span><span class="kt">long</span><span class="w"> </span><span class="n">inizio</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">millis</span><span class="p">();</span>
+<span class="w">  </span><span class="k">while</span><span class="w"> </span><span class="p">(</span><span class="n">WiFi</span><span class="p">.</span><span class="n">status</span><span class="p">()</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="n">WL_CONNECTED</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">millis</span><span class="p">()</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">inizio</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">10000</span><span class="p">)</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="nb">false</span><span class="p">;</span><span class="w">    </span><span class="c1">// dopo 10 secondi rinuncia</span>
+<span class="w">    </span><span class="n">delay</span><span class="p">(</span><span class="mi">100</span><span class="p">);</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="w">  </span><span class="k">return</span><span class="w"> </span><span class="nb">true</span><span class="p">;</span>
+<span class="p">}</span>
+
+<span class="kt">void</span><span class="w"> </span><span class="nf">setup</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="n">Serial</span><span class="p">.</span><span class="n">begin</span><span class="p">(</span><span class="mi">115200</span><span class="p">);</span>
+<span class="w">  </span><span class="n">numeroMisura</span><span class="o">++</span><span class="p">;</span>
+
+<span class="w">  </span><span class="c1">// 1. Le misure, con la radio ancora spenta</span>
+<span class="w">  </span><span class="n">Wire</span><span class="p">.</span><span class="n">begin</span><span class="p">();</span>
+<span class="w">  </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="n">bme</span><span class="p">.</span><span class="n">begin</span><span class="p">(</span><span class="mh">0x76</span><span class="p">))</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">Serial</span><span class="p">.</span><span class="n">println</span><span class="p">(</span><span class="s">"BME280 non trovato"</span><span class="p">);</span>
+<span class="w">    </span><span class="n">dormi</span><span class="p">();</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="w">  </span><span class="n">bme</span><span class="p">.</span><span class="n">setSampling</span><span class="p">(</span><span class="n">Adafruit_BME280</span><span class="o">::</span><span class="n">MODE_FORCED</span><span class="p">);</span><span class="w">    </span><span class="c1">// una misura sola, poi il sensore dorme</span>
+<span class="w">  </span><span class="n">bme</span><span class="p">.</span><span class="n">takeForcedMeasurement</span><span class="p">();</span>
+
+<span class="w">  </span><span class="kt">float</span><span class="w"> </span><span class="n">temperatura</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">bme</span><span class="p">.</span><span class="n">readTemperature</span><span class="p">();</span>
+<span class="w">  </span><span class="kt">float</span><span class="w"> </span><span class="n">umidita</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">bme</span><span class="p">.</span><span class="n">readHumidity</span><span class="p">();</span>
+<span class="w">  </span><span class="kt">float</span><span class="w"> </span><span class="n">pressione</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">bme</span><span class="p">.</span><span class="n">readPressure</span><span class="p">()</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mf">100.0</span><span class="p">;</span>
+<span class="w">  </span><span class="kt">float</span><span class="w"> </span><span class="n">batteria</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">analogReadMilliVolts</span><span class="p">(</span><span class="n">PIN_BATTERIA</span><span class="p">)</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mf">1000.0</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mf">2.0</span><span class="p">;</span>
+
+<span class="w">  </span><span class="c1">// 2. Il messaggio</span>
+<span class="w">  </span><span class="n">String</span><span class="w"> </span><span class="n">corpo</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"{"</span><span class="p">;</span>
+<span class="w">  </span><span class="n">corpo</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="s">"</span><span class="se">\"</span><span class="s">n</span><span class="se">\"</span><span class="s">:"</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">String</span><span class="p">(</span><span class="n">numeroMisura</span><span class="p">);</span>
+<span class="w">  </span><span class="n">corpo</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="s">",</span><span class="se">\"</span><span class="s">temperatura</span><span class="se">\"</span><span class="s">:"</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">String</span><span class="p">(</span><span class="n">temperatura</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">);</span>
+<span class="w">  </span><span class="n">corpo</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="s">",</span><span class="se">\"</span><span class="s">umidita</span><span class="se">\"</span><span class="s">:"</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">String</span><span class="p">(</span><span class="n">umidita</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">);</span>
+<span class="w">  </span><span class="n">corpo</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="s">",</span><span class="se">\"</span><span class="s">pressione</span><span class="se">\"</span><span class="s">:"</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">String</span><span class="p">(</span><span class="n">pressione</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">);</span>
+<span class="w">  </span><span class="n">corpo</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="s">",</span><span class="se">\"</span><span class="s">batteria</span><span class="se">\"</span><span class="s">:"</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">String</span><span class="p">(</span><span class="n">batteria</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">);</span>
+<span class="w">  </span><span class="n">corpo</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="s">"}"</span><span class="p">;</span>
+<span class="w">  </span><span class="n">Serial</span><span class="p">.</span><span class="n">println</span><span class="p">(</span><span class="n">corpo</span><span class="p">);</span>
+
+<span class="w">  </span><span class="c1">// 3. L'invio</span>
+<span class="w">  </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">connetti</span><span class="p">())</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">HTTPClient</span><span class="w"> </span><span class="n">http</span><span class="p">;</span>
+<span class="w">    </span><span class="n">http</span><span class="p">.</span><span class="n">begin</span><span class="p">(</span><span class="n">SERVER</span><span class="p">);</span>
+<span class="w">    </span><span class="n">http</span><span class="p">.</span><span class="n">addHeader</span><span class="p">(</span><span class="s">"Content-Type"</span><span class="p">,</span><span class="w"> </span><span class="s">"application/json"</span><span class="p">);</span>
+<span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">codice</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">http</span><span class="p">.</span><span class="n">POST</span><span class="p">(</span><span class="n">corpo</span><span class="p">);</span>
+<span class="w">    </span><span class="n">Serial</span><span class="p">.</span><span class="n">print</span><span class="p">(</span><span class="s">"Risposta del server: "</span><span class="p">);</span>
+<span class="w">    </span><span class="n">Serial</span><span class="p">.</span><span class="n">println</span><span class="p">(</span><span class="n">codice</span><span class="p">);</span>
+<span class="w">    </span><span class="n">http</span><span class="p">.</span><span class="n">end</span><span class="p">();</span>
+<span class="w">  </span><span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">Serial</span><span class="p">.</span><span class="n">println</span><span class="p">(</span><span class="s">"Rete non disponibile, riprovo al prossimo giro"</span><span class="p">);</span>
+<span class="w">  </span><span class="p">}</span>
+
+<span class="w">  </span><span class="c1">// 4. A dormire</span>
+<span class="w">  </span><span class="n">dormi</span><span class="p">();</span>
+<span class="p">}</span>
+
+<span class="kt">void</span><span class="w"> </span><span class="nf">loop</span><span class="p">()</span><span class="w"> </span><span class="p">{}</span>
+</code></pre></div>
+
+<h2>Che cosa c'è dentro</h2>
+<p>Ogni scelta viene da un capitolo.</p>
+<ul>
+<li>Il sensore si legge via <a href="../../it/comunicazione/i2c.html">I2C</a>, in modalità forzata per non consumare tra una misura e l'altra.</li>
+<li>La batteria si misura con un <a href="../../it/fondamenti/partitore-di-tensione.html">partitore</a> su un pin dell'<a href="../../it/esp32/gpio-esp32.html">ADC1</a>.</li>
+<li>La radio si accende solo dopo le misure, come suggerito nel capitolo sull'<a href="../../it/alimentazione/autonomia.html">autonomia</a>.</li>
+<li>La connessione ha un tempo massimo: senza, una rete assente terrebbe sveglia la scheda fino a scaricare la batteria.</li>
+<li>Il contatore usa la memoria RTC del <a href="../../it/esp32/deep-sleep.html">deep sleep</a>.</li>
+</ul>
+<h2>Il lato server</h2>
+<p>Il programma invia un JSON a un indirizzo della rete locale.<br />
+Dall'altra parte può esserci qualunque cosa sappia ricevere una richiesta HTTP.</p>
+<ul>
+<li><strong>Home Assistant</strong>, con un webhook o meglio via MQTT.</li>
+<li><strong>Node-RED</strong>, che riceve i dati e li salva o li mostra con pochi blocchi.</li>
+<li>Un piccolo programma in Python su un Raspberry Pi, che li scrive in un file CSV.</li>
+<li>Un servizio in rete come ThingSpeak.</li>
+</ul>
+<h2>Costruirlo per l'esterno</h2>
+<ul>
+<li><strong>Il sensore deve stare all'aria ma all'ombra.</strong> Uno schermo a lamelle bianco, stampabile in 3D, lo protegge da sole e pioggia lasciando circolare l'aria.</li>
+<li><strong>Lontano dall'ESP32</strong>, con dieci o venti centimetri di cavo: il calore della scheda falserebbe la misura.</li>
+<li><strong>La scatola dell'elettronica deve essere stagna</strong>, con i cavi che entrano dal basso.</li>
+<li><strong>Il freddo riduce la capacità</strong> della batteria: d'inverno l'autonomia cala.</li>
+</ul>
+<h2>Migliorarlo</h2>
+<p>Sono tutti esercizi che puoi fare con quello che sai.</p>
+<ol class="ex"><li>Aggiungi un controllo che, sotto i 3,3 V di batteria, manda la scheda a dormire per un'ora invece che per dieci minuti.<details class="solution"><summary>Mostra la soluzione</summary><p>Dopo la lettura della batteria: <code>if (batteria &lt; 3.3) { esp_sleep_enable_timer_wakeup(3600ULL * 1000000ULL); esp_deep_sleep_start(); }</code>. Protegge la cella da una scarica troppo profonda.</p></details></li><li>Come ridurresti il tempo di connessione al Wi-Fi?<details class="solution"><summary>Mostra la soluzione</summary><p>Con un indirizzo IP statico, impostato con <code>WiFi.config()</code> prima di <code>WiFi.begin()</code>, per saltare la negoziazione DHCP. Si può anche salvare in memoria RTC il canale e l'indirizzo del router e passarli a <code>WiFi.begin()</code>.</p></details></li><li>Come faresti a trasmettere una volta all'ora mantenendo una misura ogni dieci minuti?<details class="solution"><summary>Mostra la soluzione</summary><p>Salvando le misure in un array dichiarato <code>RTC_DATA_ATTR</code> e accendendo il Wi-Fi solo quando <code>numeroMisura % 6 == 0</code>, per inviare le sei misure insieme. Il Wi-Fi è la voce che consuma di più: così l'autonomia aumenta di molto.</p></details></li><li>Che cosa aggiungeresti per rendere la stazione indipendente dalla presa?<details class="solution"><summary>Mostra la soluzione</summary><p>Un piccolo pannello solare da 1-2 W collegato all'ingresso del modulo di carica. Il consumo giornaliero è di circa 0,06 Wh, molto meno di quanto il pannello produce anche in inverno.</p></details></li></ol>
+
+<h2>E adesso</h2>
+<p>Hai le basi per leggere uno schema, scegliere i componenti, scrivere il programma e trovare gli errori.<br />
+Il resto si impara costruendo.</p>
+<p>Scegli qualcosa che ti serve davvero, anche piccolo.<br />
+Un progetto che usi è il modo migliore per continuare.</p></article><nav class="pager"><a class="prev" href="../../it/in-pratica/debug.html"><small>Precedente</small>Debug</a></nav></div>
+<footer class="site-footer"><p>© 2026 Gabriele Vierti. Tutti i diritti riservati.</p><a href="https://github.com/gabrielevierti"><svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0a8 8 0 0 0-2.53 15.59c.4.07.55-.17.55-.38l-.01-1.49c-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.42 7.42 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48l-.01 2.2c0 .21.15.46.55.38A8 8 0 0 0 8 0z"/></svg> github.com/gabrielevierti</a></footer>
+</main>
+<aside class="toc" hidden><h4>In questa pagina</h4><ul></ul></aside>
+</div>
+
+<script>window.LE={"single": false, "root": "../../", "total": 73, "T": {"en": {"menu": "Open the chapter list", "search": "Search", "theme": "Switch between light and dark", "copy": "Copy", "copied": "Copied", "none": "No results for", "progress": "{n} of {total} chapters read.", "chapters": "Chapters", "desc": "Learn electronics from scratch: from Ohm's law to robots with Arduino and ESP32, with theory, practice and interactive demos."}, "it": {"menu": "Apri l'elenco dei capitoli", "search": "Cerca", "theme": "Passa dal tema chiaro a quello scuro", "copy": "Copia", "copied": "Copiato", "none": "Nessun risultato per", "progress": "{n} capitoli letti su {total}.", "chapters": "Capitoli", "desc": "Impara l'elettronica da zero: dalla legge di Ohm ai robot con Arduino ed ESP32, con teoria, pratica e demo interattive."}}};</script><script src="../../assets/search-index.it.js"></script><script src="../../assets/parts.js"></script><script src="../../assets/catalog.js"></script><script src="../../assets/demos.js"></script><script src="../../assets/scene3d.js"></script><script src="../../assets/demos3d.js"></script><script src="../../assets/site.js"></script>
+</body>
+</html>

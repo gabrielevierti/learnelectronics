@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Regolatori di tensione · learnelectronics</title>
+<meta name="description" content="Impara l&#x27;elettronica da zero: dalla legge di Ohm ai robot con Arduino ed ESP32, con teoria, pratica e demo interattive.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg viewBox='0 0 32 32' aria-hidden='true'%3E%3Crect width='32' height='32' rx='7' fill='%23fe8b3c'/%3E%3Cpath d='M4 16h5l2-6 4 12 4-12 2 6h7' fill='none' stroke='%23202a34' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<script>(function(){var t;try{t=localStorage.getItem("theme")}catch(e){}document.documentElement.dataset.theme=t||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");})();</script>
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body class="">
+<a class="skip" href="#view">Vai al contenuto</a>
+<header class="topbar">
+<button class="icon-btn" id="menu-toggle" type="button" data-aria="menu"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 4h14M2 9h14M2 14h14"/></svg></button>
+<a class="brand" href="../../it/index.html"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#fe8b3c"/><path d="M4 16h5l2-6 4 12 4-12 2 6h7" fill="none" stroke="#202a34" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>learn<b>electronics</b></span></a>
+<div class="search" role="search"><input id="search-input" type="search" autocomplete="off" data-aria="search"><div class="search-results" id="search-results" hidden></div></div>
+<button class="icon-btn" id="search-toggle" type="button" data-aria="search"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="8" cy="8" r="5"/><path d="M12 12l4 4"/></svg></button>
+<div class="site-lang"><a href="../../power/voltage-regulators.html">EN</a><a href="../../it/alimentazione/regolatori-di-tensione.html" aria-current="true">IT</a></div>
+<button class="icon-btn" id="theme-toggle" type="button" data-aria="theme"><svg width="18" height="18" viewBox="0 0 18 18" fill="currentColor"><path d="M9 1a8 8 0 1 0 0 16V1z"/><circle cx="9" cy="9" r="7.2" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
+<a class="icon-btn" href="https://github.com/gabrielevierti" aria-label="GitHub"><svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0a8 8 0 0 0-2.53 15.59c.4.07.55-.17.55-.38l-.01-1.49c-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.42 7.42 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48l-.01 2.2c0 .21.15.46.55.38A8 8 0 0 0 8 0z"/></svg></a>
+</header>
+<div class="layout">
+<nav class="sidebar" data-aria="chapters"><div class="nav-section"><h4>Per iniziare</h4><ul><li><a data-slug="introduzione" href="../../it/per-iniziare/introduzione.html">Introduzione</a></li><li><a data-slug="attrezzatura" href="../../it/per-iniziare/attrezzatura.html">Attrezzatura</a></li><li><a data-slug="sicurezza" href="../../it/per-iniziare/sicurezza.html">Sicurezza</a></li></ul></div><div class="nav-section"><h4>Fondamenti</h4><ul><li><a data-slug="tensione-corrente-resistenza" href="../../it/fondamenti/tensione-corrente-resistenza.html">Tensione, corrente, resistenza</a></li><li><a data-slug="legge-di-ohm" href="../../it/fondamenti/legge-di-ohm.html">Legge di Ohm</a></li><li><a data-slug="potenza-ed-energia" href="../../it/fondamenti/potenza-ed-energia.html">Potenza ed energia</a></li><li><a data-slug="serie-e-parallelo" href="../../it/fondamenti/serie-e-parallelo.html">Serie e parallelo</a></li><li><a data-slug="leggi-di-kirchhoff" href="../../it/fondamenti/leggi-di-kirchhoff.html">Leggi di Kirchhoff</a></li><li><a data-slug="partitore-di-tensione" href="../../it/fondamenti/partitore-di-tensione.html">Partitore di tensione</a></li><li><a data-slug="continua-e-alternata" href="../../it/fondamenti/continua-e-alternata.html">Continua e alternata</a></li></ul></div><div class="nav-section"><h4>Componenti passivi</h4><ul><li><a data-slug="resistenze" href="../../it/componenti-passivi/resistenze.html">Resistenze</a></li><li><a data-slug="condensatori" href="../../it/componenti-passivi/condensatori.html">Condensatori</a></li><li><a data-slug="induttori" href="../../it/componenti-passivi/induttori.html">Induttori</a></li><li><a data-slug="circuiti-rc-e-filtri" href="../../it/componenti-passivi/circuiti-rc-e-filtri.html">Circuiti RC e filtri</a></li></ul></div><div class="nav-section"><h4>Semiconduttori</h4><ul><li><a data-slug="diodi" href="../../it/semiconduttori/diodi.html">Diodi</a></li><li><a data-slug="led" href="../../it/semiconduttori/led.html">LED</a></li><li><a data-slug="transistor-bjt" href="../../it/semiconduttori/transistor-bjt.html">Transistor BJT</a></li><li><a data-slug="mosfet" href="../../it/semiconduttori/mosfet.html">MOSFET</a></li><li><a data-slug="amplificatori-operazionali" href="../../it/semiconduttori/amplificatori-operazionali.html">Amplificatori operazionali</a></li><li><a data-slug="timer-555" href="../../it/semiconduttori/timer-555.html">Timer 555</a></li></ul></div><div class="nav-section"><h4>In laboratorio</h4><ul><li><a data-slug="breadboard" href="../../it/in-laboratorio/breadboard.html">Breadboard</a></li><li><a data-slug="multimetro" href="../../it/in-laboratorio/multimetro.html">Multimetro</a></li><li><a data-slug="saldatura" href="../../it/in-laboratorio/saldatura.html">Saldatura</a></li><li><a data-slug="schemi-e-datasheet" href="../../it/in-laboratorio/schemi-e-datasheet.html">Schemi e datasheet</a></li><li><a data-slug="oscilloscopio" href="../../it/in-laboratorio/oscilloscopio.html">Oscilloscopio</a></li></ul></div><div class="nav-section"><h4>Elettronica digitale</h4><ul><li><a data-slug="binario-ed-esadecimale" href="../../it/elettronica-digitale/binario-ed-esadecimale.html">Binario ed esadecimale</a></li><li><a data-slug="livelli-logici-e-porte" href="../../it/elettronica-digitale/livelli-logici-e-porte.html">Livelli logici e porte</a></li><li><a data-slug="pull-up-e-pull-down" href="../../it/elettronica-digitale/pull-up-e-pull-down.html">Pull-up e pull-down</a></li><li><a data-slug="adc-e-dac" href="../../it/elettronica-digitale/adc-e-dac.html">ADC e DAC</a></li><li><a data-slug="pwm" href="../../it/elettronica-digitale/pwm.html">PWM</a></li></ul></div><div class="nav-section"><h4>Arduino</h4><ul><li><a data-slug="microcontrollori" href="../../it/arduino/microcontrollori.html">Microcontrollori</a></li><li><a data-slug="primo-sketch" href="../../it/arduino/primo-sketch.html">Il primo sketch</a></li><li><a data-slug="ingressi-e-uscite-digitali" href="../../it/arduino/ingressi-e-uscite-digitali.html">Ingressi e uscite digitali</a></li><li><a data-slug="ingressi-analogici" href="../../it/arduino/ingressi-analogici.html">Ingressi analogici</a></li><li><a data-slug="seriale" href="../../it/arduino/seriale.html">Comunicazione seriale</a></li><li><a data-slug="millis" href="../../it/arduino/millis.html">Fare più cose con millis</a></li><li><a data-slug="interrupt" href="../../it/arduino/interrupt.html">Interrupt</a></li></ul></div><div class="nav-section"><h4>ESP32</h4><ul><li><a data-slug="conoscere-esp32" href="../../it/esp32/conoscere-esp32.html">Conoscere l&#x27;ESP32</a></li><li><a data-slug="gpio-esp32" href="../../it/esp32/gpio-esp32.html">GPIO e periferiche</a></li><li><a data-slug="wifi" href="../../it/esp32/wifi.html">Wi-Fi</a></li><li><a data-slug="bluetooth-le" href="../../it/esp32/bluetooth-le.html">Bluetooth LE</a></li><li><a data-slug="deep-sleep" href="../../it/esp32/deep-sleep.html">Deep sleep</a></li></ul></div><div class="nav-section"><h4>Comunicazione</h4><ul><li><a data-slug="uart" href="../../it/comunicazione/uart.html">UART</a></li><li><a data-slug="i2c" href="../../it/comunicazione/i2c.html">I2C</a></li><li><a data-slug="spi" href="../../it/comunicazione/spi.html">SPI</a></li></ul></div><div class="nav-section"><h4>Sensori</h4><ul><li><a data-slug="come-funziona-un-sensore" href="../../it/sensori/come-funziona-un-sensore.html">Come funziona un sensore</a></li><li><a data-slug="temperatura-e-umidita" href="../../it/sensori/temperatura-e-umidita.html">Temperatura e umidità</a></li><li><a data-slug="luce" href="../../it/sensori/luce.html">Luce</a></li><li><a data-slug="distanza" href="../../it/sensori/distanza.html">Distanza</a></li><li><a data-slug="movimento" href="../../it/sensori/movimento.html">Movimento</a></li></ul></div><div class="nav-section"><h4>Attuatori</h4><ul><li><a data-slug="rele-e-carichi" href="../../it/attuatori/rele-e-carichi.html">Relè e carichi</a></li><li><a data-slug="motori-dc" href="../../it/attuatori/motori-dc.html">Motori DC</a></li><li><a data-slug="servo-e-stepper" href="../../it/attuatori/servo-e-stepper.html">Servo e stepper</a></li><li><a data-slug="display" href="../../it/attuatori/display.html">Display</a></li><li><a data-slug="led-indirizzabili" href="../../it/attuatori/led-indirizzabili.html">LED indirizzabili</a></li></ul></div><div class="nav-section"><h4>Schermi e interfacce</h4><ul><li><a data-slug="disegnare-sullo-schermo" href="../../it/schermi/disegnare-sullo-schermo.html">Disegnare sullo schermo</a></li><li><a data-slug="touch-e-menu" href="../../it/schermi/touch-e-menu.html">Touch e menu</a></li><li><a data-slug="immagini-e-animazioni" href="../../it/schermi/immagini-e-animazioni.html">Immagini e animazioni</a></li></ul></div><div class="nav-section"><h4>Suono, memoria e radio</h4><ul><li><a data-slug="suono" href="../../it/suono-memoria-radio/suono.html">Suono</a></li><li><a data-slug="salvare-i-dati" href="../../it/suono-memoria-radio/salvare-i-dati.html">Salvare i dati</a></li><li><a data-slug="radio" href="../../it/suono-memoria-radio/radio.html">Radio</a></li></ul></div><div class="nav-section"><h4>Robotica</h4><ul><li><a data-slug="anatomia-di-un-robot" href="../../it/robotica/anatomia-di-un-robot.html">Anatomia di un robot</a></li><li><a data-slug="guida-differenziale" href="../../it/robotica/guida-differenziale.html">Guida differenziale</a></li><li><a data-slug="controllo-pid" href="../../it/robotica/controllo-pid.html">Controllo PID</a></li><li><a data-slug="odometria" href="../../it/robotica/odometria.html">Encoder e odometria</a></li><li><a data-slug="comportamenti-robot" href="../../it/robotica/comportamenti-robot.html">Comportamenti</a></li><li><a data-slug="bracci-robotici" href="../../it/robotica/bracci-robotici.html">Bracci robotici</a></li></ul></div><div class="nav-section"><h4>Alimentazione</h4><ul><li><a data-slug="batterie" href="../../it/alimentazione/batterie.html">Batterie</a></li><li><a data-slug="regolatori-di-tensione" href="../../it/alimentazione/regolatori-di-tensione.html">Regolatori di tensione</a></li><li><a data-slug="autonomia" href="../../it/alimentazione/autonomia.html">Autonomia</a></li></ul></div><div class="nav-section"><h4>In pratica</h4><ul><li><a data-slug="dal-prototipo-al-pcb" href="../../it/in-pratica/dal-prototipo-al-pcb.html">Dal prototipo al PCB</a></li><li><a data-slug="debug" href="../../it/in-pratica/debug.html">Debug</a></li><li><a data-slug="stazione-meteo" href="../../it/in-pratica/stazione-meteo.html">Progetto: stazione meteo</a></li></ul></div><div class="nav-section"><h4>Risorse</h4><ul><li><a data-slug="componenti" href="../../it/componenti.html">Componenti</a></li></ul></div></nav>
+<main class="content"><div id="view"><article data-slug="regolatori-di-tensione"><p class="crumb">Alimentazione</p><h1>Regolatori di tensione</h1><p>Una batteria cambia tensione mentre si scarica, un alimentatore non è mai preciso.<br />
+I circuiti vogliono invece una tensione fissa e pulita.<br />
+Il regolatore è il componente che gliela fornisce.</p>
+<h2>Due famiglie</h2>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Lineare</th>
+<th>Switching</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Come lavora</td>
+<td>Dissipa in calore la tensione in eccesso</td>
+<td>Commuta velocemente e accumula energia in un induttore</td>
+</tr>
+<tr>
+<td>Rendimento</td>
+<td>Basso, se la differenza di tensione è grande</td>
+<td>85 – 95%</td>
+</tr>
+<tr>
+<td>Disturbi</td>
+<td>Uscita molto pulita</td>
+<td>Ripple ad alta frequenza</td>
+</tr>
+<tr>
+<td>Componenti</td>
+<td>Due condensatori</td>
+<td>Induttore, diodo, condensatori</td>
+</tr>
+<tr>
+<td>Può alzare la tensione</td>
+<td>No</td>
+<td>Sì</td>
+</tr>
+</tbody>
+</table>
+<h2>Il regolatore lineare</h2>
+<p>Si comporta come una resistenza variabile che si regola da sola per mantenere fissa l'uscita.<br />
+La tensione in eccesso diventa calore.</p>
+<div class="codehilite"><pre><span></span><code>P dissipata = (Vin − Vout) × I
+</code></pre></div>
+
+<p>Il rendimento è semplicemente il rapporto tra le due tensioni.</p>
+<div class="codehilite"><pre><span></span><code>η = Vout / Vin
+</code></pre></div>
+
+<p>Da 12 V a 5 V il rendimento è del 42%: più di metà dell'energia si perde.</p>
+<div class="lm-demo" data-demo="regulator"></div>
+
+<h2>Il dropout</h2>
+<p>Un regolatore lineare ha bisogno che l'ingresso sia più alto dell'uscita di una certa quantità, la <strong>tensione di dropout</strong>.</p>
+<table>
+<thead>
+<tr>
+<th>Regolatore</th>
+<th>Uscita</th>
+<th>Dropout</th>
+<th>Corrente</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>7805</td>
+<td>5 V</td>
+<td>2 V</td>
+<td>1 A</td>
+</tr>
+<tr>
+<td>AMS1117-3.3</td>
+<td>3,3 V</td>
+<td>1,1 V</td>
+<td>1 A</td>
+</tr>
+<tr>
+<td>MCP1700-3302</td>
+<td>3,3 V</td>
+<td>0,18 V</td>
+<td>250 mA</td>
+</tr>
+<tr>
+<td>HT7333</td>
+<td>3,3 V</td>
+<td>0,09 V</td>
+<td>250 mA</td>
+</tr>
+<tr>
+<td>AP2112K-3.3</td>
+<td>3,3 V</td>
+<td>0,25 V</td>
+<td>600 mA</td>
+</tr>
+</tbody>
+</table>
+<p>I regolatori con dropout basso si chiamano <strong>LDO</strong>, <em>Low Dropout</em>.</p>
+<p>Il 7805 vuole almeno 7 V in ingresso.<br />
+Un AMS1117-3.3 vuole almeno 4,4 V: con una cella al litio, che scende sotto i 4 V quasi subito, smette presto di regolare.</p>
+<h2>I condensatori</h2>
+<p>Ogni regolatore vuole un condensatore in ingresso e uno in uscita, vicini ai suoi piedini.<br />
+I valori sono nel datasheet, e non sono un consiglio: senza, molti regolatori oscillano.</p>
+<h2>Il calore</h2>
+<p>Un regolatore in contenitore TO-220 senza dissipatore smaltisce circa 1-1,5 W.<br />
+I contenitori piccoli a montaggio superficiale molto meno.</p>
+<p>Quando si surriscalda, il regolatore entra in protezione termica e spegne l'uscita.<br />
+Il circuito si resetta, il regolatore si raffredda, e il ciclo ricomincia.</p>
+<h2>Il convertitore buck</h2>
+<p>Un <strong>buck</strong>, o step-down, abbassa la tensione.</p>
+<p>Un interruttore elettronico collega e scollega l'ingresso centinaia di migliaia di volte al secondo.<br />
+Un induttore e un condensatore livellano il risultato.<br />
+Regolando il duty cycle si regola la tensione di uscita.</p>
+<p>Poiché l'interruttore è sempre tutto acceso o tutto spento, quasi niente va perso in calore.<br />
+La potenza si conserva, quindi abbassando la tensione <strong>aumenta la corrente disponibile</strong>.</p>
+<div class="codehilite"><pre><span></span><code>I ingresso ≈ I uscita × Vout / (Vin × η)
+</code></pre></div>
+
+<p>Per avere 5 V e 1 A partendo da 12 V bastano circa 0,46 A in ingresso.</p>
+<p>Moduli comuni: <strong>MP1584</strong> e <strong>LM2596</strong>, regolabili con un trimmer.</p>
+<h2>Il convertitore boost</h2>
+<p>Un <strong>boost</strong>, o step-up, alza la tensione.<br />
+Porta i 3,7 V di una cella al litio ai 5 V di una porta USB.</p>
+<p>In questo caso è la corrente in ingresso ad aumentare: per 5 V e 1 A in uscita, la cella deve fornire circa 1,6 A.</p>
+<p>Modulo comune: <strong>MT3608</strong>.</p>
+<h2>Il buck-boost</h2>
+<p>Una cella al litio va da 4,2 a 3,0 V: prima sopra e poi sotto i 3,3 V.<br />
+Un <strong>buck-boost</strong> mantiene 3,3 V in tutto l'intervallo, e sfrutta fino in fondo la batteria.</p>
+<h2>Quale usare</h2>
+<table>
+<thead>
+<tr>
+<th>Situazione</th>
+<th>Scelta</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Da 5 V a 3,3 V, poca corrente</td>
+<td>LDO</td>
+</tr>
+<tr>
+<td>Da 12 V o più a 5 V o 3,3 V</td>
+<td>Buck</td>
+</tr>
+<tr>
+<td>Da una cella al litio a 3,3 V, basso consumo</td>
+<td>LDO con dropout basso e corrente di riposo minima</td>
+</tr>
+<tr>
+<td>Da una cella al litio a 5 V</td>
+<td>Boost</td>
+</tr>
+<tr>
+<td>Circuiti analogici sensibili</td>
+<td>Buck seguito da un LDO</td>
+</tr>
+</tbody>
+</table>
+<h2>La corrente di riposo</h2>
+<p>Anche con il carico spento, un regolatore consuma qualcosa.<br />
+È la <strong>corrente di riposo</strong>.</p>
+<table>
+<thead>
+<tr>
+<th>Regolatore</th>
+<th>Corrente di riposo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>AMS1117</td>
+<td>circa 5 mA</td>
+</tr>
+<tr>
+<td>AP2112K</td>
+<td>55 µA</td>
+</tr>
+<tr>
+<td>MCP1700</td>
+<td>1,6 µA</td>
+</tr>
+<tr>
+<td>HT7333</td>
+<td>4 µA</td>
+</tr>
+</tbody>
+</table>
+<p>In un progetto a batteria in deep sleep, i 5 mA di un AMS1117 sono cinquecento volte il consumo dell'ESP32 addormentato.<br />
+È il motivo per cui le DevKit comuni durano poco a batteria.</p>
+<h2>Le protezioni</h2>
+<p>Un buon ingresso di alimentazione ha tre difese.</p>
+<ul>
+<li><strong>Contro l'inversione di polarità</strong>: un diodo Schottky in serie, o meglio un MOSFET a canale P, che non spreca tensione.</li>
+<li><strong>Contro le sovracorrenti</strong>: un fusibile, anche di tipo ripristinabile.</li>
+<li><strong>Contro i picchi di tensione</strong>: un diodo TVS, che li taglia.</li>
+</ul>
+<h2>Esercizi</h2>
+<ol class="ex"><li>Un 7805 alimentato a 12 V fornisce 500 mA. Quanta potenza dissipa?<details class="solution"><summary>Mostra la soluzione</summary><p>(12 − 5) × 0,5 = 3,5 W. Serve un buon dissipatore, o meglio un convertitore buck.</p></details></li><li>Un buck con rendimento del 90% fornisce 3,3 V e 1 A da 12 V. Quanta corrente assorbe?<details class="solution"><summary>Mostra la soluzione</summary><p>La potenza in uscita è 3,3 W, quella in ingresso 3,3 / 0,9 ≈ 3,67 W. La corrente è 3,67 / 12 ≈ 0,31 A.</p></details></li><li>Perché un AMS1117-3.3 non è adatto ad alimentare un ESP32 da una cella al litio?<details class="solution"><summary>Mostra la soluzione</summary><p>Ha un dropout di circa 1,1 V: gli servono 4,4 V in ingresso, più di quanto la cella possa dare. In più consuma circa 5 mA anche a riposo.</p></details></li></ol></article><nav class="pager"><a class="prev" href="../../it/alimentazione/batterie.html"><small>Precedente</small>Batterie</a><a class="next" href="../../it/alimentazione/autonomia.html"><small>Successivo</small>Autonomia</a></nav></div>
+<footer class="site-footer"><p>© 2026 Gabriele Vierti. Tutti i diritti riservati.</p><a href="https://github.com/gabrielevierti"><svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0a8 8 0 0 0-2.53 15.59c.4.07.55-.17.55-.38l-.01-1.49c-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.42 7.42 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48l-.01 2.2c0 .21.15.46.55.38A8 8 0 0 0 8 0z"/></svg> github.com/gabrielevierti</a></footer>
+</main>
+<aside class="toc" hidden><h4>In questa pagina</h4><ul></ul></aside>
+</div>
+
+<script>window.LE={"single": false, "root": "../../", "total": 73, "T": {"en": {"menu": "Open the chapter list", "search": "Search", "theme": "Switch between light and dark", "copy": "Copy", "copied": "Copied", "none": "No results for", "progress": "{n} of {total} chapters read.", "chapters": "Chapters", "desc": "Learn electronics from scratch: from Ohm's law to robots with Arduino and ESP32, with theory, practice and interactive demos."}, "it": {"menu": "Apri l'elenco dei capitoli", "search": "Cerca", "theme": "Passa dal tema chiaro a quello scuro", "copy": "Copia", "copied": "Copiato", "none": "Nessun risultato per", "progress": "{n} capitoli letti su {total}.", "chapters": "Capitoli", "desc": "Impara l'elettronica da zero: dalla legge di Ohm ai robot con Arduino ed ESP32, con teoria, pratica e demo interattive."}}};</script><script src="../../assets/search-index.it.js"></script><script src="../../assets/parts.js"></script><script src="../../assets/catalog.js"></script><script src="../../assets/demos.js"></script><script src="../../assets/scene3d.js"></script><script src="../../assets/demos3d.js"></script><script src="../../assets/site.js"></script>
+</body>
+</html>

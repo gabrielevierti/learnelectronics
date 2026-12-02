@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Temperatura e umidità · learnelectronics</title>
+<meta name="description" content="Impara l&#x27;elettronica da zero: dalla legge di Ohm ai robot con Arduino ed ESP32, con teoria, pratica e demo interattive.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg viewBox='0 0 32 32' aria-hidden='true'%3E%3Crect width='32' height='32' rx='7' fill='%23fe8b3c'/%3E%3Cpath d='M4 16h5l2-6 4 12 4-12 2 6h7' fill='none' stroke='%23202a34' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<script>(function(){var t;try{t=localStorage.getItem("theme")}catch(e){}document.documentElement.dataset.theme=t||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");})();</script>
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body class="">
+<a class="skip" href="#view">Vai al contenuto</a>
+<header class="topbar">
+<button class="icon-btn" id="menu-toggle" type="button" data-aria="menu"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 4h14M2 9h14M2 14h14"/></svg></button>
+<a class="brand" href="../../it/index.html"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#fe8b3c"/><path d="M4 16h5l2-6 4 12 4-12 2 6h7" fill="none" stroke="#202a34" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>learn<b>electronics</b></span></a>
+<div class="search" role="search"><input id="search-input" type="search" autocomplete="off" data-aria="search"><div class="search-results" id="search-results" hidden></div></div>
+<button class="icon-btn" id="search-toggle" type="button" data-aria="search"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="8" cy="8" r="5"/><path d="M12 12l4 4"/></svg></button>
+<div class="site-lang"><a href="../../sensors/temperature-and-humidity.html">EN</a><a href="../../it/sensori/temperatura-e-umidita.html" aria-current="true">IT</a></div>
+<button class="icon-btn" id="theme-toggle" type="button" data-aria="theme"><svg width="18" height="18" viewBox="0 0 18 18" fill="currentColor"><path d="M9 1a8 8 0 1 0 0 16V1z"/><circle cx="9" cy="9" r="7.2" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
+<a class="icon-btn" href="https://github.com/gabrielevierti" aria-label="GitHub"><svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0a8 8 0 0 0-2.53 15.59c.4.07.55-.17.55-.38l-.01-1.49c-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.42 7.42 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48l-.01 2.2c0 .21.15.46.55.38A8 8 0 0 0 8 0z"/></svg></a>
+</header>
+<div class="layout">
+<nav class="sidebar" data-aria="chapters"><div class="nav-section"><h4>Per iniziare</h4><ul><li><a data-slug="introduzione" href="../../it/per-iniziare/introduzione.html">Introduzione</a></li><li><a data-slug="attrezzatura" href="../../it/per-iniziare/attrezzatura.html">Attrezzatura</a></li><li><a data-slug="sicurezza" href="../../it/per-iniziare/sicurezza.html">Sicurezza</a></li></ul></div><div class="nav-section"><h4>Fondamenti</h4><ul><li><a data-slug="tensione-corrente-resistenza" href="../../it/fondamenti/tensione-corrente-resistenza.html">Tensione, corrente, resistenza</a></li><li><a data-slug="legge-di-ohm" href="../../it/fondamenti/legge-di-ohm.html">Legge di Ohm</a></li><li><a data-slug="potenza-ed-energia" href="../../it/fondamenti/potenza-ed-energia.html">Potenza ed energia</a></li><li><a data-slug="serie-e-parallelo" href="../../it/fondamenti/serie-e-parallelo.html">Serie e parallelo</a></li><li><a data-slug="leggi-di-kirchhoff" href="../../it/fondamenti/leggi-di-kirchhoff.html">Leggi di Kirchhoff</a></li><li><a data-slug="partitore-di-tensione" href="../../it/fondamenti/partitore-di-tensione.html">Partitore di tensione</a></li><li><a data-slug="continua-e-alternata" href="../../it/fondamenti/continua-e-alternata.html">Continua e alternata</a></li></ul></div><div class="nav-section"><h4>Componenti passivi</h4><ul><li><a data-slug="resistenze" href="../../it/componenti-passivi/resistenze.html">Resistenze</a></li><li><a data-slug="condensatori" href="../../it/componenti-passivi/condensatori.html">Condensatori</a></li><li><a data-slug="induttori" href="../../it/componenti-passivi/induttori.html">Induttori</a></li><li><a data-slug="circuiti-rc-e-filtri" href="../../it/componenti-passivi/circuiti-rc-e-filtri.html">Circuiti RC e filtri</a></li></ul></div><div class="nav-section"><h4>Semiconduttori</h4><ul><li><a data-slug="diodi" href="../../it/semiconduttori/diodi.html">Diodi</a></li><li><a data-slug="led" href="../../it/semiconduttori/led.html">LED</a></li><li><a data-slug="transistor-bjt" href="../../it/semiconduttori/transistor-bjt.html">Transistor BJT</a></li><li><a data-slug="mosfet" href="../../it/semiconduttori/mosfet.html">MOSFET</a></li><li><a data-slug="amplificatori-operazionali" href="../../it/semiconduttori/amplificatori-operazionali.html">Amplificatori operazionali</a></li><li><a data-slug="timer-555" href="../../it/semiconduttori/timer-555.html">Timer 555</a></li></ul></div><div class="nav-section"><h4>In laboratorio</h4><ul><li><a data-slug="breadboard" href="../../it/in-laboratorio/breadboard.html">Breadboard</a></li><li><a data-slug="multimetro" href="../../it/in-laboratorio/multimetro.html">Multimetro</a></li><li><a data-slug="saldatura" href="../../it/in-laboratorio/saldatura.html">Saldatura</a></li><li><a data-slug="schemi-e-datasheet" href="../../it/in-laboratorio/schemi-e-datasheet.html">Schemi e datasheet</a></li><li><a data-slug="oscilloscopio" href="../../it/in-laboratorio/oscilloscopio.html">Oscilloscopio</a></li></ul></div><div class="nav-section"><h4>Elettronica digitale</h4><ul><li><a data-slug="binario-ed-esadecimale" href="../../it/elettronica-digitale/binario-ed-esadecimale.html">Binario ed esadecimale</a></li><li><a data-slug="livelli-logici-e-porte" href="../../it/elettronica-digitale/livelli-logici-e-porte.html">Livelli logici e porte</a></li><li><a data-slug="pull-up-e-pull-down" href="../../it/elettronica-digitale/pull-up-e-pull-down.html">Pull-up e pull-down</a></li><li><a data-slug="adc-e-dac" href="../../it/elettronica-digitale/adc-e-dac.html">ADC e DAC</a></li><li><a data-slug="pwm" href="../../it/elettronica-digitale/pwm.html">PWM</a></li></ul></div><div class="nav-section"><h4>Arduino</h4><ul><li><a data-slug="microcontrollori" href="../../it/arduino/microcontrollori.html">Microcontrollori</a></li><li><a data-slug="primo-sketch" href="../../it/arduino/primo-sketch.html">Il primo sketch</a></li><li><a data-slug="ingressi-e-uscite-digitali" href="../../it/arduino/ingressi-e-uscite-digitali.html">Ingressi e uscite digitali</a></li><li><a data-slug="ingressi-analogici" href="../../it/arduino/ingressi-analogici.html">Ingressi analogici</a></li><li><a data-slug="seriale" href="../../it/arduino/seriale.html">Comunicazione seriale</a></li><li><a data-slug="millis" href="../../it/arduino/millis.html">Fare più cose con millis</a></li><li><a data-slug="interrupt" href="../../it/arduino/interrupt.html">Interrupt</a></li></ul></div><div class="nav-section"><h4>ESP32</h4><ul><li><a data-slug="conoscere-esp32" href="../../it/esp32/conoscere-esp32.html">Conoscere l&#x27;ESP32</a></li><li><a data-slug="gpio-esp32" href="../../it/esp32/gpio-esp32.html">GPIO e periferiche</a></li><li><a data-slug="wifi" href="../../it/esp32/wifi.html">Wi-Fi</a></li><li><a data-slug="bluetooth-le" href="../../it/esp32/bluetooth-le.html">Bluetooth LE</a></li><li><a data-slug="deep-sleep" href="../../it/esp32/deep-sleep.html">Deep sleep</a></li></ul></div><div class="nav-section"><h4>Comunicazione</h4><ul><li><a data-slug="uart" href="../../it/comunicazione/uart.html">UART</a></li><li><a data-slug="i2c" href="../../it/comunicazione/i2c.html">I2C</a></li><li><a data-slug="spi" href="../../it/comunicazione/spi.html">SPI</a></li></ul></div><div class="nav-section"><h4>Sensori</h4><ul><li><a data-slug="come-funziona-un-sensore" href="../../it/sensori/come-funziona-un-sensore.html">Come funziona un sensore</a></li><li><a data-slug="temperatura-e-umidita" href="../../it/sensori/temperatura-e-umidita.html">Temperatura e umidità</a></li><li><a data-slug="luce" href="../../it/sensori/luce.html">Luce</a></li><li><a data-slug="distanza" href="../../it/sensori/distanza.html">Distanza</a></li><li><a data-slug="movimento" href="../../it/sensori/movimento.html">Movimento</a></li></ul></div><div class="nav-section"><h4>Attuatori</h4><ul><li><a data-slug="rele-e-carichi" href="../../it/attuatori/rele-e-carichi.html">Relè e carichi</a></li><li><a data-slug="motori-dc" href="../../it/attuatori/motori-dc.html">Motori DC</a></li><li><a data-slug="servo-e-stepper" href="../../it/attuatori/servo-e-stepper.html">Servo e stepper</a></li><li><a data-slug="display" href="../../it/attuatori/display.html">Display</a></li><li><a data-slug="led-indirizzabili" href="../../it/attuatori/led-indirizzabili.html">LED indirizzabili</a></li></ul></div><div class="nav-section"><h4>Schermi e interfacce</h4><ul><li><a data-slug="disegnare-sullo-schermo" href="../../it/schermi/disegnare-sullo-schermo.html">Disegnare sullo schermo</a></li><li><a data-slug="touch-e-menu" href="../../it/schermi/touch-e-menu.html">Touch e menu</a></li><li><a data-slug="immagini-e-animazioni" href="../../it/schermi/immagini-e-animazioni.html">Immagini e animazioni</a></li></ul></div><div class="nav-section"><h4>Suono, memoria e radio</h4><ul><li><a data-slug="suono" href="../../it/suono-memoria-radio/suono.html">Suono</a></li><li><a data-slug="salvare-i-dati" href="../../it/suono-memoria-radio/salvare-i-dati.html">Salvare i dati</a></li><li><a data-slug="radio" href="../../it/suono-memoria-radio/radio.html">Radio</a></li></ul></div><div class="nav-section"><h4>Robotica</h4><ul><li><a data-slug="anatomia-di-un-robot" href="../../it/robotica/anatomia-di-un-robot.html">Anatomia di un robot</a></li><li><a data-slug="guida-differenziale" href="../../it/robotica/guida-differenziale.html">Guida differenziale</a></li><li><a data-slug="controllo-pid" href="../../it/robotica/controllo-pid.html">Controllo PID</a></li><li><a data-slug="odometria" href="../../it/robotica/odometria.html">Encoder e odometria</a></li><li><a data-slug="comportamenti-robot" href="../../it/robotica/comportamenti-robot.html">Comportamenti</a></li><li><a data-slug="bracci-robotici" href="../../it/robotica/bracci-robotici.html">Bracci robotici</a></li></ul></div><div class="nav-section"><h4>Alimentazione</h4><ul><li><a data-slug="batterie" href="../../it/alimentazione/batterie.html">Batterie</a></li><li><a data-slug="regolatori-di-tensione" href="../../it/alimentazione/regolatori-di-tensione.html">Regolatori di tensione</a></li><li><a data-slug="autonomia" href="../../it/alimentazione/autonomia.html">Autonomia</a></li></ul></div><div class="nav-section"><h4>In pratica</h4><ul><li><a data-slug="dal-prototipo-al-pcb" href="../../it/in-pratica/dal-prototipo-al-pcb.html">Dal prototipo al PCB</a></li><li><a data-slug="debug" href="../../it/in-pratica/debug.html">Debug</a></li><li><a data-slug="stazione-meteo" href="../../it/in-pratica/stazione-meteo.html">Progetto: stazione meteo</a></li></ul></div><div class="nav-section"><h4>Risorse</h4><ul><li><a data-slug="componenti" href="../../it/componenti.html">Componenti</a></li></ul></div></nav>
+<main class="content"><div id="view"><article data-slug="temperatura-e-umidita"><p class="crumb">Sensori</p><h1>Temperatura e umidità</h1><p>La temperatura è la grandezza che si misura più spesso.<br />
+Ci sono molti sensori per farlo, diversi per precisione, costo e modo di collegarli.</p>
+<h2>Quale scegliere</h2>
+<table>
+<thead>
+<tr>
+<th>Sensore</th>
+<th>Misura</th>
+<th>Accuratezza</th>
+<th>Interfaccia</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Termistore NTC</td>
+<td>Temperatura</td>
+<td>±1 °C, se calibrato</td>
+<td>Analogica</td>
+</tr>
+<tr>
+<td>TMP36, LM35</td>
+<td>Temperatura</td>
+<td>±1 – 2 °C</td>
+<td>Analogica</td>
+</tr>
+<tr>
+<td>DS18B20</td>
+<td>Temperatura</td>
+<td>±0,5 °C</td>
+<td>1-Wire</td>
+</tr>
+<tr>
+<td>DHT11</td>
+<td>Temperatura e umidità</td>
+<td>±2 °C, ±5%</td>
+<td>Un filo, proprietaria</td>
+</tr>
+<tr>
+<td>DHT22</td>
+<td>Temperatura e umidità</td>
+<td>±0,5 °C, ±2 – 5%</td>
+<td>Un filo, proprietaria</td>
+</tr>
+<tr>
+<td>BME280</td>
+<td>Temperatura, umidità, pressione</td>
+<td>±1 °C, ±3%, ±1 hPa</td>
+<td>I2C o SPI</td>
+</tr>
+<tr>
+<td>SHT31, SHT40</td>
+<td>Temperatura e umidità</td>
+<td>±0,2 °C, ±2%</td>
+<td>I2C</td>
+</tr>
+</tbody>
+</table>
+<p>Per un progetto nuovo, il BME280 o un sensore della serie SHT sono la scelta più comoda.</p>
+<h2>Il termistore NTC</h2>
+<p>Un NTC è una resistenza che diminuisce quando la temperatura sale.<br />
+Costa pochissimo e risponde in fretta.</p>
+<p>Si collega in un <a href="../../it/fondamenti/partitore-di-tensione.html">partitore</a> con una resistenza fissa dello stesso valore nominale, di solito 10 kΩ.<br />
+La relazione tra resistenza e temperatura non è lineare, e si calcola con l'equazione del parametro <strong>B</strong>.</p>
+<div class="codehilite"><pre><span></span><code><span class="k">const</span><span class="w"> </span><span class="kt">float</span><span class="w"> </span><span class="n">R_FISSA</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">10000.0</span><span class="p">;</span><span class="w">      </span><span class="c1">// resistenza del partitore</span>
+<span class="k">const</span><span class="w"> </span><span class="kt">float</span><span class="w"> </span><span class="n">R_NOMINALE</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">10000.0</span><span class="p">;</span><span class="w">   </span><span class="c1">// resistenza dell'NTC a 25 °C</span>
+<span class="k">const</span><span class="w"> </span><span class="kt">float</span><span class="w"> </span><span class="n">B</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">3950.0</span><span class="p">;</span><span class="w">             </span><span class="c1">// dal datasheet dell'NTC</span>
+
+<span class="kt">float</span><span class="w"> </span><span class="nf">leggiNTC</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="kt">int</span><span class="w"> </span><span class="n">lettura</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">analogRead</span><span class="p">(</span><span class="n">A0</span><span class="p">);</span>
+<span class="w">  </span><span class="kt">float</span><span class="w"> </span><span class="n">resistenza</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">R_FISSA</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">lettura</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="p">(</span><span class="mf">1023.0</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">lettura</span><span class="p">);</span><span class="w">   </span><span class="c1">// NTC verso massa</span>
+
+<span class="w">  </span><span class="kt">float</span><span class="w"> </span><span class="n">kelvin</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">1.0</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="p">(</span><span class="mf">1.0</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mf">298.15</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">log</span><span class="p">(</span><span class="n">resistenza</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">R_NOMINALE</span><span class="p">)</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">B</span><span class="p">);</span>
+<span class="w">  </span><span class="k">return</span><span class="w"> </span><span class="n">kelvin</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mf">273.15</span><span class="p">;</span>
+<span class="p">}</span>
+</code></pre></div>
+
+<p>Lo schema è 5 V, resistenza fissa, A0, NTC, GND.</p>
+<div class="lm-demo" data-demo="ntc"></div>
+
+<h2>Il DS18B20</h2>
+<p>È un sensore digitale preciso, disponibile anche in versione impermeabile con cavo.<br />
+Usa il bus 1-Wire: un solo filo di dati, con una resistenza di pull-up da 4,7 kΩ verso l'alimentazione.</p>
+<p>Ogni sensore ha un numero di serie unico, quindi se ne possono mettere molti sullo stesso filo.</p>
+<div class="codehilite"><pre><span></span><code><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;OneWire.h&gt;</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;DallasTemperature.h&gt;</span>
+
+<span class="n">OneWire</span><span class="w"> </span><span class="nf">bus</span><span class="p">(</span><span class="mi">4</span><span class="p">);</span><span class="w">                       </span><span class="c1">// filo dei dati sul pin 4</span>
+<span class="n">DallasTemperature</span><span class="w"> </span><span class="nf">sensori</span><span class="p">(</span><span class="o">&amp;</span><span class="n">bus</span><span class="p">);</span>
+
+<span class="kt">void</span><span class="w"> </span><span class="nf">setup</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="n">Serial</span><span class="p">.</span><span class="n">begin</span><span class="p">(</span><span class="mi">115200</span><span class="p">);</span>
+<span class="w">  </span><span class="n">sensori</span><span class="p">.</span><span class="n">begin</span><span class="p">();</span>
+<span class="p">}</span>
+
+<span class="kt">void</span><span class="w"> </span><span class="nf">loop</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="n">sensori</span><span class="p">.</span><span class="n">requestTemperatures</span><span class="p">();</span><span class="w">      </span><span class="c1">// la conversione richiede fino a 750 ms</span>
+<span class="w">  </span><span class="n">Serial</span><span class="p">.</span><span class="n">println</span><span class="p">(</span><span class="n">sensori</span><span class="p">.</span><span class="n">getTempCByIndex</span><span class="p">(</span><span class="mi">0</span><span class="p">));</span>
+<span class="w">  </span><span class="n">delay</span><span class="p">(</span><span class="mi">2000</span><span class="p">);</span>
+<span class="p">}</span>
+</code></pre></div>
+
+<h2>DHT11 e DHT22</h2>
+<p>Sono i sensori dei kit per principianti.<br />
+Il DHT22 è nettamente migliore del DHT11.</p>
+<p>Tre collegamenti: alimentazione, massa e dati, con una resistenza di pull-up da 10 kΩ sulla linea dei dati se non è già sulla schedina.</p>
+<div class="codehilite"><pre><span></span><code><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;DHT.h&gt;</span>
+
+<span class="n">DHT</span><span class="w"> </span><span class="nf">dht</span><span class="p">(</span><span class="mi">4</span><span class="p">,</span><span class="w"> </span><span class="n">DHT22</span><span class="p">);</span><span class="w">     </span><span class="c1">// pin 4, modello DHT22</span>
+
+<span class="kt">void</span><span class="w"> </span><span class="nf">setup</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="n">Serial</span><span class="p">.</span><span class="n">begin</span><span class="p">(</span><span class="mi">115200</span><span class="p">);</span>
+<span class="w">  </span><span class="n">dht</span><span class="p">.</span><span class="n">begin</span><span class="p">();</span>
+<span class="p">}</span>
+
+<span class="kt">void</span><span class="w"> </span><span class="nf">loop</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="kt">float</span><span class="w"> </span><span class="n">temperatura</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">dht</span><span class="p">.</span><span class="n">readTemperature</span><span class="p">();</span>
+<span class="w">  </span><span class="kt">float</span><span class="w"> </span><span class="n">umidita</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">dht</span><span class="p">.</span><span class="n">readHumidity</span><span class="p">();</span>
+
+<span class="w">  </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">isnan</span><span class="p">(</span><span class="n">temperatura</span><span class="p">)</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="n">isnan</span><span class="p">(</span><span class="n">umidita</span><span class="p">))</span><span class="w"> </span><span class="p">{</span><span class="w">    </span><span class="c1">// la lettura può fallire</span>
+<span class="w">    </span><span class="n">Serial</span><span class="p">.</span><span class="n">println</span><span class="p">(</span><span class="s">"Lettura non riuscita"</span><span class="p">);</span>
+<span class="w">  </span><span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">Serial</span><span class="p">.</span><span class="n">print</span><span class="p">(</span><span class="n">temperatura</span><span class="p">);</span>
+<span class="w">    </span><span class="n">Serial</span><span class="p">.</span><span class="n">print</span><span class="p">(</span><span class="s">" C   "</span><span class="p">);</span>
+<span class="w">    </span><span class="n">Serial</span><span class="p">.</span><span class="n">print</span><span class="p">(</span><span class="n">umidita</span><span class="p">);</span>
+<span class="w">    </span><span class="n">Serial</span><span class="p">.</span><span class="n">println</span><span class="p">(</span><span class="s">" %"</span><span class="p">);</span>
+<span class="w">  </span><span class="p">}</span>
+
+<span class="w">  </span><span class="n">delay</span><span class="p">(</span><span class="mi">2500</span><span class="p">);</span><span class="w">    </span><span class="c1">// il DHT22 non va interrogato più di una volta ogni 2 secondi</span>
+<span class="p">}</span>
+</code></pre></div>
+
+<h2>Il BME280</h2>
+<p>Misura temperatura, umidità e pressione atmosferica in un chip di pochi millimetri, via I2C.<br />
+È il sensore tipico delle stazioni meteo.</p>
+<div class="codehilite"><pre><span></span><code><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;Wire.h&gt;</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;Adafruit_BME280.h&gt;</span>
+
+<span class="n">Adafruit_BME280</span><span class="w"> </span><span class="n">bme</span><span class="p">;</span>
+
+<span class="kt">void</span><span class="w"> </span><span class="nf">setup</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="n">Serial</span><span class="p">.</span><span class="n">begin</span><span class="p">(</span><span class="mi">115200</span><span class="p">);</span>
+<span class="w">  </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="n">bme</span><span class="p">.</span><span class="n">begin</span><span class="p">(</span><span class="mh">0x76</span><span class="p">))</span><span class="w"> </span><span class="p">{</span><span class="w">                 </span><span class="c1">// prova 0x77 se non risponde</span>
+<span class="w">    </span><span class="n">Serial</span><span class="p">.</span><span class="n">println</span><span class="p">(</span><span class="s">"BME280 non trovato"</span><span class="p">);</span>
+<span class="w">    </span><span class="k">while</span><span class="w"> </span><span class="p">(</span><span class="nb">true</span><span class="p">)</span><span class="w"> </span><span class="n">delay</span><span class="p">(</span><span class="mi">10</span><span class="p">);</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="p">}</span>
+
+<span class="kt">void</span><span class="w"> </span><span class="nf">loop</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="n">Serial</span><span class="p">.</span><span class="n">print</span><span class="p">(</span><span class="n">bme</span><span class="p">.</span><span class="n">readTemperature</span><span class="p">());</span><span class="w">        </span><span class="n">Serial</span><span class="p">.</span><span class="n">print</span><span class="p">(</span><span class="s">" C   "</span><span class="p">);</span>
+<span class="w">  </span><span class="n">Serial</span><span class="p">.</span><span class="n">print</span><span class="p">(</span><span class="n">bme</span><span class="p">.</span><span class="n">readHumidity</span><span class="p">());</span><span class="w">           </span><span class="n">Serial</span><span class="p">.</span><span class="n">print</span><span class="p">(</span><span class="s">" %   "</span><span class="p">);</span>
+<span class="w">  </span><span class="n">Serial</span><span class="p">.</span><span class="n">print</span><span class="p">(</span><span class="n">bme</span><span class="p">.</span><span class="n">readPressure</span><span class="p">()</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mf">100.0</span><span class="p">);</span><span class="w">   </span><span class="n">Serial</span><span class="p">.</span><span class="n">println</span><span class="p">(</span><span class="s">" hPa"</span><span class="p">);</span>
+<span class="w">  </span><span class="n">delay</span><span class="p">(</span><span class="mi">2000</span><span class="p">);</span>
+<span class="p">}</span>
+</code></pre></div>
+
+<div class="admonition warning">
+<p class="admonition-title">BME280 o BMP280?</p>
+<p>Sono quasi identici, e spesso vengono venduti l'uno per l'altro.<br />
+Il BMP280 non misura l'umidità.<br />
+Se la lettura dell'umidità è sempre zero, hai un BMP280.</p>
+</div>
+<h2>Dalla pressione all'altitudine</h2>
+<p>La pressione diminuisce con la quota, di circa 1 hPa ogni 8 metri vicino al livello del mare.</p>
+<div class="codehilite"><pre><span></span><code><span class="kt">float</span><span class="w"> </span><span class="n">altitudine</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">bme</span><span class="p">.</span><span class="n">readAltitude</span><span class="p">(</span><span class="mf">1013.25</span><span class="p">);</span><span class="w">   </span><span class="c1">// pressione al livello del mare, in hPa</span>
+</code></pre></div>
+
+<p>Il valore di riferimento cambia con il meteo: per un'altitudine precisa va aggiornato con la pressione del giorno.</p>
+<h2>Il punto di rugiada</h2>
+<p>Da temperatura e umidità si ricava il punto di rugiada, cioè la temperatura alla quale l'aria comincerebbe a condensare.</p>
+<div class="codehilite"><pre><span></span><code><span class="kt">float</span><span class="w"> </span><span class="nf">puntoDiRugiada</span><span class="p">(</span><span class="kt">float</span><span class="w"> </span><span class="n">t</span><span class="p">,</span><span class="w"> </span><span class="kt">float</span><span class="w"> </span><span class="n">u</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="kt">float</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">17.62</span><span class="p">,</span><span class="w"> </span><span class="n">b</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">243.12</span><span class="p">;</span>
+<span class="w">  </span><span class="kt">float</span><span class="w"> </span><span class="n">gamma</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">log</span><span class="p">(</span><span class="n">u</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mf">100.0</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">t</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="p">(</span><span class="n">b</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">t</span><span class="p">);</span>
+<span class="w">  </span><span class="k">return</span><span class="w"> </span><span class="n">b</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">gamma</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="p">(</span><span class="n">a</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">gamma</span><span class="p">);</span>
+<span class="p">}</span>
+</code></pre></div>
+
+<h2>Misurare bene</h2>
+<ul>
+<li><strong>Lontano dalle fonti di calore.</strong> Un sensore attaccato a un ESP32 misura l'ESP32. Il regolatore e il chip scaldano di qualche grado.</li>
+<li><strong>All'ombra e con aria che circola</strong>, per le misure all'esterno.</li>
+<li><strong>Lascia assestare.</strong> Dopo l'accensione molti sensori impiegano qualche minuto a stabilizzarsi.</li>
+<li><strong>L'umidità deriva.</strong> I sensori di umidità perdono precisione col tempo, soprattutto se restano a lungo in ambienti molto umidi.</li>
+</ul>
+<h2>Esercizi</h2>
+<ol class="ex"><li>Devi misurare la temperatura dell'acqua di un acquario. Quale sensore scegli?<details class="solution"><summary>Mostra la soluzione</summary><p>Un DS18B20 in versione impermeabile: è digitale, preciso e fatto per essere immerso.</p></details></li><li>Il tuo sensore di umidità legge sempre 0%. Qual è la causa più probabile?<details class="solution"><summary>Mostra la soluzione</summary><p>Il modulo è un BMP280 e non un BME280: misura temperatura e pressione ma non l'umidità.</p></details></li><li>Una stazione meteo a batteria legge il BME280 ogni secondo. È una buona idea?<details class="solution"><summary>Mostra la soluzione</summary><p>No. Temperatura, umidità e pressione cambiano lentamente: una lettura al minuto, o ogni dieci minuti, dà gli stessi dati e fa durare la batteria molto di più.</p></details></li></ol></article><nav class="pager"><a class="prev" href="../../it/sensori/come-funziona-un-sensore.html"><small>Precedente</small>Come funziona un sensore</a><a class="next" href="../../it/sensori/luce.html"><small>Successivo</small>Luce</a></nav></div>
+<footer class="site-footer"><p>© 2026 Gabriele Vierti. Tutti i diritti riservati.</p><a href="https://github.com/gabrielevierti"><svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0a8 8 0 0 0-2.53 15.59c.4.07.55-.17.55-.38l-.01-1.49c-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.42 7.42 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48l-.01 2.2c0 .21.15.46.55.38A8 8 0 0 0 8 0z"/></svg> github.com/gabrielevierti</a></footer>
+</main>
+<aside class="toc" hidden><h4>In questa pagina</h4><ul></ul></aside>
+</div>
+
+<script>window.LE={"single": false, "root": "../../", "total": 73, "T": {"en": {"menu": "Open the chapter list", "search": "Search", "theme": "Switch between light and dark", "copy": "Copy", "copied": "Copied", "none": "No results for", "progress": "{n} of {total} chapters read.", "chapters": "Chapters", "desc": "Learn electronics from scratch: from Ohm's law to robots with Arduino and ESP32, with theory, practice and interactive demos."}, "it": {"menu": "Apri l'elenco dei capitoli", "search": "Cerca", "theme": "Passa dal tema chiaro a quello scuro", "copy": "Copia", "copied": "Copiato", "none": "Nessun risultato per", "progress": "{n} capitoli letti su {total}.", "chapters": "Capitoli", "desc": "Impara l'elettronica da zero: dalla legge di Ohm ai robot con Arduino ed ESP32, con teoria, pratica e demo interattive."}}};</script><script src="../../assets/search-index.it.js"></script><script src="../../assets/parts.js"></script><script src="../../assets/catalog.js"></script><script src="../../assets/demos.js"></script><script src="../../assets/scene3d.js"></script><script src="../../assets/demos3d.js"></script><script src="../../assets/site.js"></script>
+</body>
+</html>

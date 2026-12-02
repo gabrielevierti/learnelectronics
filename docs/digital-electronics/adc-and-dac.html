@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ADC and DAC · learnelectronics</title>
+<meta name="description" content="Learn electronics from scratch: from Ohm&#x27;s law to robots with Arduino and ESP32, with theory, practice and interactive demos.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg viewBox='0 0 32 32' aria-hidden='true'%3E%3Crect width='32' height='32' rx='7' fill='%23fe8b3c'/%3E%3Cpath d='M4 16h5l2-6 4 12 4-12 2 6h7' fill='none' stroke='%23202a34' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<script>(function(){var t;try{t=localStorage.getItem("theme")}catch(e){}document.documentElement.dataset.theme=t||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");})();</script>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body class="">
+<a class="skip" href="#view">Skip to content</a>
+<header class="topbar">
+<button class="icon-btn" id="menu-toggle" type="button" data-aria="menu"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 4h14M2 9h14M2 14h14"/></svg></button>
+<a class="brand" href="../index.html"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#fe8b3c"/><path d="M4 16h5l2-6 4 12 4-12 2 6h7" fill="none" stroke="#202a34" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>learn<b>electronics</b></span></a>
+<div class="search" role="search"><input id="search-input" type="search" autocomplete="off" data-aria="search"><div class="search-results" id="search-results" hidden></div></div>
+<button class="icon-btn" id="search-toggle" type="button" data-aria="search"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="8" cy="8" r="5"/><path d="M12 12l4 4"/></svg></button>
+<div class="site-lang"><a href="../digital-electronics/adc-and-dac.html" aria-current="true">EN</a><a href="../it/elettronica-digitale/adc-e-dac.html">IT</a></div>
+<button class="icon-btn" id="theme-toggle" type="button" data-aria="theme"><svg width="18" height="18" viewBox="0 0 18 18" fill="currentColor"><path d="M9 1a8 8 0 1 0 0 16V1z"/><circle cx="9" cy="9" r="7.2" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
+<a class="icon-btn" href="https://github.com/gabrielevierti" aria-label="GitHub"><svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0a8 8 0 0 0-2.53 15.59c.4.07.55-.17.55-.38l-.01-1.49c-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.42 7.42 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48l-.01 2.2c0 .21.15.46.55.38A8 8 0 0 0 8 0z"/></svg></a>
+</header>
+<div class="layout">
+<nav class="sidebar" data-aria="chapters"><div class="nav-section"><h4>Getting Started</h4><ul><li><a data-slug="introduzione" href="../getting-started/introduction.html">Introduction</a></li><li><a data-slug="attrezzatura" href="../getting-started/equipment.html">Equipment</a></li><li><a data-slug="sicurezza" href="../getting-started/safety.html">Safety</a></li></ul></div><div class="nav-section"><h4>Fundamentals</h4><ul><li><a data-slug="tensione-corrente-resistenza" href="../fundamentals/voltage-current-resistance.html">Voltage, Current, Resistance</a></li><li><a data-slug="legge-di-ohm" href="../fundamentals/ohms-law.html">Ohm&#x27;s Law</a></li><li><a data-slug="potenza-ed-energia" href="../fundamentals/power-and-energy.html">Power and Energy</a></li><li><a data-slug="serie-e-parallelo" href="../fundamentals/series-and-parallel.html">Series and Parallel</a></li><li><a data-slug="leggi-di-kirchhoff" href="../fundamentals/kirchhoffs-laws.html">Kirchhoff&#x27;s Laws</a></li><li><a data-slug="partitore-di-tensione" href="../fundamentals/voltage-divider.html">Voltage Divider</a></li><li><a data-slug="continua-e-alternata" href="../fundamentals/dc-and-ac.html">DC and AC</a></li></ul></div><div class="nav-section"><h4>Passive Components</h4><ul><li><a data-slug="resistenze" href="../passive-components/resistors.html">Resistors</a></li><li><a data-slug="condensatori" href="../passive-components/capacitors.html">Capacitors</a></li><li><a data-slug="induttori" href="../passive-components/inductors.html">Inductors</a></li><li><a data-slug="circuiti-rc-e-filtri" href="../passive-components/rc-circuits-and-filters.html">RC Circuits and Filters</a></li></ul></div><div class="nav-section"><h4>Semiconductors</h4><ul><li><a data-slug="diodi" href="../semiconductors/diodes.html">Diodes</a></li><li><a data-slug="led" href="../semiconductors/led.html">LEDs</a></li><li><a data-slug="transistor-bjt" href="../semiconductors/bjt-transistors.html">BJT Transistors</a></li><li><a data-slug="mosfet" href="../semiconductors/mosfet.html">MOSFETs</a></li><li><a data-slug="amplificatori-operazionali" href="../semiconductors/op-amps.html">Op-Amps</a></li><li><a data-slug="timer-555" href="../semiconductors/555-timer.html">The 555 Timer</a></li></ul></div><div class="nav-section"><h4>In the Lab</h4><ul><li><a data-slug="breadboard" href="../in-the-lab/breadboard.html">Breadboard</a></li><li><a data-slug="multimetro" href="../in-the-lab/multimeter.html">Multimeter</a></li><li><a data-slug="saldatura" href="../in-the-lab/soldering.html">Soldering</a></li><li><a data-slug="schemi-e-datasheet" href="../in-the-lab/schematics-and-datasheets.html">Schematics and Datasheets</a></li><li><a data-slug="oscilloscopio" href="../in-the-lab/oscilloscope.html">Oscilloscope</a></li></ul></div><div class="nav-section"><h4>Digital Electronics</h4><ul><li><a data-slug="binario-ed-esadecimale" href="../digital-electronics/binary-and-hexadecimal.html">Binary and Hexadecimal</a></li><li><a data-slug="livelli-logici-e-porte" href="../digital-electronics/logic-levels-and-gates.html">Logic Levels and Gates</a></li><li><a data-slug="pull-up-e-pull-down" href="../digital-electronics/pull-up-and-pull-down.html">Pull-Up and Pull-Down</a></li><li><a data-slug="adc-e-dac" href="../digital-electronics/adc-and-dac.html">ADC and DAC</a></li><li><a data-slug="pwm" href="../digital-electronics/pwm.html">PWM</a></li></ul></div><div class="nav-section"><h4>Arduino</h4><ul><li><a data-slug="microcontrollori" href="../arduino/microcontrollers.html">Microcontrollers</a></li><li><a data-slug="primo-sketch" href="../arduino/first-sketch.html">The First Sketch</a></li><li><a data-slug="ingressi-e-uscite-digitali" href="../arduino/digital-inputs-and-outputs.html">Digital Inputs and Outputs</a></li><li><a data-slug="ingressi-analogici" href="../arduino/analog-inputs.html">Analog Inputs</a></li><li><a data-slug="seriale" href="../arduino/serial.html">Serial Communication</a></li><li><a data-slug="millis" href="../arduino/millis.html">Doing Several Things with millis</a></li><li><a data-slug="interrupt" href="../arduino/interrupts.html">Interrupts</a></li></ul></div><div class="nav-section"><h4>ESP32</h4><ul><li><a data-slug="conoscere-esp32" href="../esp32/meet-the-esp32.html">Meet the ESP32</a></li><li><a data-slug="gpio-esp32" href="../esp32/esp32-gpio.html">GPIO and Peripherals</a></li><li><a data-slug="wifi" href="../esp32/wifi.html">Wi-Fi</a></li><li><a data-slug="bluetooth-le" href="../esp32/bluetooth-le.html">Bluetooth LE</a></li><li><a data-slug="deep-sleep" href="../esp32/deep-sleep.html">Deep Sleep</a></li></ul></div><div class="nav-section"><h4>Communication</h4><ul><li><a data-slug="uart" href="../communication/uart.html">UART</a></li><li><a data-slug="i2c" href="../communication/i2c.html">I2C</a></li><li><a data-slug="spi" href="../communication/spi.html">SPI</a></li></ul></div><div class="nav-section"><h4>Sensors</h4><ul><li><a data-slug="come-funziona-un-sensore" href="../sensors/how-a-sensor-works.html">How a Sensor Works</a></li><li><a data-slug="temperatura-e-umidita" href="../sensors/temperature-and-humidity.html">Temperature and Humidity</a></li><li><a data-slug="luce" href="../sensors/light.html">Light</a></li><li><a data-slug="distanza" href="../sensors/distance.html">Distance</a></li><li><a data-slug="movimento" href="../sensors/motion.html">Motion</a></li></ul></div><div class="nav-section"><h4>Actuators</h4><ul><li><a data-slug="rele-e-carichi" href="../actuators/relays-and-loads.html">Relays and Loads</a></li><li><a data-slug="motori-dc" href="../actuators/dc-motors.html">DC Motors</a></li><li><a data-slug="servo-e-stepper" href="../actuators/servos-and-steppers.html">Servos and Steppers</a></li><li><a data-slug="display" href="../actuators/displays.html">Displays</a></li><li><a data-slug="led-indirizzabili" href="../actuators/addressable-leds.html">Addressable LEDs</a></li></ul></div><div class="nav-section"><h4>Displays and Interfaces</h4><ul><li><a data-slug="disegnare-sullo-schermo" href="../displays-and-interfaces/drawing-on-the-screen.html">Drawing on the Screen</a></li><li><a data-slug="touch-e-menu" href="../displays-and-interfaces/touch-and-menus.html">Touch and Menus</a></li><li><a data-slug="immagini-e-animazioni" href="../displays-and-interfaces/images-and-animations.html">Images and Animations</a></li></ul></div><div class="nav-section"><h4>Sound, Memory and Radio</h4><ul><li><a data-slug="suono" href="../sound-memory-and-radio/sound.html">Sound</a></li><li><a data-slug="salvare-i-dati" href="../sound-memory-and-radio/saving-data.html">Saving Data</a></li><li><a data-slug="radio" href="../sound-memory-and-radio/radio.html">Radio</a></li></ul></div><div class="nav-section"><h4>Robotics</h4><ul><li><a data-slug="anatomia-di-un-robot" href="../robotics/anatomy-of-a-robot.html">Anatomy of a Robot</a></li><li><a data-slug="guida-differenziale" href="../robotics/differential-drive.html">Differential Drive</a></li><li><a data-slug="controllo-pid" href="../robotics/pid-control.html">PID Control</a></li><li><a data-slug="odometria" href="../robotics/odometry.html">Encoders and Odometry</a></li><li><a data-slug="comportamenti-robot" href="../robotics/robot-behaviours.html">Behaviours</a></li><li><a data-slug="bracci-robotici" href="../robotics/robot-arms.html">Robot Arms</a></li></ul></div><div class="nav-section"><h4>Power</h4><ul><li><a data-slug="batterie" href="../power/batteries.html">Batteries</a></li><li><a data-slug="regolatori-di-tensione" href="../power/voltage-regulators.html">Voltage Regulators</a></li><li><a data-slug="autonomia" href="../power/battery-life.html">Battery Life</a></li></ul></div><div class="nav-section"><h4>In Practice</h4><ul><li><a data-slug="dal-prototipo-al-pcb" href="../in-practice/from-prototype-to-pcb.html">From Prototype to PCB</a></li><li><a data-slug="debug" href="../in-practice/debugging.html">Debugging</a></li><li><a data-slug="stazione-meteo" href="../in-practice/weather-station.html">Project: Weather Station</a></li></ul></div><div class="nav-section"><h4>Resources</h4><ul><li><a data-slug="componenti" href="../components.html">Components</a></li></ul></div></nav>
+<main class="content"><div id="view"><article data-slug="adc-e-dac"><p class="crumb">Digital Electronics</p><h1>ADC and DAC</h1><p>The world is analog: a temperature, a light, a sound can take any value.<br />
+A microcontroller works with numbers.<br />
+The ADC and the DAC are the two bridges between these realities.</p>
+<h2>The ADC</h2>
+<p>ADC stands for <em>Analog to Digital Converter</em>.<br />
+It measures a voltage and returns an integer.</p>
+<p>It does so by dividing the range between 0 V and a <strong>reference voltage</strong> into many equal steps.<br />
+The number you get is that of the step the voltage falls in.</p>
+<h2>Resolution</h2>
+<p>The number of steps depends on the ADC's bits.</p>
+<table>
+<thead>
+<tr>
+<th>Board</th>
+<th>Bits</th>
+<th>Levels</th>
+<th>Reference</th>
+<th>One step is</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Arduino Uno</td>
+<td>10</td>
+<td>1024</td>
+<td>5 V</td>
+<td>4.9 mV</td>
+</tr>
+<tr>
+<td>ESP32</td>
+<td>12</td>
+<td>4096</td>
+<td>3.3 V</td>
+<td>0.8 mV</td>
+</tr>
+</tbody>
+</table>
+<p>More bits mean smaller steps and finer measurements.</p>
+<div class="lm-demo" data-demo="adc"></div>
+
+<h2>From reading to voltage</h2>
+<div class="codehilite"><pre><span></span><code>voltage = reading × Vref / number of levels
+</code></pre></div>
+
+<div class="codehilite"><pre><span></span><code><span class="kt">int</span><span class="w"> </span><span class="n">reading</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">analogRead</span><span class="p">(</span><span class="n">A0</span><span class="p">);</span>
+<span class="kt">float</span><span class="w"> </span><span class="n">voltage</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">reading</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mf">5.0</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mf">1024.0</span><span class="p">;</span>
+</code></pre></div>
+
+<p>On an Arduino Uno, a reading of 512 corresponds to 2.5 V.</p>
+<h2>Quantization error</h2>
+<p>All voltages that fall in the same step give the same number.<br />
+Whatever lies inside the step is lost.<br />
+This uncertainty is called quantization error, and cannot be removed: it is the price of conversion.</p>
+<h2>The reference voltage</h2>
+<p>The whole measurement is relative to the reference.<br />
+If the reference is the supply and that is 4.8 V instead of 5 V, every reading is off by 4%.</p>
+<p>On an Arduino Uno you can select a more stable internal reference.</p>
+<div class="codehilite"><pre><span></span><code><span class="n">analogReference</span><span class="p">(</span><span class="n">INTERNAL</span><span class="p">);</span><span class="w">   </span><span class="c1">// internal 1.1 V reference</span>
+</code></pre></div>
+
+<p>With a 1.1 V reference one step is about 1 mV: useful for small signals.</p>
+<div class="admonition warning">
+<p class="admonition-title">Never above the reference</p>
+<p>The voltage on an analog input must never exceed the microcontroller's supply.<br />
+For higher voltages you need a <a href="../fundamentals/voltage-divider.html">divider</a>.</p>
+</div>
+<h2>Sampling</h2>
+<p>An ADC photographs the signal at regular intervals.<br />
+The number of photographs per second is the <strong>sampling rate</strong>.</p>
+<p>To reconstruct a signal correctly it must be sampled at no less than twice its highest frequency.<br />
+This is the Nyquist theorem.<br />
+It is why CD audio is sampled at 44 100 Hz: comfortably twice the 20 000 Hz the ear can hear.</p>
+<p>Sampling too slowly produces phantom frequencies that were not in the original signal: this is <strong>aliasing</strong>.</p>
+<h2>Noisy readings</h2>
+<p>An analog reading is never perfectly still.<br />
+The simplest remedy is to average several samples.</p>
+<div class="codehilite"><pre><span></span><code><span class="kt">int</span><span class="w"> </span><span class="nf">readAverage</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">pin</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">samples</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="kt">long</span><span class="w"> </span><span class="n">sum</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="w">  </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">samples</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="o">++</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">sum</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="n">analogRead</span><span class="p">(</span><span class="n">pin</span><span class="p">);</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="w">  </span><span class="k">return</span><span class="w"> </span><span class="n">sum</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">samples</span><span class="p">;</span>
+<span class="p">}</span>
+</code></pre></div>
+
+<p>A 100 nF capacitor between the input and ground helps even more.</p>
+<h2>The DAC</h2>
+<p>DAC stands for <em>Digital to Analog Converter</em>.<br />
+It goes the other way: it receives a number and produces a voltage.</p>
+<p>The Arduino Uno has no DAC.<br />
+The classic ESP32 has two 8-bit ones, on pins 25 and 26.</p>
+<div class="codehilite"><pre><span></span><code><span class="n">dacWrite</span><span class="p">(</span><span class="mi">25</span><span class="p">,</span><span class="w"> </span><span class="mi">128</span><span class="p">);</span><span class="w">   </span><span class="c1">// about half of 3.3 V</span>
+</code></pre></div>
+
+<p>When there is no DAC, <a href="../digital-electronics/pwm.html">PWM</a> followed by a low-pass filter is used.<br />
+For quality audio, external DACs connected over I2S are used.</p>
+<h2>Exercises</h2>
+<ol class="ex"><li>An Arduino Uno reads 310 on A0. What voltage is on the pin?<details class="solution"><summary>Show solution</summary><p>310 × 5 / 1024 ≈ 1.51 V.</p></details></li><li>An ESP32 reads 2048. What voltage is that?<details class="solution"><summary>Show solution</summary><p>2048 × 3.3 / 4096 = 1.65 V, exactly half the reference.</p></details></li><li>You want to measure a signal containing frequencies up to 500 Hz. How many readings per second do you need at least?<details class="solution"><summary>Show solution</summary><p>At least 1000, twice the maximum frequency. In practice it is best to sample at five or ten times.</p></details></li></ol></article><nav class="pager"><a class="prev" href="../digital-electronics/pull-up-and-pull-down.html"><small>Previous</small>Pull-Up and Pull-Down</a><a class="next" href="../digital-electronics/pwm.html"><small>Next</small>PWM</a></nav></div>
+<footer class="site-footer"><p>© 2026 Gabriele Vierti. All rights reserved.</p><a href="https://github.com/gabrielevierti"><svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0a8 8 0 0 0-2.53 15.59c.4.07.55-.17.55-.38l-.01-1.49c-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.42 7.42 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48l-.01 2.2c0 .21.15.46.55.38A8 8 0 0 0 8 0z"/></svg> github.com/gabrielevierti</a></footer>
+</main>
+<aside class="toc" hidden><h4>On this page</h4><ul></ul></aside>
+</div>
+
+<script>window.LE={"single": false, "root": "../", "total": 73, "T": {"en": {"menu": "Open the chapter list", "search": "Search", "theme": "Switch between light and dark", "copy": "Copy", "copied": "Copied", "none": "No results for", "progress": "{n} of {total} chapters read.", "chapters": "Chapters", "desc": "Learn electronics from scratch: from Ohm's law to robots with Arduino and ESP32, with theory, practice and interactive demos."}, "it": {"menu": "Apri l'elenco dei capitoli", "search": "Cerca", "theme": "Passa dal tema chiaro a quello scuro", "copy": "Copia", "copied": "Copiato", "none": "Nessun risultato per", "progress": "{n} capitoli letti su {total}.", "chapters": "Capitoli", "desc": "Impara l'elettronica da zero: dalla legge di Ohm ai robot con Arduino ed ESP32, con teoria, pratica e demo interattive."}}};</script><script src="../assets/search-index.en.js"></script><script src="../assets/parts.js"></script><script src="../assets/catalog.js"></script><script src="../assets/demos.js"></script><script src="../assets/scene3d.js"></script><script src="../assets/demos3d.js"></script><script src="../assets/site.js"></script>
+</body>
+</html>

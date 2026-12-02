@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wi-Fi · learnelectronics</title>
+<meta name="description" content="Learn electronics from scratch: from Ohm&#x27;s law to robots with Arduino and ESP32, with theory, practice and interactive demos.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg viewBox='0 0 32 32' aria-hidden='true'%3E%3Crect width='32' height='32' rx='7' fill='%23fe8b3c'/%3E%3Cpath d='M4 16h5l2-6 4 12 4-12 2 6h7' fill='none' stroke='%23202a34' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<script>(function(){var t;try{t=localStorage.getItem("theme")}catch(e){}document.documentElement.dataset.theme=t||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");})();</script>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body class="">
+<a class="skip" href="#view">Skip to content</a>
+<header class="topbar">
+<button class="icon-btn" id="menu-toggle" type="button" data-aria="menu"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 4h14M2 9h14M2 14h14"/></svg></button>
+<a class="brand" href="../index.html"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#fe8b3c"/><path d="M4 16h5l2-6 4 12 4-12 2 6h7" fill="none" stroke="#202a34" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>learn<b>electronics</b></span></a>
+<div class="search" role="search"><input id="search-input" type="search" autocomplete="off" data-aria="search"><div class="search-results" id="search-results" hidden></div></div>
+<button class="icon-btn" id="search-toggle" type="button" data-aria="search"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="8" cy="8" r="5"/><path d="M12 12l4 4"/></svg></button>
+<div class="site-lang"><a href="../esp32/wifi.html" aria-current="true">EN</a><a href="../it/esp32/wifi.html">IT</a></div>
+<button class="icon-btn" id="theme-toggle" type="button" data-aria="theme"><svg width="18" height="18" viewBox="0 0 18 18" fill="currentColor"><path d="M9 1a8 8 0 1 0 0 16V1z"/><circle cx="9" cy="9" r="7.2" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
+<a class="icon-btn" href="https://github.com/gabrielevierti" aria-label="GitHub"><svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0a8 8 0 0 0-2.53 15.59c.4.07.55-.17.55-.38l-.01-1.49c-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.42 7.42 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48l-.01 2.2c0 .21.15.46.55.38A8 8 0 0 0 8 0z"/></svg></a>
+</header>
+<div class="layout">
+<nav class="sidebar" data-aria="chapters"><div class="nav-section"><h4>Getting Started</h4><ul><li><a data-slug="introduzione" href="../getting-started/introduction.html">Introduction</a></li><li><a data-slug="attrezzatura" href="../getting-started/equipment.html">Equipment</a></li><li><a data-slug="sicurezza" href="../getting-started/safety.html">Safety</a></li></ul></div><div class="nav-section"><h4>Fundamentals</h4><ul><li><a data-slug="tensione-corrente-resistenza" href="../fundamentals/voltage-current-resistance.html">Voltage, Current, Resistance</a></li><li><a data-slug="legge-di-ohm" href="../fundamentals/ohms-law.html">Ohm&#x27;s Law</a></li><li><a data-slug="potenza-ed-energia" href="../fundamentals/power-and-energy.html">Power and Energy</a></li><li><a data-slug="serie-e-parallelo" href="../fundamentals/series-and-parallel.html">Series and Parallel</a></li><li><a data-slug="leggi-di-kirchhoff" href="../fundamentals/kirchhoffs-laws.html">Kirchhoff&#x27;s Laws</a></li><li><a data-slug="partitore-di-tensione" href="../fundamentals/voltage-divider.html">Voltage Divider</a></li><li><a data-slug="continua-e-alternata" href="../fundamentals/dc-and-ac.html">DC and AC</a></li></ul></div><div class="nav-section"><h4>Passive Components</h4><ul><li><a data-slug="resistenze" href="../passive-components/resistors.html">Resistors</a></li><li><a data-slug="condensatori" href="../passive-components/capacitors.html">Capacitors</a></li><li><a data-slug="induttori" href="../passive-components/inductors.html">Inductors</a></li><li><a data-slug="circuiti-rc-e-filtri" href="../passive-components/rc-circuits-and-filters.html">RC Circuits and Filters</a></li></ul></div><div class="nav-section"><h4>Semiconductors</h4><ul><li><a data-slug="diodi" href="../semiconductors/diodes.html">Diodes</a></li><li><a data-slug="led" href="../semiconductors/led.html">LEDs</a></li><li><a data-slug="transistor-bjt" href="../semiconductors/bjt-transistors.html">BJT Transistors</a></li><li><a data-slug="mosfet" href="../semiconductors/mosfet.html">MOSFETs</a></li><li><a data-slug="amplificatori-operazionali" href="../semiconductors/op-amps.html">Op-Amps</a></li><li><a data-slug="timer-555" href="../semiconductors/555-timer.html">The 555 Timer</a></li></ul></div><div class="nav-section"><h4>In the Lab</h4><ul><li><a data-slug="breadboard" href="../in-the-lab/breadboard.html">Breadboard</a></li><li><a data-slug="multimetro" href="../in-the-lab/multimeter.html">Multimeter</a></li><li><a data-slug="saldatura" href="../in-the-lab/soldering.html">Soldering</a></li><li><a data-slug="schemi-e-datasheet" href="../in-the-lab/schematics-and-datasheets.html">Schematics and Datasheets</a></li><li><a data-slug="oscilloscopio" href="../in-the-lab/oscilloscope.html">Oscilloscope</a></li></ul></div><div class="nav-section"><h4>Digital Electronics</h4><ul><li><a data-slug="binario-ed-esadecimale" href="../digital-electronics/binary-and-hexadecimal.html">Binary and Hexadecimal</a></li><li><a data-slug="livelli-logici-e-porte" href="../digital-electronics/logic-levels-and-gates.html">Logic Levels and Gates</a></li><li><a data-slug="pull-up-e-pull-down" href="../digital-electronics/pull-up-and-pull-down.html">Pull-Up and Pull-Down</a></li><li><a data-slug="adc-e-dac" href="../digital-electronics/adc-and-dac.html">ADC and DAC</a></li><li><a data-slug="pwm" href="../digital-electronics/pwm.html">PWM</a></li></ul></div><div class="nav-section"><h4>Arduino</h4><ul><li><a data-slug="microcontrollori" href="../arduino/microcontrollers.html">Microcontrollers</a></li><li><a data-slug="primo-sketch" href="../arduino/first-sketch.html">The First Sketch</a></li><li><a data-slug="ingressi-e-uscite-digitali" href="../arduino/digital-inputs-and-outputs.html">Digital Inputs and Outputs</a></li><li><a data-slug="ingressi-analogici" href="../arduino/analog-inputs.html">Analog Inputs</a></li><li><a data-slug="seriale" href="../arduino/serial.html">Serial Communication</a></li><li><a data-slug="millis" href="../arduino/millis.html">Doing Several Things with millis</a></li><li><a data-slug="interrupt" href="../arduino/interrupts.html">Interrupts</a></li></ul></div><div class="nav-section"><h4>ESP32</h4><ul><li><a data-slug="conoscere-esp32" href="../esp32/meet-the-esp32.html">Meet the ESP32</a></li><li><a data-slug="gpio-esp32" href="../esp32/esp32-gpio.html">GPIO and Peripherals</a></li><li><a data-slug="wifi" href="../esp32/wifi.html">Wi-Fi</a></li><li><a data-slug="bluetooth-le" href="../esp32/bluetooth-le.html">Bluetooth LE</a></li><li><a data-slug="deep-sleep" href="../esp32/deep-sleep.html">Deep Sleep</a></li></ul></div><div class="nav-section"><h4>Communication</h4><ul><li><a data-slug="uart" href="../communication/uart.html">UART</a></li><li><a data-slug="i2c" href="../communication/i2c.html">I2C</a></li><li><a data-slug="spi" href="../communication/spi.html">SPI</a></li></ul></div><div class="nav-section"><h4>Sensors</h4><ul><li><a data-slug="come-funziona-un-sensore" href="../sensors/how-a-sensor-works.html">How a Sensor Works</a></li><li><a data-slug="temperatura-e-umidita" href="../sensors/temperature-and-humidity.html">Temperature and Humidity</a></li><li><a data-slug="luce" href="../sensors/light.html">Light</a></li><li><a data-slug="distanza" href="../sensors/distance.html">Distance</a></li><li><a data-slug="movimento" href="../sensors/motion.html">Motion</a></li></ul></div><div class="nav-section"><h4>Actuators</h4><ul><li><a data-slug="rele-e-carichi" href="../actuators/relays-and-loads.html">Relays and Loads</a></li><li><a data-slug="motori-dc" href="../actuators/dc-motors.html">DC Motors</a></li><li><a data-slug="servo-e-stepper" href="../actuators/servos-and-steppers.html">Servos and Steppers</a></li><li><a data-slug="display" href="../actuators/displays.html">Displays</a></li><li><a data-slug="led-indirizzabili" href="../actuators/addressable-leds.html">Addressable LEDs</a></li></ul></div><div class="nav-section"><h4>Displays and Interfaces</h4><ul><li><a data-slug="disegnare-sullo-schermo" href="../displays-and-interfaces/drawing-on-the-screen.html">Drawing on the Screen</a></li><li><a data-slug="touch-e-menu" href="../displays-and-interfaces/touch-and-menus.html">Touch and Menus</a></li><li><a data-slug="immagini-e-animazioni" href="../displays-and-interfaces/images-and-animations.html">Images and Animations</a></li></ul></div><div class="nav-section"><h4>Sound, Memory and Radio</h4><ul><li><a data-slug="suono" href="../sound-memory-and-radio/sound.html">Sound</a></li><li><a data-slug="salvare-i-dati" href="../sound-memory-and-radio/saving-data.html">Saving Data</a></li><li><a data-slug="radio" href="../sound-memory-and-radio/radio.html">Radio</a></li></ul></div><div class="nav-section"><h4>Robotics</h4><ul><li><a data-slug="anatomia-di-un-robot" href="../robotics/anatomy-of-a-robot.html">Anatomy of a Robot</a></li><li><a data-slug="guida-differenziale" href="../robotics/differential-drive.html">Differential Drive</a></li><li><a data-slug="controllo-pid" href="../robotics/pid-control.html">PID Control</a></li><li><a data-slug="odometria" href="../robotics/odometry.html">Encoders and Odometry</a></li><li><a data-slug="comportamenti-robot" href="../robotics/robot-behaviours.html">Behaviours</a></li><li><a data-slug="bracci-robotici" href="../robotics/robot-arms.html">Robot Arms</a></li></ul></div><div class="nav-section"><h4>Power</h4><ul><li><a data-slug="batterie" href="../power/batteries.html">Batteries</a></li><li><a data-slug="regolatori-di-tensione" href="../power/voltage-regulators.html">Voltage Regulators</a></li><li><a data-slug="autonomia" href="../power/battery-life.html">Battery Life</a></li></ul></div><div class="nav-section"><h4>In Practice</h4><ul><li><a data-slug="dal-prototipo-al-pcb" href="../in-practice/from-prototype-to-pcb.html">From Prototype to PCB</a></li><li><a data-slug="debug" href="../in-practice/debugging.html">Debugging</a></li><li><a data-slug="stazione-meteo" href="../in-practice/weather-station.html">Project: Weather Station</a></li></ul></div><div class="nav-section"><h4>Resources</h4><ul><li><a data-slug="componenti" href="../components.html">Components</a></li></ul></div></nav>
+<main class="content"><div id="view"><article data-slug="wifi"><p class="crumb">ESP32</p><h1>Wi-Fi</h1><p>Wi-Fi is the reason people choose an ESP32.<br />
+In a few lines the board joins your home network, serves a web page or sends data to a server.</p>
+<h2>The modes</h2>
+<table>
+<thead>
+<tr>
+<th>Mode</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Station (STA)</td>
+<td>Joins an existing router, like a phone</td>
+</tr>
+<tr>
+<td>Access Point (AP)</td>
+<td>Creates its own network for others to join</td>
+</tr>
+<tr>
+<td>STA + AP</td>
+<td>Both at once</td>
+</tr>
+</tbody>
+</table>
+<p>The ESP32 works only on the <strong>2.4 GHz</strong> band.<br />
+It cannot see a 5 GHz-only network.</p>
+<h2>Joining the network</h2>
+<div class="codehilite"><pre><span></span><code><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;WiFi.h&gt;</span>
+
+<span class="k">const</span><span class="w"> </span><span class="kt">char</span><span class="w"> </span><span class="o">*</span><span class="n">SSID</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"network-name"</span><span class="p">;</span>
+<span class="k">const</span><span class="w"> </span><span class="kt">char</span><span class="w"> </span><span class="o">*</span><span class="n">PASSWORD</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"password"</span><span class="p">;</span>
+
+<span class="kt">void</span><span class="w"> </span><span class="nf">setup</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="n">Serial</span><span class="p">.</span><span class="n">begin</span><span class="p">(</span><span class="mi">115200</span><span class="p">);</span>
+
+<span class="w">  </span><span class="n">WiFi</span><span class="p">.</span><span class="n">mode</span><span class="p">(</span><span class="n">WIFI_STA</span><span class="p">);</span>
+<span class="w">  </span><span class="n">WiFi</span><span class="p">.</span><span class="n">begin</span><span class="p">(</span><span class="n">SSID</span><span class="p">,</span><span class="w"> </span><span class="n">PASSWORD</span><span class="p">);</span>
+
+<span class="w">  </span><span class="n">Serial</span><span class="p">.</span><span class="n">print</span><span class="p">(</span><span class="s">"Connecting"</span><span class="p">);</span>
+<span class="w">  </span><span class="k">while</span><span class="w"> </span><span class="p">(</span><span class="n">WiFi</span><span class="p">.</span><span class="n">status</span><span class="p">()</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="n">WL_CONNECTED</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">delay</span><span class="p">(</span><span class="mi">500</span><span class="p">);</span>
+<span class="w">    </span><span class="n">Serial</span><span class="p">.</span><span class="n">print</span><span class="p">(</span><span class="s">"."</span><span class="p">);</span>
+<span class="w">  </span><span class="p">}</span>
+
+<span class="w">  </span><span class="n">Serial</span><span class="p">.</span><span class="n">println</span><span class="p">();</span>
+<span class="w">  </span><span class="n">Serial</span><span class="p">.</span><span class="n">print</span><span class="p">(</span><span class="s">"Connected. IP address: "</span><span class="p">);</span>
+<span class="w">  </span><span class="n">Serial</span><span class="p">.</span><span class="n">println</span><span class="p">(</span><span class="n">WiFi</span><span class="p">.</span><span class="n">localIP</span><span class="p">());</span>
+<span class="p">}</span>
+
+<span class="kt">void</span><span class="w"> </span><span class="nf">loop</span><span class="p">()</span><span class="w"> </span><span class="p">{}</span>
+</code></pre></div>
+
+<p>The IP address printed is the one used to reach the board from the local network.</p>
+<h2>A web server</h2>
+<p>The ESP32 can answer requests from a browser.<br />
+This example switches an LED on and off from a page.</p>
+<div class="codehilite"><pre><span></span><code><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;WiFi.h&gt;</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;WebServer.h&gt;</span>
+
+<span class="k">const</span><span class="w"> </span><span class="kt">char</span><span class="w"> </span><span class="o">*</span><span class="n">SSID</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"network-name"</span><span class="p">;</span>
+<span class="k">const</span><span class="w"> </span><span class="kt">char</span><span class="w"> </span><span class="o">*</span><span class="n">PASSWORD</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"password"</span><span class="p">;</span>
+<span class="k">const</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">LED</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">2</span><span class="p">;</span>
+
+<span class="n">WebServer</span><span class="w"> </span><span class="nf">server</span><span class="p">(</span><span class="mi">80</span><span class="p">);</span>
+
+<span class="kt">void</span><span class="w"> </span><span class="nf">mainPage</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="n">String</span><span class="w"> </span><span class="n">html</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"&lt;h1&gt;ESP32&lt;/h1&gt;"</span><span class="p">;</span>
+<span class="w">  </span><span class="n">html</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="s">"&lt;p&gt;The LED is "</span><span class="p">;</span>
+<span class="w">  </span><span class="n">html</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="n">digitalRead</span><span class="p">(</span><span class="n">LED</span><span class="p">)</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="s">"on"</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="s">"off"</span><span class="p">;</span>
+<span class="w">  </span><span class="n">html</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="s">"&lt;/p&gt;&lt;p&gt;&lt;a href=</span><span class="se">\"</span><span class="s">/on</span><span class="se">\"</span><span class="s">&gt;Turn on&lt;/a&gt; | &lt;a href=</span><span class="se">\"</span><span class="s">/off</span><span class="se">\"</span><span class="s">&gt;Turn off&lt;/a&gt;&lt;/p&gt;"</span><span class="p">;</span>
+<span class="w">  </span><span class="n">server</span><span class="p">.</span><span class="n">send</span><span class="p">(</span><span class="mi">200</span><span class="p">,</span><span class="w"> </span><span class="s">"text/html"</span><span class="p">,</span><span class="w"> </span><span class="n">html</span><span class="p">);</span>
+<span class="p">}</span>
+
+<span class="kt">void</span><span class="w"> </span><span class="nf">setup</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="n">Serial</span><span class="p">.</span><span class="n">begin</span><span class="p">(</span><span class="mi">115200</span><span class="p">);</span>
+<span class="w">  </span><span class="n">pinMode</span><span class="p">(</span><span class="n">LED</span><span class="p">,</span><span class="w"> </span><span class="n">OUTPUT</span><span class="p">);</span>
+
+<span class="w">  </span><span class="n">WiFi</span><span class="p">.</span><span class="n">begin</span><span class="p">(</span><span class="n">SSID</span><span class="p">,</span><span class="w"> </span><span class="n">PASSWORD</span><span class="p">);</span>
+<span class="w">  </span><span class="k">while</span><span class="w"> </span><span class="p">(</span><span class="n">WiFi</span><span class="p">.</span><span class="n">status</span><span class="p">()</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="n">WL_CONNECTED</span><span class="p">)</span><span class="w"> </span><span class="n">delay</span><span class="p">(</span><span class="mi">500</span><span class="p">);</span>
+<span class="w">  </span><span class="n">Serial</span><span class="p">.</span><span class="n">println</span><span class="p">(</span><span class="n">WiFi</span><span class="p">.</span><span class="n">localIP</span><span class="p">());</span>
+
+<span class="w">  </span><span class="n">server</span><span class="p">.</span><span class="n">on</span><span class="p">(</span><span class="s">"/"</span><span class="p">,</span><span class="w"> </span><span class="n">mainPage</span><span class="p">);</span>
+<span class="w">  </span><span class="n">server</span><span class="p">.</span><span class="n">on</span><span class="p">(</span><span class="s">"/on"</span><span class="p">,</span><span class="w"> </span><span class="p">[]()</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">digitalWrite</span><span class="p">(</span><span class="n">LED</span><span class="p">,</span><span class="w"> </span><span class="n">HIGH</span><span class="p">);</span><span class="w"> </span><span class="n">mainPage</span><span class="p">();</span><span class="w"> </span><span class="p">});</span>
+<span class="w">  </span><span class="n">server</span><span class="p">.</span><span class="n">on</span><span class="p">(</span><span class="s">"/off"</span><span class="p">,</span><span class="w"> </span><span class="p">[]()</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">digitalWrite</span><span class="p">(</span><span class="n">LED</span><span class="p">,</span><span class="w"> </span><span class="n">LOW</span><span class="p">);</span><span class="w"> </span><span class="n">mainPage</span><span class="p">();</span><span class="w"> </span><span class="p">});</span>
+<span class="w">  </span><span class="n">server</span><span class="p">.</span><span class="n">begin</span><span class="p">();</span>
+<span class="p">}</span>
+
+<span class="kt">void</span><span class="w"> </span><span class="nf">loop</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="n">server</span><span class="p">.</span><span class="n">handleClient</span><span class="p">();</span><span class="w">   </span><span class="c1">// answers incoming requests</span>
+<span class="p">}</span>
+</code></pre></div>
+
+<p>Type the IP address into the browser of a device on the same network.</p>
+<h2>Sending data to a server</h2>
+<p>More often it is the board that makes requests, for example to send a measurement.</p>
+<div class="codehilite"><pre><span></span><code><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;WiFi.h&gt;</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;HTTPClient.h&gt;</span>
+
+<span class="kt">void</span><span class="w"> </span><span class="nf">sendTemperature</span><span class="p">(</span><span class="kt">float</span><span class="w"> </span><span class="n">deg</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">WiFi</span><span class="p">.</span><span class="n">status</span><span class="p">()</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="n">WL_CONNECTED</span><span class="p">)</span><span class="w"> </span><span class="k">return</span><span class="p">;</span>
+
+<span class="w">  </span><span class="n">HTTPClient</span><span class="w"> </span><span class="n">http</span><span class="p">;</span>
+<span class="w">  </span><span class="n">http</span><span class="p">.</span><span class="n">begin</span><span class="p">(</span><span class="s">"http://192.168.1.50:8080/readings"</span><span class="p">);</span>
+<span class="w">  </span><span class="n">http</span><span class="p">.</span><span class="n">addHeader</span><span class="p">(</span><span class="s">"Content-Type"</span><span class="p">,</span><span class="w"> </span><span class="s">"application/json"</span><span class="p">);</span>
+
+<span class="w">  </span><span class="n">String</span><span class="w"> </span><span class="n">body</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"{</span><span class="se">\"</span><span class="s">temperature</span><span class="se">\"</span><span class="s">:"</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">String</span><span class="p">(</span><span class="n">deg</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="s">"}"</span><span class="p">;</span>
+<span class="w">  </span><span class="kt">int</span><span class="w"> </span><span class="n">code</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">http</span><span class="p">.</span><span class="n">POST</span><span class="p">(</span><span class="n">body</span><span class="p">);</span>
+
+<span class="w">  </span><span class="n">Serial</span><span class="p">.</span><span class="n">print</span><span class="p">(</span><span class="s">"Response: "</span><span class="p">);</span>
+<span class="w">  </span><span class="n">Serial</span><span class="p">.</span><span class="n">println</span><span class="p">(</span><span class="n">code</span><span class="p">);</span><span class="w">   </span><span class="c1">// 200 means everything went well</span>
+<span class="w">  </span><span class="n">http</span><span class="p">.</span><span class="n">end</span><span class="p">();</span>
+<span class="p">}</span>
+</code></pre></div>
+
+<h2>MQTT</h2>
+<p>Projects with many sensors nearly always use <strong>MQTT</strong>, a lightweight protocol made for the purpose.</p>
+<p>It works through an intermediary, the <strong>broker</strong>.<br />
+Devices <strong>publish</strong> messages on a topic, such as <code>home/livingroom/temperature</code>.<br />
+Whoever is interested <strong>subscribes</strong> to that topic and receives them.</p>
+<p>Publishers and subscribers do not know each other: they only talk to the broker.<br />
+With the <code>PubSubClient</code> library and a broker such as Mosquitto, the code is a few lines.<br />
+It is the protocol used by Home Assistant and much of home automation.</p>
+<h2>Creating your own network</h2>
+<p>When there is no router, the ESP32 can act as an access point.</p>
+<div class="codehilite"><pre><span></span><code><span class="n">WiFi</span><span class="p">.</span><span class="n">softAP</span><span class="p">(</span><span class="s">"ESP32-config"</span><span class="p">,</span><span class="w"> </span><span class="s">"password123"</span><span class="p">);</span><span class="w">   </span><span class="c1">// the password must be at least 8 characters long</span>
+<span class="n">Serial</span><span class="p">.</span><span class="n">println</span><span class="p">(</span><span class="n">WiFi</span><span class="p">.</span><span class="n">softAPIP</span><span class="p">());</span><span class="w">              </span><span class="c1">// usually 192.168.4.1</span>
+</code></pre></div>
+
+<p>It is the system many devices use for first-time setup.</p>
+<h2>Handling disconnections</h2>
+<p>A Wi-Fi network is never guaranteed.<br />
+A robust program checks the connection periodically and retries.</p>
+<div class="codehilite"><pre><span></span><code><span class="kt">unsigned</span><span class="w"> </span><span class="kt">long</span><span class="w"> </span><span class="n">lastCheck</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+
+<span class="kt">void</span><span class="w"> </span><span class="nf">loop</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">millis</span><span class="p">()</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">lastCheck</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="mi">10000</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">lastCheck</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">millis</span><span class="p">();</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">WiFi</span><span class="p">.</span><span class="n">status</span><span class="p">()</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="n">WL_CONNECTED</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">      </span><span class="n">Serial</span><span class="p">.</span><span class="n">println</span><span class="p">(</span><span class="s">"Network lost, reconnecting"</span><span class="p">);</span>
+<span class="w">      </span><span class="n">WiFi</span><span class="p">.</span><span class="n">reconnect</span><span class="p">();</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+
+<div class="admonition warning">
+<p class="admonition-title">Credentials in the code</p>
+<p>A network name and password written in the sketch end up on GitHub with everything else.<br />
+Keep them in a separate file, for example <code>secrets.h</code>, excluded from the repository with <code>.gitignore</code>.</p>
+</div>
+<h2>The exact time</h2>
+<p>With the network available, the time comes from an NTP server.</p>
+<div class="codehilite"><pre><span></span><code><span class="n">configTzTime</span><span class="p">(</span><span class="s">"CET-1CEST,M3.5.0,M10.5.0/3"</span><span class="p">,</span><span class="w"> </span><span class="s">"pool.ntp.org"</span><span class="p">);</span><span class="w">  </span><span class="c1">// Central European time zone with daylight saving time</span>
+
+<span class="k">struct</span><span class="w"> </span><span class="nc">tm</span><span class="w"> </span><span class="n">timeNow</span><span class="p">;</span>
+<span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">getLocalTime</span><span class="p">(</span><span class="o">&amp;</span><span class="n">timeNow</span><span class="p">))</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="n">Serial</span><span class="p">.</span><span class="n">println</span><span class="p">(</span><span class="o">&amp;</span><span class="n">timeNow</span><span class="p">,</span><span class="w"> </span><span class="s">"%d/%m/%Y %H:%M:%S"</span><span class="p">);</span>
+<span class="p">}</span>
+</code></pre></div>
+
+<p>The time-zone string in the example is the one for Italy, with daylight saving time.</p>
+<h2>Exercises</h2>
+<ol class="ex"><li>The board cannot find your home network, although your phone sees it. What do you check first?<details class="solution"><summary>Show solution</summary><p>That the network also broadcasts on 2.4 GHz. The ESP32 does not support the 5 GHz band.</p></details></li><li>What does <code>server.handleClient()</code> do and why must it be in <code>loop()</code>?<details class="solution"><summary>Show solution</summary><p>It checks whether a request has arrived and calls the associated function. It must be called continuously, otherwise the server does not answer.</p></details></li><li>What is the difference between Station and Access Point mode?<details class="solution"><summary>Show solution</summary><p>In Station mode the board joins an existing network. In Access Point mode it creates a network that other devices join.</p></details></li></ol></article><nav class="pager"><a class="prev" href="../esp32/esp32-gpio.html"><small>Previous</small>GPIO and Peripherals</a><a class="next" href="../esp32/bluetooth-le.html"><small>Next</small>Bluetooth LE</a></nav></div>
+<footer class="site-footer"><p>© 2026 Gabriele Vierti. All rights reserved.</p><a href="https://github.com/gabrielevierti"><svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0a8 8 0 0 0-2.53 15.59c.4.07.55-.17.55-.38l-.01-1.49c-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.42 7.42 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48l-.01 2.2c0 .21.15.46.55.38A8 8 0 0 0 8 0z"/></svg> github.com/gabrielevierti</a></footer>
+</main>
+<aside class="toc" hidden><h4>On this page</h4><ul></ul></aside>
+</div>
+
+<script>window.LE={"single": false, "root": "../", "total": 73, "T": {"en": {"menu": "Open the chapter list", "search": "Search", "theme": "Switch between light and dark", "copy": "Copy", "copied": "Copied", "none": "No results for", "progress": "{n} of {total} chapters read.", "chapters": "Chapters", "desc": "Learn electronics from scratch: from Ohm's law to robots with Arduino and ESP32, with theory, practice and interactive demos."}, "it": {"menu": "Apri l'elenco dei capitoli", "search": "Cerca", "theme": "Passa dal tema chiaro a quello scuro", "copy": "Copia", "copied": "Copiato", "none": "Nessun risultato per", "progress": "{n} capitoli letti su {total}.", "chapters": "Capitoli", "desc": "Impara l'elettronica da zero: dalla legge di Ohm ai robot con Arduino ed ESP32, con teoria, pratica e demo interattive."}}};</script><script src="../assets/search-index.en.js"></script><script src="../assets/parts.js"></script><script src="../assets/catalog.js"></script><script src="../assets/demos.js"></script><script src="../assets/scene3d.js"></script><script src="../assets/demos3d.js"></script><script src="../assets/site.js"></script>
+</body>
+</html>

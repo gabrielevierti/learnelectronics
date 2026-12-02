@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Radio · learnelectronics</title>
+<meta name="description" content="Impara l&#x27;elettronica da zero: dalla legge di Ohm ai robot con Arduino ed ESP32, con teoria, pratica e demo interattive.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg viewBox='0 0 32 32' aria-hidden='true'%3E%3Crect width='32' height='32' rx='7' fill='%23fe8b3c'/%3E%3Cpath d='M4 16h5l2-6 4 12 4-12 2 6h7' fill='none' stroke='%23202a34' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<script>(function(){var t;try{t=localStorage.getItem("theme")}catch(e){}document.documentElement.dataset.theme=t||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");})();</script>
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body class="">
+<a class="skip" href="#view">Vai al contenuto</a>
+<header class="topbar">
+<button class="icon-btn" id="menu-toggle" type="button" data-aria="menu"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 4h14M2 9h14M2 14h14"/></svg></button>
+<a class="brand" href="../../it/index.html"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#fe8b3c"/><path d="M4 16h5l2-6 4 12 4-12 2 6h7" fill="none" stroke="#202a34" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>learn<b>electronics</b></span></a>
+<div class="search" role="search"><input id="search-input" type="search" autocomplete="off" data-aria="search"><div class="search-results" id="search-results" hidden></div></div>
+<button class="icon-btn" id="search-toggle" type="button" data-aria="search"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="8" cy="8" r="5"/><path d="M12 12l4 4"/></svg></button>
+<div class="site-lang"><a href="../../sound-memory-and-radio/radio.html">EN</a><a href="../../it/suono-memoria-radio/radio.html" aria-current="true">IT</a></div>
+<button class="icon-btn" id="theme-toggle" type="button" data-aria="theme"><svg width="18" height="18" viewBox="0 0 18 18" fill="currentColor"><path d="M9 1a8 8 0 1 0 0 16V1z"/><circle cx="9" cy="9" r="7.2" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
+<a class="icon-btn" href="https://github.com/gabrielevierti" aria-label="GitHub"><svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0a8 8 0 0 0-2.53 15.59c.4.07.55-.17.55-.38l-.01-1.49c-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.42 7.42 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48l-.01 2.2c0 .21.15.46.55.38A8 8 0 0 0 8 0z"/></svg></a>
+</header>
+<div class="layout">
+<nav class="sidebar" data-aria="chapters"><div class="nav-section"><h4>Per iniziare</h4><ul><li><a data-slug="introduzione" href="../../it/per-iniziare/introduzione.html">Introduzione</a></li><li><a data-slug="attrezzatura" href="../../it/per-iniziare/attrezzatura.html">Attrezzatura</a></li><li><a data-slug="sicurezza" href="../../it/per-iniziare/sicurezza.html">Sicurezza</a></li></ul></div><div class="nav-section"><h4>Fondamenti</h4><ul><li><a data-slug="tensione-corrente-resistenza" href="../../it/fondamenti/tensione-corrente-resistenza.html">Tensione, corrente, resistenza</a></li><li><a data-slug="legge-di-ohm" href="../../it/fondamenti/legge-di-ohm.html">Legge di Ohm</a></li><li><a data-slug="potenza-ed-energia" href="../../it/fondamenti/potenza-ed-energia.html">Potenza ed energia</a></li><li><a data-slug="serie-e-parallelo" href="../../it/fondamenti/serie-e-parallelo.html">Serie e parallelo</a></li><li><a data-slug="leggi-di-kirchhoff" href="../../it/fondamenti/leggi-di-kirchhoff.html">Leggi di Kirchhoff</a></li><li><a data-slug="partitore-di-tensione" href="../../it/fondamenti/partitore-di-tensione.html">Partitore di tensione</a></li><li><a data-slug="continua-e-alternata" href="../../it/fondamenti/continua-e-alternata.html">Continua e alternata</a></li></ul></div><div class="nav-section"><h4>Componenti passivi</h4><ul><li><a data-slug="resistenze" href="../../it/componenti-passivi/resistenze.html">Resistenze</a></li><li><a data-slug="condensatori" href="../../it/componenti-passivi/condensatori.html">Condensatori</a></li><li><a data-slug="induttori" href="../../it/componenti-passivi/induttori.html">Induttori</a></li><li><a data-slug="circuiti-rc-e-filtri" href="../../it/componenti-passivi/circuiti-rc-e-filtri.html">Circuiti RC e filtri</a></li></ul></div><div class="nav-section"><h4>Semiconduttori</h4><ul><li><a data-slug="diodi" href="../../it/semiconduttori/diodi.html">Diodi</a></li><li><a data-slug="led" href="../../it/semiconduttori/led.html">LED</a></li><li><a data-slug="transistor-bjt" href="../../it/semiconduttori/transistor-bjt.html">Transistor BJT</a></li><li><a data-slug="mosfet" href="../../it/semiconduttori/mosfet.html">MOSFET</a></li><li><a data-slug="amplificatori-operazionali" href="../../it/semiconduttori/amplificatori-operazionali.html">Amplificatori operazionali</a></li><li><a data-slug="timer-555" href="../../it/semiconduttori/timer-555.html">Timer 555</a></li></ul></div><div class="nav-section"><h4>In laboratorio</h4><ul><li><a data-slug="breadboard" href="../../it/in-laboratorio/breadboard.html">Breadboard</a></li><li><a data-slug="multimetro" href="../../it/in-laboratorio/multimetro.html">Multimetro</a></li><li><a data-slug="saldatura" href="../../it/in-laboratorio/saldatura.html">Saldatura</a></li><li><a data-slug="schemi-e-datasheet" href="../../it/in-laboratorio/schemi-e-datasheet.html">Schemi e datasheet</a></li><li><a data-slug="oscilloscopio" href="../../it/in-laboratorio/oscilloscopio.html">Oscilloscopio</a></li></ul></div><div class="nav-section"><h4>Elettronica digitale</h4><ul><li><a data-slug="binario-ed-esadecimale" href="../../it/elettronica-digitale/binario-ed-esadecimale.html">Binario ed esadecimale</a></li><li><a data-slug="livelli-logici-e-porte" href="../../it/elettronica-digitale/livelli-logici-e-porte.html">Livelli logici e porte</a></li><li><a data-slug="pull-up-e-pull-down" href="../../it/elettronica-digitale/pull-up-e-pull-down.html">Pull-up e pull-down</a></li><li><a data-slug="adc-e-dac" href="../../it/elettronica-digitale/adc-e-dac.html">ADC e DAC</a></li><li><a data-slug="pwm" href="../../it/elettronica-digitale/pwm.html">PWM</a></li></ul></div><div class="nav-section"><h4>Arduino</h4><ul><li><a data-slug="microcontrollori" href="../../it/arduino/microcontrollori.html">Microcontrollori</a></li><li><a data-slug="primo-sketch" href="../../it/arduino/primo-sketch.html">Il primo sketch</a></li><li><a data-slug="ingressi-e-uscite-digitali" href="../../it/arduino/ingressi-e-uscite-digitali.html">Ingressi e uscite digitali</a></li><li><a data-slug="ingressi-analogici" href="../../it/arduino/ingressi-analogici.html">Ingressi analogici</a></li><li><a data-slug="seriale" href="../../it/arduino/seriale.html">Comunicazione seriale</a></li><li><a data-slug="millis" href="../../it/arduino/millis.html">Fare più cose con millis</a></li><li><a data-slug="interrupt" href="../../it/arduino/interrupt.html">Interrupt</a></li></ul></div><div class="nav-section"><h4>ESP32</h4><ul><li><a data-slug="conoscere-esp32" href="../../it/esp32/conoscere-esp32.html">Conoscere l&#x27;ESP32</a></li><li><a data-slug="gpio-esp32" href="../../it/esp32/gpio-esp32.html">GPIO e periferiche</a></li><li><a data-slug="wifi" href="../../it/esp32/wifi.html">Wi-Fi</a></li><li><a data-slug="bluetooth-le" href="../../it/esp32/bluetooth-le.html">Bluetooth LE</a></li><li><a data-slug="deep-sleep" href="../../it/esp32/deep-sleep.html">Deep sleep</a></li></ul></div><div class="nav-section"><h4>Comunicazione</h4><ul><li><a data-slug="uart" href="../../it/comunicazione/uart.html">UART</a></li><li><a data-slug="i2c" href="../../it/comunicazione/i2c.html">I2C</a></li><li><a data-slug="spi" href="../../it/comunicazione/spi.html">SPI</a></li></ul></div><div class="nav-section"><h4>Sensori</h4><ul><li><a data-slug="come-funziona-un-sensore" href="../../it/sensori/come-funziona-un-sensore.html">Come funziona un sensore</a></li><li><a data-slug="temperatura-e-umidita" href="../../it/sensori/temperatura-e-umidita.html">Temperatura e umidità</a></li><li><a data-slug="luce" href="../../it/sensori/luce.html">Luce</a></li><li><a data-slug="distanza" href="../../it/sensori/distanza.html">Distanza</a></li><li><a data-slug="movimento" href="../../it/sensori/movimento.html">Movimento</a></li></ul></div><div class="nav-section"><h4>Attuatori</h4><ul><li><a data-slug="rele-e-carichi" href="../../it/attuatori/rele-e-carichi.html">Relè e carichi</a></li><li><a data-slug="motori-dc" href="../../it/attuatori/motori-dc.html">Motori DC</a></li><li><a data-slug="servo-e-stepper" href="../../it/attuatori/servo-e-stepper.html">Servo e stepper</a></li><li><a data-slug="display" href="../../it/attuatori/display.html">Display</a></li><li><a data-slug="led-indirizzabili" href="../../it/attuatori/led-indirizzabili.html">LED indirizzabili</a></li></ul></div><div class="nav-section"><h4>Schermi e interfacce</h4><ul><li><a data-slug="disegnare-sullo-schermo" href="../../it/schermi/disegnare-sullo-schermo.html">Disegnare sullo schermo</a></li><li><a data-slug="touch-e-menu" href="../../it/schermi/touch-e-menu.html">Touch e menu</a></li><li><a data-slug="immagini-e-animazioni" href="../../it/schermi/immagini-e-animazioni.html">Immagini e animazioni</a></li></ul></div><div class="nav-section"><h4>Suono, memoria e radio</h4><ul><li><a data-slug="suono" href="../../it/suono-memoria-radio/suono.html">Suono</a></li><li><a data-slug="salvare-i-dati" href="../../it/suono-memoria-radio/salvare-i-dati.html">Salvare i dati</a></li><li><a data-slug="radio" href="../../it/suono-memoria-radio/radio.html">Radio</a></li></ul></div><div class="nav-section"><h4>Robotica</h4><ul><li><a data-slug="anatomia-di-un-robot" href="../../it/robotica/anatomia-di-un-robot.html">Anatomia di un robot</a></li><li><a data-slug="guida-differenziale" href="../../it/robotica/guida-differenziale.html">Guida differenziale</a></li><li><a data-slug="controllo-pid" href="../../it/robotica/controllo-pid.html">Controllo PID</a></li><li><a data-slug="odometria" href="../../it/robotica/odometria.html">Encoder e odometria</a></li><li><a data-slug="comportamenti-robot" href="../../it/robotica/comportamenti-robot.html">Comportamenti</a></li><li><a data-slug="bracci-robotici" href="../../it/robotica/bracci-robotici.html">Bracci robotici</a></li></ul></div><div class="nav-section"><h4>Alimentazione</h4><ul><li><a data-slug="batterie" href="../../it/alimentazione/batterie.html">Batterie</a></li><li><a data-slug="regolatori-di-tensione" href="../../it/alimentazione/regolatori-di-tensione.html">Regolatori di tensione</a></li><li><a data-slug="autonomia" href="../../it/alimentazione/autonomia.html">Autonomia</a></li></ul></div><div class="nav-section"><h4>In pratica</h4><ul><li><a data-slug="dal-prototipo-al-pcb" href="../../it/in-pratica/dal-prototipo-al-pcb.html">Dal prototipo al PCB</a></li><li><a data-slug="debug" href="../../it/in-pratica/debug.html">Debug</a></li><li><a data-slug="stazione-meteo" href="../../it/in-pratica/stazione-meteo.html">Progetto: stazione meteo</a></li></ul></div><div class="nav-section"><h4>Risorse</h4><ul><li><a data-slug="componenti" href="../../it/componenti.html">Componenti</a></li></ul></div></nav>
+<main class="content"><div id="view"><article data-slug="radio"><p class="crumb">Suono, memoria e radio</p><h1>Radio</h1><p>Il Wi-Fi e il Bluetooth non sono gli unici modi per comunicare senza fili.<br />
+Quando serve più distanza, meno consumo o nessun router, ci sono altre radio, ognuna con il suo compromesso tra portata, velocità ed energia.</p>
+<h2>Il compromesso</h2>
+<p>Con la stessa potenza si può andare lontano oppure veloci, non tutte e due.</p>
+<table>
+<thead>
+<tr>
+<th>Tecnologia</th>
+<th>Portata tipica</th>
+<th>Velocità</th>
+<th>Consumo</th>
+<th>Serve un'infrastruttura</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Wi-Fi</td>
+<td>30 – 50 m</td>
+<td>Molto alta</td>
+<td>Alto</td>
+<td>Router</td>
+</tr>
+<tr>
+<td>Bluetooth LE</td>
+<td>10 – 30 m</td>
+<td>Bassa</td>
+<td>Molto basso</td>
+<td>No</td>
+</tr>
+<tr>
+<td>ESP-NOW</td>
+<td>100 – 200 m</td>
+<td>Media</td>
+<td>Basso</td>
+<td>No</td>
+</tr>
+<tr>
+<td>nRF24L01</td>
+<td>30 – 100 m</td>
+<td>Media</td>
+<td>Basso</td>
+<td>No</td>
+</tr>
+<tr>
+<td>LoRa</td>
+<td>2 – 10 km</td>
+<td>Bassissima</td>
+<td>Basso</td>
+<td>No (o gateway LoRaWAN)</td>
+</tr>
+<tr>
+<td>433 MHz OOK</td>
+<td>20 – 100 m</td>
+<td>Bassissima</td>
+<td>Basso</td>
+<td>No</td>
+</tr>
+</tbody>
+</table>
+<p>Le portate valgono all'aperto e senza ostacoli.<br />
+I muri le riducono molto.</p>
+<h2>Le frequenze</h2>
+<p>Le radio dei nostri progetti usano bande libere, per le quali non serve una licenza.</p>
+<table>
+<thead>
+<tr>
+<th>Banda</th>
+<th>Usata da</th>
+<th>Note</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>433 MHz</td>
+<td>Telecomandi, stazioni meteo</td>
+<td>Attraversa bene i muri</td>
+</tr>
+<tr>
+<td>868 MHz</td>
+<td>LoRa in Europa</td>
+<td>Lunga portata</td>
+</tr>
+<tr>
+<td>2,4 GHz</td>
+<td>Wi-Fi, Bluetooth, nRF24, ESP-NOW</td>
+<td>Affollata, più velocità</td>
+</tr>
+</tbody>
+</table>
+<p>Le frequenze basse viaggiano più lontano e passano meglio gli ostacoli.<br />
+Quelle alte trasportano più dati.</p>
+<p>Libere non vuol dire senza regole.<br />
+In Europa, sulla banda a 868 MHz, ogni dispositivo può trasmettere solo per una piccola frazione del tempo, in molti sottocanali l'1%.</p>
+<h2>ESP-NOW</h2>
+<p><strong>ESP-NOW</strong> è un protocollo di Espressif che fa parlare gli ESP32 direttamente tra loro, senza router.</p>
+<ul>
+<li>Non c'è connessione da stabilire: il messaggio parte subito.</li>
+<li>Ogni messaggio porta fino a 250 byte.</li>
+<li>I dispositivi si riconoscono dall'<strong>indirizzo MAC</strong>.</li>
+</ul>
+<p>Poiché la scheda resta sveglia pochi millisecondi invece di alcuni secondi, è ideale per i sensori a batteria.</p>
+<p>Il trasmettitore.</p>
+<div class="codehilite"><pre><span></span><code><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;WiFi.h&gt;</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;esp_now.h&gt;</span>
+
+<span class="kt">uint8_t</span><span class="w"> </span><span class="n">DESTINATARIO</span><span class="p">[]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="mh">0x24</span><span class="p">,</span><span class="w"> </span><span class="mh">0x6F</span><span class="p">,</span><span class="w"> </span><span class="mh">0x28</span><span class="p">,</span><span class="w"> </span><span class="mh">0xAA</span><span class="p">,</span><span class="w"> </span><span class="mh">0xBB</span><span class="p">,</span><span class="w"> </span><span class="mh">0xCC</span><span class="p">};</span><span class="w">   </span><span class="c1">// il MAC del ricevitore</span>
+
+<span class="k">struct</span><span class="w"> </span><span class="nc">Messaggio</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="kt">float</span><span class="w"> </span><span class="n">temperatura</span><span class="p">;</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">batteria</span><span class="p">;</span><span class="w"> </span><span class="p">};</span>
+
+<span class="kt">void</span><span class="w"> </span><span class="nf">setup</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="n">WiFi</span><span class="p">.</span><span class="n">mode</span><span class="p">(</span><span class="n">WIFI_STA</span><span class="p">);</span>
+<span class="w">  </span><span class="n">esp_now_init</span><span class="p">();</span>
+
+<span class="w">  </span><span class="n">esp_now_peer_info_t</span><span class="w"> </span><span class="n">peer</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{};</span>
+<span class="w">  </span><span class="n">memcpy</span><span class="p">(</span><span class="n">peer</span><span class="p">.</span><span class="n">peer_addr</span><span class="p">,</span><span class="w"> </span><span class="n">DESTINATARIO</span><span class="p">,</span><span class="w"> </span><span class="mi">6</span><span class="p">);</span>
+<span class="w">  </span><span class="n">esp_now_add_peer</span><span class="p">(</span><span class="o">&amp;</span><span class="n">peer</span><span class="p">);</span>
+
+<span class="w">  </span><span class="n">Messaggio</span><span class="w"> </span><span class="n">m</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="mf">21.5</span><span class="p">,</span><span class="w"> </span><span class="mi">87</span><span class="p">};</span>
+<span class="w">  </span><span class="n">esp_now_send</span><span class="p">(</span><span class="n">DESTINATARIO</span><span class="p">,</span><span class="w"> </span><span class="p">(</span><span class="kt">uint8_t</span><span class="w"> </span><span class="o">*</span><span class="p">)</span><span class="o">&amp;</span><span class="n">m</span><span class="p">,</span><span class="w"> </span><span class="k">sizeof</span><span class="p">(</span><span class="n">m</span><span class="p">));</span>
+<span class="p">}</span>
+
+<span class="kt">void</span><span class="w"> </span><span class="nf">loop</span><span class="p">()</span><span class="w"> </span><span class="p">{}</span>
+</code></pre></div>
+
+<p>Il ricevitore.</p>
+<div class="codehilite"><pre><span></span><code><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;WiFi.h&gt;</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;esp_now.h&gt;</span>
+
+<span class="k">struct</span><span class="w"> </span><span class="nc">Messaggio</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="kt">float</span><span class="w"> </span><span class="n">temperatura</span><span class="p">;</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">batteria</span><span class="p">;</span><span class="w"> </span><span class="p">};</span>
+
+<span class="kt">void</span><span class="w"> </span><span class="nf">ricevuto</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">esp_now_recv_info_t</span><span class="w"> </span><span class="o">*</span><span class="n">info</span><span class="p">,</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="kt">uint8_t</span><span class="w"> </span><span class="o">*</span><span class="n">dati</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">lunghezza</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="n">Messaggio</span><span class="w"> </span><span class="n">m</span><span class="p">;</span>
+<span class="w">  </span><span class="n">memcpy</span><span class="p">(</span><span class="o">&amp;</span><span class="n">m</span><span class="p">,</span><span class="w"> </span><span class="n">dati</span><span class="p">,</span><span class="w"> </span><span class="k">sizeof</span><span class="p">(</span><span class="n">m</span><span class="p">));</span>
+<span class="w">  </span><span class="n">Serial</span><span class="p">.</span><span class="n">print</span><span class="p">(</span><span class="n">m</span><span class="p">.</span><span class="n">temperatura</span><span class="p">);</span>
+<span class="w">  </span><span class="n">Serial</span><span class="p">.</span><span class="n">print</span><span class="p">(</span><span class="s">" C, batteria "</span><span class="p">);</span>
+<span class="w">  </span><span class="n">Serial</span><span class="p">.</span><span class="n">println</span><span class="p">(</span><span class="n">m</span><span class="p">.</span><span class="n">batteria</span><span class="p">);</span>
+<span class="p">}</span>
+
+<span class="kt">void</span><span class="w"> </span><span class="nf">setup</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="n">Serial</span><span class="p">.</span><span class="n">begin</span><span class="p">(</span><span class="mi">115200</span><span class="p">);</span>
+<span class="w">  </span><span class="n">WiFi</span><span class="p">.</span><span class="n">mode</span><span class="p">(</span><span class="n">WIFI_STA</span><span class="p">);</span>
+<span class="w">  </span><span class="n">Serial</span><span class="p">.</span><span class="n">println</span><span class="p">(</span><span class="n">WiFi</span><span class="p">.</span><span class="n">macAddress</span><span class="p">());</span><span class="w">      </span><span class="c1">// l'indirizzo da copiare nel trasmettitore</span>
+<span class="w">  </span><span class="n">esp_now_init</span><span class="p">();</span>
+<span class="w">  </span><span class="n">esp_now_register_recv_cb</span><span class="p">(</span><span class="n">ricevuto</span><span class="p">);</span>
+<span class="p">}</span>
+
+<span class="kt">void</span><span class="w"> </span><span class="nf">loop</span><span class="p">()</span><span class="w"> </span><span class="p">{}</span>
+</code></pre></div>
+
+<p>La firma della funzione di ricezione è quella del core ESP32 dalla versione 3.0.<br />
+Trasmettitore e ricevitore devono usare la stessa struttura dati.</p>
+<h2>nRF24L01</h2>
+<p>È una radio a 2,4 GHz che costa pochissimo e si collega via SPI a qualunque microcontrollore.<br />
+Ogni modulo può ascoltare fino a sei trasmettitori.</p>
+<div class="codehilite"><pre><span></span><code><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;SPI.h&gt;</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;RF24.h&gt;</span>
+
+<span class="n">RF24</span><span class="w"> </span><span class="nf">radio</span><span class="p">(</span><span class="mi">9</span><span class="p">,</span><span class="w"> </span><span class="mi">10</span><span class="p">);</span><span class="w">                          </span><span class="c1">// CE, CSN</span>
+<span class="k">const</span><span class="w"> </span><span class="kt">byte</span><span class="w"> </span><span class="n">INDIRIZZO</span><span class="p">[</span><span class="mi">6</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"nodo1"</span><span class="p">;</span>
+
+<span class="kt">void</span><span class="w"> </span><span class="nf">setup</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="n">radio</span><span class="p">.</span><span class="n">begin</span><span class="p">();</span>
+<span class="w">  </span><span class="n">radio</span><span class="p">.</span><span class="n">setPALevel</span><span class="p">(</span><span class="n">RF24_PA_LOW</span><span class="p">);</span><span class="w">            </span><span class="c1">// potenza bassa: basta per le prove sul tavolo</span>
+<span class="w">  </span><span class="n">radio</span><span class="p">.</span><span class="n">openWritingPipe</span><span class="p">(</span><span class="n">INDIRIZZO</span><span class="p">);</span>
+<span class="w">  </span><span class="n">radio</span><span class="p">.</span><span class="n">stopListening</span><span class="p">();</span><span class="w">                    </span><span class="c1">// modalità trasmettitore</span>
+<span class="p">}</span>
+
+<span class="kt">void</span><span class="w"> </span><span class="nf">loop</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="kt">int</span><span class="w"> </span><span class="n">lettura</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">analogRead</span><span class="p">(</span><span class="n">A0</span><span class="p">);</span>
+<span class="w">  </span><span class="n">radio</span><span class="p">.</span><span class="n">write</span><span class="p">(</span><span class="o">&amp;</span><span class="n">lettura</span><span class="p">,</span><span class="w"> </span><span class="k">sizeof</span><span class="p">(</span><span class="n">lettura</span><span class="p">));</span>
+<span class="w">  </span><span class="n">delay</span><span class="p">(</span><span class="mi">1000</span><span class="p">);</span>
+<span class="p">}</span>
+</code></pre></div>
+
+<p>Il ricevitore usa <code>openReadingPipe()</code>, <code>startListening()</code> e <code>radio.read()</code>.</p>
+<div class="admonition warning">
+<p class="admonition-title">Alimentazione</p>
+<p>Il modulo lavora a 3,3 V e si danneggia con 5 V.<br />
+Il pin 3,3 V di un Arduino Uno fatica a reggere i picchi di trasmissione: un condensatore da 10 µF saldato tra VCC e GND del modulo risolve la maggior parte dei malfunzionamenti.</p>
+</div>
+<h2>LoRa</h2>
+<p><strong>LoRa</strong> scambia la velocità con la distanza.<br />
+Usa una modulazione che resta leggibile anche quando il segnale è molto più debole del rumore.</p>
+<p>Il parametro principale è lo <strong>spreading factor</strong>, da 7 a 12.</p>
+<table>
+<thead>
+<tr>
+<th>Spreading factor</th>
+<th>Velocità</th>
+<th>Portata</th>
+<th>Tempo in aria di 20 byte</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>SF7</td>
+<td>circa 5 kbit/s</td>
+<td>Minore</td>
+<td>circa 60 ms</td>
+</tr>
+<tr>
+<td>SF9</td>
+<td>circa 1,7 kbit/s</td>
+<td>Media</td>
+<td>circa 200 ms</td>
+</tr>
+<tr>
+<td>SF12</td>
+<td>circa 0,3 kbit/s</td>
+<td>Massima</td>
+<td>circa 1,5 s</td>
+</tr>
+</tbody>
+</table>
+<p>Ogni passo in più raddoppia circa il tempo di trasmissione, e quindi il consumo.</p>
+<div class="codehilite"><pre><span></span><code><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;SPI.h&gt;</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;LoRa.h&gt;</span>
+
+<span class="kt">void</span><span class="w"> </span><span class="nf">setup</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="n">Serial</span><span class="p">.</span><span class="n">begin</span><span class="p">(</span><span class="mi">115200</span><span class="p">);</span>
+<span class="w">  </span><span class="n">LoRa</span><span class="p">.</span><span class="n">setPins</span><span class="p">(</span><span class="mi">5</span><span class="p">,</span><span class="w"> </span><span class="mi">14</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">);</span><span class="w">                   </span><span class="c1">// NSS, RESET, DIO0</span>
+<span class="w">  </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="n">LoRa</span><span class="p">.</span><span class="n">begin</span><span class="p">(</span><span class="mf">868E6</span><span class="p">))</span><span class="w"> </span><span class="p">{</span><span class="w">                 </span><span class="c1">// 868 MHz</span>
+<span class="w">    </span><span class="n">Serial</span><span class="p">.</span><span class="n">println</span><span class="p">(</span><span class="s">"Modulo LoRa non trovato"</span><span class="p">);</span>
+<span class="w">    </span><span class="k">while</span><span class="w"> </span><span class="p">(</span><span class="nb">true</span><span class="p">)</span><span class="w"> </span><span class="n">delay</span><span class="p">(</span><span class="mi">10</span><span class="p">);</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="w">  </span><span class="n">LoRa</span><span class="p">.</span><span class="n">setSpreadingFactor</span><span class="p">(</span><span class="mi">9</span><span class="p">);</span>
+<span class="p">}</span>
+
+<span class="kt">void</span><span class="w"> </span><span class="nf">loop</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="n">LoRa</span><span class="p">.</span><span class="n">beginPacket</span><span class="p">();</span>
+<span class="w">  </span><span class="n">LoRa</span><span class="p">.</span><span class="n">print</span><span class="p">(</span><span class="s">"temperatura=21.5"</span><span class="p">);</span>
+<span class="w">  </span><span class="n">LoRa</span><span class="p">.</span><span class="n">endPacket</span><span class="p">();</span>
+<span class="w">  </span><span class="n">delay</span><span class="p">(</span><span class="mi">60000</span><span class="p">);</span><span class="w">                             </span><span class="c1">// un messaggio al minuto</span>
+<span class="p">}</span>
+</code></pre></div>
+
+<div class="admonition warning">
+<p class="admonition-title">Mai senza antenna</p>
+<p>Trasmettere con un modulo radio senza antenna collegata può danneggiare lo stadio finale.</p>
+</div>
+<p><strong>LoRaWAN</strong> è un protocollo costruito sopra LoRa.<br />
+I dispositivi parlano con dei <em>gateway</em> collegati a Internet, e una rete come The Things Network inoltra i dati alla tua applicazione.</p>
+<h2>I moduli a 433 MHz</h2>
+<p>Una coppia trasmettitore e ricevitore che costa meno di un caffè.<br />
+Usano la modulazione più semplice possibile: portante accesa per un 1, spenta per uno 0.</p>
+<p>Con la libreria <code>rc-switch</code> si possono copiare i codici di molti telecomandi e comandare le prese radiocomandate.<br />
+Non c'è conferma di ricezione, e i disturbi sono frequenti.</p>
+<h2>L'antenna</h2>
+<p>Un'antenna è un conduttore la cui lunghezza è legata alla lunghezza d'onda.</p>
+<div class="codehilite"><pre><span></span><code>lunghezza d'onda = 300 / frequenza in MHz   (in metri)
+</code></pre></div>
+
+<p>L'antenna più semplice è un filo lungo un quarto d'onda.</p>
+<table>
+<thead>
+<tr>
+<th>Frequenza</th>
+<th>Quarto d'onda</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>433 MHz</td>
+<td>17,3 cm</td>
+</tr>
+<tr>
+<td>868 MHz</td>
+<td>8,6 cm</td>
+</tr>
+<tr>
+<td>2,4 GHz</td>
+<td>3,1 cm</td>
+</tr>
+</tbody>
+</table>
+<p>Per una buona portata.</p>
+<ul>
+<li>Tieni le antenne <strong>verticali e parallele</strong> tra loro.</li>
+<li>Mettile <strong>in alto</strong> e lontane da oggetti metallici.</li>
+<li>Non chiuderle in una scatola di metallo.</li>
+</ul>
+<h2>Rendere affidabile un collegamento</h2>
+<p>Una radio perde pacchetti.<br />
+Un sistema fatto bene lo dà per scontato.</p>
+<ul>
+<li><strong>Conferma</strong>: il ricevitore risponde, e chi trasmette ritenta se non sente la risposta.</li>
+<li><strong>Numero di sequenza</strong>: per riconoscere i messaggi doppi o mancanti.</li>
+<li><strong>Controllo di integrità</strong>: un codice CRC permette di scartare i messaggi corrotti.</li>
+<li><strong>Ritardo casuale</strong> prima di ritentare, per non scontrarsi di nuovo con chi ha trasmesso insieme a te.</li>
+</ul>
+<h2>Quale scegliere</h2>
+<table>
+<thead>
+<tr>
+<th>Ti serve</th>
+<th>Scegli</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Sensori a batteria nella stessa casa, con ESP32</td>
+<td>ESP-NOW</td>
+</tr>
+<tr>
+<td>Collegare Arduino senza Wi-Fi</td>
+<td>nRF24L01</td>
+</tr>
+<tr>
+<td>Un sensore in fondo al campo o in montagna</td>
+<td>LoRa</td>
+</tr>
+<tr>
+<td>Parlare con un telefono</td>
+<td>Bluetooth LE</td>
+</tr>
+<tr>
+<td>Comandare prese radiocomandate</td>
+<td>433 MHz</td>
+</tr>
+<tr>
+<td>Mandare molti dati o raggiungere Internet</td>
+<td>Wi-Fi</td>
+</tr>
+</tbody>
+</table>
+<h2>Esercizi</h2>
+<ol class="ex"><li>Quanto è lungo un quarto d'onda a 868 MHz?<details class="solution"><summary>Mostra la soluzione</summary><p>La lunghezza d'onda è 300 / 868 ≈ 0,345 m. Un quarto è circa 8,6 cm.</p></details></li><li>Perché ESP-NOW è più adatto del Wi-Fi a un sensore a batteria?<details class="solution"><summary>Mostra la soluzione</summary><p>Non deve collegarsi a un router né ottenere un indirizzo: trasmette in pochi millisecondi invece che in alcuni secondi, e resta sveglio molto meno.</p></details></li><li>Un messaggio LoRa a SF12 resta in aria 1,5 secondi. Con il limite dell'1% del tempo, ogni quanto puoi trasmetterlo?<details class="solution"><summary>Mostra la soluzione</summary><p>Al massimo una volta ogni 150 secondi: 1,5 s sono l'1% di 150 s.</p></details></li></ol></article><nav class="pager"><a class="prev" href="../../it/suono-memoria-radio/salvare-i-dati.html"><small>Precedente</small>Salvare i dati</a><a class="next" href="../../it/robotica/anatomia-di-un-robot.html"><small>Successivo</small>Anatomia di un robot</a></nav></div>
+<footer class="site-footer"><p>© 2026 Gabriele Vierti. Tutti i diritti riservati.</p><a href="https://github.com/gabrielevierti"><svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0a8 8 0 0 0-2.53 15.59c.4.07.55-.17.55-.38l-.01-1.49c-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.42 7.42 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48l-.01 2.2c0 .21.15.46.55.38A8 8 0 0 0 8 0z"/></svg> github.com/gabrielevierti</a></footer>
+</main>
+<aside class="toc" hidden><h4>In questa pagina</h4><ul></ul></aside>
+</div>
+
+<script>window.LE={"single": false, "root": "../../", "total": 73, "T": {"en": {"menu": "Open the chapter list", "search": "Search", "theme": "Switch between light and dark", "copy": "Copy", "copied": "Copied", "none": "No results for", "progress": "{n} of {total} chapters read.", "chapters": "Chapters", "desc": "Learn electronics from scratch: from Ohm's law to robots with Arduino and ESP32, with theory, practice and interactive demos."}, "it": {"menu": "Apri l'elenco dei capitoli", "search": "Cerca", "theme": "Passa dal tema chiaro a quello scuro", "copy": "Copia", "copied": "Copiato", "none": "Nessun risultato per", "progress": "{n} capitoli letti su {total}.", "chapters": "Capitoli", "desc": "Impara l'elettronica da zero: dalla legge di Ohm ai robot con Arduino ed ESP32, con teoria, pratica e demo interattive."}}};</script><script src="../../assets/search-index.it.js"></script><script src="../../assets/parts.js"></script><script src="../../assets/catalog.js"></script><script src="../../assets/demos.js"></script><script src="../../assets/scene3d.js"></script><script src="../../assets/demos3d.js"></script><script src="../../assets/site.js"></script>
+</body>
+</html>
